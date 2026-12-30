@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@citytoursim">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"City Tour Simulator","url":"https://citytoursim.com/","description":"We film one city at a time, from the air.","logo":"https://citytoursim.com/img/favicon-192.png","sameAs":["https://www.youtube.com/@citytoursim","https://www.instagram.com/citytoursim/","https://www.tiktok.com/@citytoursim","https://x.com/citytoursim","https://bsky.app/profile/citytoursim.bsky.social","https://www.threads.com/@citytoursim","https://www.facebook.com/citytoursim","https://www.reddit.com/r/citytoursim/"]}</script>
-<link rel="preload" as="image" href="/img/hero-2400.jpg" media="(min-width:701px)">
+<link rel="preload" as="image" href="/img/home.webp">
 <link rel="preload" href="/fonts/roboto-light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/app.css">
 <style>
@@ -32,6 +32,18 @@ html{scroll-behavior:smooth}
 .wrap{padding-inline:var(--x)}
 .hero{position:relative;min-height:100vh;min-height:100svh;padding:calc(66*var(--u)) var(--x) 58px;display:flex;flex-direction:column;isolation:isolate;overflow:hidden}
 .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 50%;z-index:-2}
+.hero img.bg{transition:opacity 1.6s;animation:drift 14s linear both}
+.hero img.bg.off{opacity:0}
+@keyframes drift{to{transform:scale(1.07)}}
+.hero.still img.bg{animation-play-state:paused}
+.now{position:absolute;right:var(--x);bottom:calc(58px + 128px);display:flex;align-items:center;gap:14px;max-width:430px;padding:8px 8px 8px 18px;background:rgba(14,12,18,.6);text-align:right;transition:opacity .5s}
+.now a{text-decoration:none;font-size:17px;line-height:1.3;text-shadow:0 1px 8px rgba(0,0,0,.75)}
+.now a b{display:block;font-size:12.5px;letter-spacing:.06em;color:var(--gold);text-transform:uppercase}
+.now a:hover span{text-decoration:underline}
+.now button{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+.now button:hover{background:rgba(255,255,255,.28)}.now button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (max-width:1000px){.now{position:static;margin-top:34px;text-align:left;flex-direction:row-reverse;justify-content:flex-end;align-self:flex-start;max-width:100%;padding:8px 18px 8px 8px}}
+@media (prefers-reduced-motion:reduce){.hero img.bg{animation:none;transition:none}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,12,18,.9),rgba(14,12,18,.55) 34%,rgba(14,12,18,0) 72%),linear-gradient(0deg,rgba(14,12,18,.85),rgba(14,12,18,0) 36%)}
 .name{margin-top:calc(64*var(--u));max-width:min(760px,100%)}
 .name h1{font-size:clamp(33px,60*var(--u),72px);line-height:1.1;margin:8px 0 14px -3px;text-wrap:balance}
@@ -66,11 +78,11 @@ html{scroll-behavior:smooth}
 .film small{color:var(--dim);font-size:14px}
 .film:hover span{border-color:var(--gold)}.film:hover b{color:var(--gold)}
 #more{margin-bottom:40px}
-.season{display:grid;gap:clamp(24px,4vw,56px);align-items:center}
-@media (min-width:900px){.season{grid-template-columns:1.4fr 1fr}}
-.season img,.shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line)}
-.season li{padding:11px 0 11px 20px;border-left:3px solid var(--gold);margin-bottom:14px;color:var(--dim)}
-.season li b{display:block;font-weight:300;font-size:22px;color:#fff}
+
+@media (min-width:900px){}
+
+
+
 .channels{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;color:var(--dim)}
 .tour{display:grid;gap:28px clamp(28px,4vw,56px);align-items:center}
 @media (min-width:900px){.tour{grid-template-columns:1.4fr 1fr}}
@@ -107,26 +119,26 @@ html{scroll-behavior:smooth}
   <img class="bg" id="hero-bg" src="/img/home.webp" width="2400" height="1305" alt="" fetchpriority="high">
   <a class="mark" href="/"><b>CITY TOUR SIMULATOR</b></a>
   <div class="name">
-    <p class="kicker">The latest film</p>
-    <h1 id="title">Why the Golden Gate Bridge is orange</h1>
-    <p class="tag">We film one city at a time, from the air.</p>
+    <h1 id="title">One city at a time, from the air</h1>
+    <p class="tag">Short films about what happened there.</p>
   </div>
   <nav class="menu" aria-label="Main">
-    <a class="go" id="latest" href="https://www.youtube.com/shorts/JT5GEUH4D9s" rel="noopener">Watch it</a>
-    <p class="say">About a minute</p>
-    <a class="row" href="/san-francisco/"><b>Tour San Francisco</b><small>33 stops</small></a>
-    <a class="row" href="#cities"><b>Choose a city</b><small>Your vote decides</small></a>
-    <p class="minor"><a href="#watch">All films</a><a href="/vote/">Vote for a city</a><a href="#follow">Follow</a></p>
+    <a class="go" href="/san-francisco/">Tour San Francisco</a>
+    <p class="say">33 stops</p>
+    <a class="row" href="#watch"><b>Watch the films</b><small>About a minute each</small></a>
+    <a class="row" href="/vote/"><b>Choose the next city</b><small>Your vote decides</small></a>
+    <p class="minor"><a href="#cities">All 20 cities</a><a href="#follow">Follow</a></p>
   </nav>
+  <div class="now" id="now"><a id="now-a" href="/san-francisco/#golden_gate"><b>Golden Gate Bridge</b><span>Why the Golden Gate Bridge is orange</span></a><button id="hold" type="button" aria-label="Pause the pictures" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z" fill="currentColor"/></svg></button></div>
   <div class="strip">
     <p class="kicker">Cities</p>
-    <ul>
+    <ul id="strip">
         <li><a class="card on" href="/san-francisco/"><img src="/img/city-sf.webp" alt=""><span>San Francisco<small>Take the tour</small></span></a></li>
-        <li><div class="card"><img src="/img/city-ghent.webp" alt=""><span>Ghent<small>Up next</small></span></div></li>
-        <li><div class="card"><img src="/img/city-amsterdam.webp" alt=""><span>Amsterdam<small>Coming soon</small></span></div></li>
-        <li><div class="card"><img src="/img/city-barcelona.webp" alt=""><span>Barcelona<small>Coming soon</small></span></div></li>
-        <li><div class="card"><img src="/img/city-capetown.webp" alt=""><span>Cape Town<small>Coming soon</small></span></div></li>
-        <li><div class="card"><img src="/img/city-chicago.webp" alt=""><span>Chicago<small>Coming soon</small></span></div></li>
+        <li><div class="card"><img src="/img/city-ghent.webp" alt=""><span>Ghent<small>Belgium</small></span></div></li>
+        <li><a class="card" href="/vote/?for=amsterdam"><img src="/img/city-amsterdam.webp" alt=""><span>Amsterdam<small>Vote for it</small></span></a></li>
+        <li><a class="card" href="/vote/?for=barcelona"><img src="/img/city-barcelona.webp" alt=""><span>Barcelona<small>Vote for it</small></span></a></li>
+        <li><a class="card" href="/vote/?for=capetown"><img src="/img/city-capetown.webp" alt=""><span>Cape Town<small>Vote for it</small></span></a></li>
+        <li><a class="card" href="/vote/?for=chicago"><img src="/img/city-chicago.webp" alt=""><span>Chicago<small>Vote for it</small></span></a></li>
         <li><a class="more" href="#cities">All 20 cities &nbsp;›<small>See the full list</small></a></li>
     </ul>
   </div>
@@ -137,25 +149,15 @@ html{scroll-behavior:smooth}
   <div class="wrap">
     <div class="head">
       <h2 id="watch-h">Films</h2>
-      <p class="lede">About a minute each. San Francisco is being filmed now.</p>
+      <p class="lede">About a minute each.</p>
     </div>
     <div id="videos" hidden>
       <div class="chips" id="chips" role="group" aria-label="Choose a city" hidden></div>
       <div id="tour-films" hidden><h3>City tours</h3><ul class="films" id="tour-list"></ul></div>
       <div id="short-films" hidden><h3>Short films</h3><ul class="films shorts" id="short-list"></ul><button class="btn btn-line" id="more" type="button" hidden>Show more</button></div>
     </div>
-    <div class="season" id="season">
-      <img src="/img/load-twin-peaks.webp" width="1600" height="900" loading="lazy" decoding="async" alt="San Francisco from Twin Peaks, with Market Street running to the bay">
-      <div>
-        <h3>San Francisco</h3>
-        <ul>
-          <li><b>30 landmarks</b> The Golden Gate, Alcatraz, Chinatown and more</li>
-          <li><b>3 films on the city itself</b> How it began, the Gold Rush, and the fire of 1906</li>
-        </ul>
-      </div>
-    </div>
     <div class="channels">
-      <p>The same films are on all three.</p>
+      <p>Follow us for the next film.</p>
       <div class="cta">
         <a class="btn btn-solid" href="https://www.youtube.com/@citytoursim" rel="noopener">YouTube</a>
         <a class="btn btn-line" href="https://www.tiktok.com/@citytoursim" rel="noopener">TikTok</a>
@@ -190,24 +192,24 @@ html{scroll-behavior:smooth}
     <ul class="grid">
       <li class="city" data-city="sf" data-name="San Francisco" data-page="/san-francisco/"><a class="card on" href="/san-francisco/"><img src="/img/city-sf.webp" loading="lazy" alt=""><img class="badge" src="/img/badges/sf.svg" alt=""><span>San Francisco<small>Take the tour</small></span></a></li>
       <li class="city" data-city="ghent" data-name="Ghent"><div class="card"><img src="/img/city-ghent.webp" loading="lazy" alt=""><img class="badge" src="/img/badges/ghent.svg" alt=""><span>Ghent<small>Belgium</small></span></div></li>
-      <li class="city" data-city="amsterdam" data-name="Amsterdam"><div class="card"><img src="/img/city-amsterdam.webp" loading="lazy" alt=""><span>Amsterdam<small>Netherlands</small></span></div></li>
-      <li class="city" data-city="barcelona" data-name="Barcelona"><div class="card"><img src="/img/city-barcelona.webp" loading="lazy" alt=""><span>Barcelona<small>Spain</small></span></div></li>
-      <li class="city" data-city="capetown" data-name="Cape Town"><div class="card"><img src="/img/city-capetown.webp" loading="lazy" alt=""><span>Cape Town<small>South Africa</small></span></div></li>
-      <li class="city" data-city="chicago" data-name="Chicago"><div class="card"><img src="/img/city-chicago.webp" loading="lazy" alt=""><span>Chicago<small>United States</small></span></div></li>
-      <li class="city" data-city="hongkong" data-name="Hong Kong"><div class="card"><img src="/img/city-hongkong.webp" loading="lazy" alt=""><span>Hong Kong<small>Hong Kong</small></span></div></li>
-      <li class="city" data-city="kyoto" data-name="Kyoto"><div class="card"><img src="/img/city-kyoto.webp" loading="lazy" alt=""><span>Kyoto<small>Japan</small></span></div></li>
-      <li class="city" data-city="lisbon" data-name="Lisbon"><div class="card"><img src="/img/city-lisbon.webp" loading="lazy" alt=""><span>Lisbon<small>Portugal</small></span></div></li>
-      <li class="city" data-city="london" data-name="London"><div class="card"><img src="/img/city-london.webp" loading="lazy" alt=""><span>London<small>United Kingdom</small></span></div></li>
-      <li class="city" data-city="mexicocity" data-name="Mexico City"><div class="card"><img src="/img/city-mexicocity.webp" loading="lazy" alt=""><span>Mexico City<small>Mexico</small></span></div></li>
-      <li class="city" data-city="nyc" data-name="New York"><div class="card"><img src="/img/city-nyc.webp" loading="lazy" alt=""><span>New York<small>United States</small></span></div></li>
-      <li class="city" data-city="paris" data-name="Paris"><div class="card"><img src="/img/city-paris.webp" loading="lazy" alt=""><span>Paris<small>France</small></span></div></li>
-      <li class="city" data-city="prague" data-name="Prague"><div class="card"><img src="/img/city-prague.webp" loading="lazy" alt=""><span>Prague<small>Czechia</small></span></div></li>
-      <li class="city" data-city="rio" data-name="Rio de Janeiro"><div class="card"><img src="/img/city-rio.webp" loading="lazy" alt=""><span>Rio de Janeiro<small>Brazil</small></span></div></li>
-      <li class="city" data-city="rome" data-name="Rome"><div class="card"><img src="/img/city-rome.webp" loading="lazy" alt=""><span>Rome<small>Italy</small></span></div></li>
-      <li class="city" data-city="singapore" data-name="Singapore"><div class="card"><img src="/img/city-singapore.webp" loading="lazy" alt=""><span>Singapore<small>Singapore</small></span></div></li>
-      <li class="city" data-city="sydney" data-name="Sydney"><div class="card"><img src="/img/city-sydney.webp" loading="lazy" alt=""><span>Sydney<small>Australia</small></span></div></li>
-      <li class="city" data-city="tokyo" data-name="Tokyo"><div class="card"><img src="/img/city-tokyo.webp" loading="lazy" alt=""><span>Tokyo<small>Japan</small></span></div></li>
-      <li class="city" data-city="venice" data-name="Venice"><div class="card"><img src="/img/city-venice.webp" loading="lazy" alt=""><span>Venice<small>Italy</small></span></div></li>
+      <li class="city" data-city="amsterdam" data-name="Amsterdam"><a class="card" href="/vote/?for=amsterdam"><img src="/img/city-amsterdam.webp" loading="lazy" alt=""><span>Amsterdam<small>Netherlands</small></span></a></li>
+      <li class="city" data-city="barcelona" data-name="Barcelona"><a class="card" href="/vote/?for=barcelona"><img src="/img/city-barcelona.webp" loading="lazy" alt=""><span>Barcelona<small>Spain</small></span></a></li>
+      <li class="city" data-city="capetown" data-name="Cape Town"><a class="card" href="/vote/?for=capetown"><img src="/img/city-capetown.webp" loading="lazy" alt=""><span>Cape Town<small>South Africa</small></span></a></li>
+      <li class="city" data-city="chicago" data-name="Chicago"><a class="card" href="/vote/?for=chicago"><img src="/img/city-chicago.webp" loading="lazy" alt=""><span>Chicago<small>United States</small></span></a></li>
+      <li class="city" data-city="hongkong" data-name="Hong Kong"><a class="card" href="/vote/?for=hongkong"><img src="/img/city-hongkong.webp" loading="lazy" alt=""><span>Hong Kong<small>Hong Kong</small></span></a></li>
+      <li class="city" data-city="kyoto" data-name="Kyoto"><a class="card" href="/vote/?for=kyoto"><img src="/img/city-kyoto.webp" loading="lazy" alt=""><span>Kyoto<small>Japan</small></span></a></li>
+      <li class="city" data-city="lisbon" data-name="Lisbon"><a class="card" href="/vote/?for=lisbon"><img src="/img/city-lisbon.webp" loading="lazy" alt=""><span>Lisbon<small>Portugal</small></span></a></li>
+      <li class="city" data-city="london" data-name="London"><a class="card" href="/vote/?for=london"><img src="/img/city-london.webp" loading="lazy" alt=""><span>London<small>United Kingdom</small></span></a></li>
+      <li class="city" data-city="mexicocity" data-name="Mexico City"><a class="card" href="/vote/?for=mexicocity"><img src="/img/city-mexicocity.webp" loading="lazy" alt=""><span>Mexico City<small>Mexico</small></span></a></li>
+      <li class="city" data-city="nyc" data-name="New York"><a class="card" href="/vote/?for=nyc"><img src="/img/city-nyc.webp" loading="lazy" alt=""><span>New York<small>United States</small></span></a></li>
+      <li class="city" data-city="paris" data-name="Paris"><a class="card" href="/vote/?for=paris"><img src="/img/city-paris.webp" loading="lazy" alt=""><span>Paris<small>France</small></span></a></li>
+      <li class="city" data-city="prague" data-name="Prague"><a class="card" href="/vote/?for=prague"><img src="/img/city-prague.webp" loading="lazy" alt=""><span>Prague<small>Czechia</small></span></a></li>
+      <li class="city" data-city="rio" data-name="Rio de Janeiro"><a class="card" href="/vote/?for=rio"><img src="/img/city-rio.webp" loading="lazy" alt=""><span>Rio de Janeiro<small>Brazil</small></span></a></li>
+      <li class="city" data-city="rome" data-name="Rome"><a class="card" href="/vote/?for=rome"><img src="/img/city-rome.webp" loading="lazy" alt=""><span>Rome<small>Italy</small></span></a></li>
+      <li class="city" data-city="singapore" data-name="Singapore"><a class="card" href="/vote/?for=singapore"><img src="/img/city-singapore.webp" loading="lazy" alt=""><span>Singapore<small>Singapore</small></span></a></li>
+      <li class="city" data-city="sydney" data-name="Sydney"><a class="card" href="/vote/?for=sydney"><img src="/img/city-sydney.webp" loading="lazy" alt=""><span>Sydney<small>Australia</small></span></a></li>
+      <li class="city" data-city="tokyo" data-name="Tokyo"><a class="card" href="/vote/?for=tokyo"><img src="/img/city-tokyo.webp" loading="lazy" alt=""><span>Tokyo<small>Japan</small></span></a></li>
+      <li class="city" data-city="venice" data-name="Venice"><a class="card" href="/vote/?for=venice"><img src="/img/city-venice.webp" loading="lazy" alt=""><span>Venice<small>Italy</small></span></a></li>
     </ul>
     <p class="next"><a href="/vote/">Vote for the next city</a>. Pictures: map data ©Google, streamed with Cesium.</p>
   </div>
@@ -275,32 +277,47 @@ html{scroll-behavior:smooth}
     });
     $('chips').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.city===city))});
   }
-  // the title screen shows the newest film; its picture comes from the city's tour, if there is one
-  function latest(v){
-    if(!v) return;
-    $('title').textContent=v.title; $('latest').href='https://www.youtube.com/shorts/'+v.id;
-    if(v.city!=='sf') return;
-    fetch('/data/cities/sf.json').then(function(r){return r.json()}).then(function(d){
-      var s=d.stops.find(function(s){return s.title===v.title});
-      if(!s||s.id==='golden_gate') return;      // the page already opens on the bridge
-      var im=new Image(); im.onload=function(){$('hero-bg').src=im.src}; im.src='/img/stops/sf/'+s.id+'.webp';
-    }).catch(function(){});
+  // the title screen: a few views, each with its film, and cities you can vote for
+  var S='/img/stops/sf/', V='/img/vote/', at=0, held=matchMedia('(prefers-reduced-motion:reduce)').matches, hero=document.querySelector('.hero');
+  var views=[
+    ['/img/home.webp','golden_gate','Golden Gate Bridge','Why the Golden Gate Bridge is orange','64%'],
+    [S+'alcatraz.webp','alcatraz','Alcatraz Island','36 men tried to escape Alcatraz. Five were never found','62%'],
+    [V+'tokyo.webp','','Tokyo','Next? Your vote decides','66%'],
+    [S+'palace_fine_arts.webp','palace_fine_arts','Palace of Fine Arts','This ruin was built to be torn down','55%'],
+    [V+'rio.webp','','Rio de Janeiro','Next? Your vote decides','64%'],
+    [S+'baker_beach.webp','baker_beach','Baker Beach','Burning Man started on this San Francisco beach','45%'],
+    [V+'rome.webp','','Rome','Next? Your vote decides','64%'],
+    [S+'transamerica.webp','transamerica','Transamerica Pyramid','San Francisco\'s tallest building for over 40 years','55%']];
+  function show(n){
+    var v=views[n], im=new Image();
+    im.onload=function(){
+      if(held||document.hidden) return;
+      at=n;
+      var old=hero.querySelectorAll('img.bg'); im.className='bg off'; im.alt=''; im.style.objectPosition=v[4]+' 50%';
+      old[old.length-1].after(im); im.getBoundingClientRect(); im.classList.remove('off');
+      setTimeout(function(){old.forEach(function(o){o.remove()})},1700);
+      var a=$('now-a'); $('now').style.opacity=0;
+      setTimeout(function(){a.href=v[5]?v[5]:v[1]?'/san-francisco/#'+v[1]:'/vote/?for='+v[0].slice(V.length,-5); a.firstChild.textContent=v[2]; a.lastChild.textContent=v[3]; $('now').style.opacity=1},500);
+    };
+    im.src=v[0];
   }
+  setInterval(function(){if(!held&&!document.hidden&&scrollY<innerHeight) show((at+1)%views.length)},8000);
+  function hold(h){held=h; hero.classList.toggle('still',h); $('hold').querySelector('path').setAttribute('d',h?'M4 2l10 6-10 6z':'M3 2h4v12H3zM9 2h4v12H9z'); $('hold').setAttribute('aria-label',h?'Play the pictures':'Pause the pictures')}
+  hold(held); $('hold').hidden=false; $('hold').onclick=function(){hold(!held)};
   function pick(c){city=c; shown=12; draw()}
   $('more').addEventListener('click',function(){shown+=12; draw()});
   allFilms().then(function(d){
     all=d;
     if(!all.length) return;
-    latest(all.filter(function(v){return v.kind==='short'})[0]);
-    var count={};
-    all.forEach(function(v){if(names[v.city]) count[v.city]=(count[v.city]||0)+1});
-    var have=Object.keys(names).filter(function(c){return count[c]});
-    have.forEach(function(c){
-      if(document.querySelector('.city[data-city="'+c+'"]').dataset.page) return; // a city with its own page keeps that link
-      var card=document.querySelector('.city[data-city="'+c+'"] .card'), a=document.createElement('a');
-      a.className='card'; a.href='#watch'; a.append.apply(a,[].slice.call(card.childNodes)); a.addEventListener('click',function(){pick(c)});
-      a.querySelector('small').textContent=count[c]+(count[c]===1?' film':' films'); card.replaceWith(a);
+    var count=filmed(all), have=Object.keys(names).filter(function(c){return count[c]});
+    cityStrip($('strip'),count);
+    document.querySelectorAll('.city').forEach(function(li){
+      var c=li.dataset.city, to=cityCard(c,count), old=li.querySelector('.card'); if(c==='sf'||!count[c]) return;
+      var a=document.createElement('a'); a.className='card'; a.href=to[1]; a.append.apply(a,[].slice.call(old.childNodes));
+      a.querySelector('small').textContent=to[0]; old.replaceWith(a); a.onclick=function(){pick(c)};
     });
+    views.forEach(function(v){var c=v[0].indexOf(V)===0&&v[0].slice(V.length,-5); if(count[c]){v[3]='See the films'; v[5]='/?city='+c+'#watch'}});
+    var want=new URLSearchParams(location.search).get('city'); if(count[want]) city=want;
     if(have.length>1){
       [''].concat(have).forEach(function(c){
         var b=document.createElement('button'); b.type='button'; b.dataset.city=c; b.textContent=c?names[c]:'All cities';
@@ -308,7 +325,8 @@ html{scroll-behavior:smooth}
       });
       $('chips').hidden=false;
     }
-    $('videos').hidden=false; $('season').hidden=true; draw();
+    $('videos').hidden=false; draw();
+    if(location.hash==='#watch') $('watch').scrollIntoView({behavior:'instant'});      // the list has just grown
   }).catch(function(){});
 })();
 </script>

@@ -21,6 +21,7 @@
 .page{min-height:100vh;padding:calc(66*var(--u)) var(--x) 40px}
 .intro{margin-top:calc(80*var(--u));display:grid;justify-items:start}
 .intro h1{font-size:clamp(38px,64*var(--u),74px);margin:6px 0 14px -3px;text-wrap:balance}
+.lede a{color:var(--gold)}
 .lede{font-size:19px;color:rgba(255,255,255,.88);max-width:46ch}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;align-items:stretch}
 .cta .go{width:300px;max-width:100%}
@@ -93,9 +94,10 @@
 <p class="credit">Google Maps · Cesium ion</p>
 </div>
 
+<script src="/js/films.js"></script>
 <script>
 (function(){
-  var $=function(id){return document.getElementById(id)}, FIRST=25, cities=[], counter='', web={}, mine=null, voter=null, busy=false, asked=null, wish='';
+  var $=function(id){return document.getElementById(id)}, FIRST=25, cities=[], counter='', web={}, mine=null, voter=null, busy=false, asked=null, wish='', done={};
   var from=new URLSearchParams(location.search).get('for');      // came in through /vote/<city>/
   function el(t,x){var e=document.createElement(t);if(x!=null)e.textContent=x;return e}
   function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -111,7 +113,7 @@
   function total(){return cities.reduce(function(n,c){return n+votes(c)},0)}
   function open(){return total()>=FIRST}      // a handful of votes says little: the score appears once there are enough
   function say(){
-    $('say').textContent=(open()?total()+' votes so far':counter?'Voting has just opened. The score appears after the first '+FIRST+' votes.':'');
+    $('say').textContent=(open()?total()+' votes so far':counter?'The score appears after '+FIRST+' votes.':'');
   }
   function me(){return mine==='other'?{id:'',name:wish}:cities.find(function(c){return c.id===mine})}
   function link(c){return 'https://citytoursim.com/vote/'+(c.id?c.id+'/':'')}
@@ -173,6 +175,7 @@
     e.preventDefault();
     var w=$('wish').value.trim().replace(/\s+/g,' '), p=plain(w), c=cities.find(function(c){return plain(c.name)===p||c.id===p});
     if(c){$('wish').value='';if(c.id===mine)$('wish-t').textContent='You voted for '+c.name+'.';else choose(c);return}
+    if(Object.keys(done).some(function(c){return plain(CITIES[c][0])===p||c===p})){$('wish-t').textContent='We have filmed that one.';return}
     if(['sanfrancisco','sf','ghent','gent','gand'].indexOf(p)>=0){$('wish-t').textContent='We are already doing that one.';return}
     if(w.length<2)return;
     choose({id:'other',name:w,wish:w});
@@ -181,10 +184,16 @@
     counter='';$('after').hidden=false;$('votes').classList.add('still');
     $('how').textContent='Write its name in the comments under any of our films. We count them every week.';
   }
-  get('/data/votes.json',{cache:'no-cache'}).then(function(d){
-    cities=d.cities;counter=d.counter;asked=cities.find(function(c){return c.id===from})||null;
+  Promise.all([get('/data/votes.json',{cache:'no-cache'}),allFilms()]).then(function(r){
+    var d=r[0];done=filmed(r[1]);
+    cities=d.cities.filter(function(c){return !done[c.id]});      // a city leaves the vote once its films are out
+    if(done[from]){
+      var a=el('a','Watch '+CITIES[from][0]);a.href='/?city='+from+'#watch';
+      $('how').textContent='We filmed '+CITIES[from][0]+'. ';$('how').append(a,'. Your vote decides what comes next.');
+    }
+    counter=d.counter;asked=cities.find(function(c){return c.id===from})||null;
     if(asked)$('bg').style.backgroundImage='linear-gradient(90deg,rgba(14,12,18,.88),rgba(14,12,18,.6)),url(/img/vote/'+asked.id+'.webp)';
-    voter=read('cts-voter');mine=voter?read('cts-vote'):null;wish=read('cts-wish')||'';if(mine==='other'&&!wish)mine=null;
+    voter=read('cts-voter');mine=voter?read('cts-vote'):null;wish=read('cts-wish')||'';if(mine==='other'&&!wish||done[mine])mine=null;
     if(!counter)return byComment();
     return get(counter+'/votes',{cache:'no-store'}).then(function(s){web=s.cities},byComment);
   }).then(function(){
