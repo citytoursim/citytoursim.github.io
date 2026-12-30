@@ -92,15 +92,6 @@ html{scroll-behavior:smooth}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 @media (max-width:1100px){.grid{grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:12px}}
 .next{margin-top:22px;color:var(--dim)}.next a{color:var(--gold)}
-.faq .list{max-width:860px;border-top:1px solid var(--line)}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:17px 0;font-size:22px;font-weight:300}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--gold);font-size:26px;line-height:1}
-.faq details[open] summary::after{content:"\2013"}
-.faq summary:hover{color:var(--gold)}
-.faq details p{padding:0 0 22px;color:var(--dim);max-width:64ch}
-.faq details a{color:var(--gold)}
 .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px 16px;margin-top:26px}
 .links a{position:relative;display:block;min-height:80px;padding:13px 16px 13px 24px;background:rgba(255,255,255,.05);border:1px solid var(--line);text-decoration:none;font-size:22px;font-weight:300}
 .links a::before{content:"";position:absolute;left:0;top:50%;width:3px;height:26px;background:var(--gold);transform:translateY(-50%);transition:height .15s}
@@ -125,8 +116,8 @@ html{scroll-behavior:smooth}
   <nav class="menu" aria-label="Main">
     <a class="go" href="/san-francisco/">Tour San Francisco</a>
     <p class="say">33 stops</p>
-    <a class="row" href="#watch"><b>Watch the films</b><small>About a minute each</small></a>
-    <a class="row" href="/vote/"><b>Choose the next city</b><small>Your vote decides</small></a>
+    <a class="row" href="#watch"><b>Watch the films</b></a>
+    <a class="row" href="/vote/"><b>Vote for the next city</b></a>
     <p class="minor"><a href="#cities">All 20 cities</a><a href="#follow">Follow</a></p>
   </nav>
   <div class="now" id="now"><a id="now-a" href="/san-francisco/#golden_gate"><b>Golden Gate Bridge</b><span>Why the Golden Gate Bridge is orange</span></a><button id="hold" type="button" aria-label="Pause the pictures" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z" fill="currentColor"/></svg></button></div>
@@ -139,7 +130,7 @@ html{scroll-behavior:smooth}
         <li><a class="card" href="/vote/?for=barcelona"><img src="/img/city-barcelona.webp" alt=""><span>Barcelona<small>Vote for it</small></span></a></li>
         <li><a class="card" href="/vote/?for=capetown"><img src="/img/city-capetown.webp" alt=""><span>Cape Town<small>Vote for it</small></span></a></li>
         <li><a class="card" href="/vote/?for=chicago"><img src="/img/city-chicago.webp" alt=""><span>Chicago<small>Vote for it</small></span></a></li>
-        <li><a class="more" href="#cities">All 20 cities &nbsp;›<small>See the full list</small></a></li>
+        <li><a class="more" href="#cities">All 20 cities &nbsp;›</a></li>
     </ul>
   </div>
   <p class="credit">Google Maps · Cesium ion</p>
@@ -149,7 +140,6 @@ html{scroll-behavior:smooth}
   <div class="wrap">
     <div class="head">
       <h2 id="watch-h">Films</h2>
-      <p class="lede">About a minute each.</p>
     </div>
     <div id="videos" hidden>
       <div class="chips" id="chips" role="group" aria-label="Choose a city" hidden></div>
@@ -157,7 +147,6 @@ html{scroll-behavior:smooth}
       <div id="short-films" hidden><h3>Short films</h3><ul class="films shorts" id="short-list"></ul><button class="btn btn-line" id="more" type="button" hidden>Show more</button></div>
     </div>
     <div class="channels">
-      <p>Follow us for the next film.</p>
       <div class="cta">
         <a class="btn btn-solid" href="https://www.youtube.com/@citytoursim" rel="noopener">YouTube</a>
         <a class="btn btn-line" href="https://www.tiktok.com/@citytoursim" rel="noopener">TikTok</a>
@@ -187,8 +176,7 @@ html{scroll-behavior:smooth}
 
 <section class="section" id="cities" aria-labelledby="cities-h">
   <div class="wrap">
-    <h2 id="cities-h">Choose a city</h2>
-    <p class="lede">Your vote decides.</p>
+    <h2 id="cities-h">Cities</h2>
     <ul class="grid">
       <li class="city" data-city="sf" data-name="San Francisco" data-page="/san-francisco/"><a class="card on" href="/san-francisco/"><img src="/img/city-sf.webp" loading="lazy" alt=""><img class="badge" src="/img/badges/sf.svg" alt=""><span>San Francisco<small>Take the tour</small></span></a></li>
       <li class="city" data-city="ghent" data-name="Ghent"><div class="card"><img src="/img/city-ghent.webp" loading="lazy" alt=""><img class="badge" src="/img/badges/ghent.svg" alt=""><span>Ghent<small>Belgium</small></span></div></li>
@@ -211,27 +199,15 @@ html{scroll-behavior:smooth}
       <li class="city" data-city="tokyo" data-name="Tokyo"><a class="card" href="/vote/?for=tokyo"><img src="/img/city-tokyo.webp" loading="lazy" alt=""><span>Tokyo<small>Japan</small></span></a></li>
       <li class="city" data-city="venice" data-name="Venice"><a class="card" href="/vote/?for=venice"><img src="/img/city-venice.webp" loading="lazy" alt=""><span>Venice<small>Italy</small></span></a></li>
     </ul>
-    <p class="next"><a href="/vote/">Vote for the next city</a>. Pictures: map data ©Google, streamed with Cesium.</p>
-  </div>
-</section>
-
-<section class="section faq" id="faq" aria-labelledby="faq-h">
-  <div class="wrap">
-    <div class="head"><h2 id="faq-h">Questions</h2></div>
-    <div class="list">
-      <details><summary>What is City Tour Sim?</summary><p>Short films about cities, made by flying through a 3D map.</p></details>
-      <details><summary>Which cities will you cover?</summary><p>San Francisco, Ghent, Amsterdam, Barcelona, Cape Town, Chicago, Hong Kong, Kyoto, Lisbon, London, Mexico City, New York, Paris, Prague, Rio de Janeiro, Rome, Singapore, Sydney, Tokyo and Venice. <a href="/vote/">Vote for the next city</a>.</p></details>
-      <details><summary>How are the films made?</summary><p>In Google's 3D map, with our own software. We check the facts first. The voice is AI.</p></details>
-      <details><summary>Where can I watch?</summary><p>Here and on the channels below.</p></details>
-    </div>
+    <p class="next"><a href="/vote/">Vote for the next city</a></p>
   </div>
 </section>
 
 <section class="section follow" id="follow" aria-labelledby="follow-h">
   <div class="wrap row">
-    <div><h2 id="follow-h">Where to find us</h2></div>
+    <div><h2 id="follow-h">Follow</h2></div>
     <ul class="links">
-      <li><a href="https://www.youtube.com/@citytoursim" rel="noopener">YouTube<span>All the films</span></a></li>
+      <li><a href="https://www.youtube.com/@citytoursim" rel="noopener">YouTube<span>@citytoursim</span></a></li>
       <li><a href="https://www.instagram.com/citytoursim/" rel="noopener">Instagram<span>@citytoursim</span></a></li>
       <li><a href="https://www.tiktok.com/@citytoursim" rel="noopener">TikTok<span>@citytoursim</span></a></li>
       <li><a href="https://x.com/citytoursim" rel="noopener">X<span>@citytoursim</span></a></li>
@@ -249,8 +225,8 @@ html{scroll-behavior:smooth}
 <footer class="site-footer">
   <div class="wrap">
     <div class="mark"><b>CITY TOUR SIM</b></div>
-    <p>Map data ©Google. 3D tiles: Google Maps Platform, streamed with Cesium. Minimap © OpenStreetMap contributors. Narration voice by ElevenLabs.</p>
-    <p>City Tour Sim is an independent project. We count visits without cookies.</p>
+    <p>Made with Google's 3D map. The voice is AI.</p>
+    <p>Map data ©Google. 3D tiles: Google Maps Platform, streamed with Cesium. Minimap © OpenStreetMap contributors. Voice: ElevenLabs. We count visits without cookies.</p>
   </div>
 </footer>
 
