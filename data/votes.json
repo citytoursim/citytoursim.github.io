@@ -1,70 +1,100 @@
 {
- "_readme": "City votes on /vote/. Counted by hand from the comments under the films; one vote per person; \"updated\" is shown as written, e.g. 17 January. Sorted by the page.",
+ "_readme": "Votes for the next city on /vote/: the nineteen cities that are finished and wait for their turn. Counted by hand from the comments under the films; one vote per person; \"updated\" is shown as written, e.g. 17 January. Sorted by the page. Take a city out once its films start.",
  "updated": "",
  "cities": [
   {
-   "name": "Los Angeles",
-   "country": "United States",
+   "name": "Amsterdam",
+   "country": "Netherlands",
    "votes": 0
   },
   {
-   "name": "Berlin",
-   "country": "Germany",
-   "votes": 0
-  },
-  {
-   "name": "Washington, DC",
-   "country": "United States",
-   "votes": 0
-  },
-  {
-   "name": "Vienna",
-   "country": "Austria",
-   "votes": 0
-  },
-  {
-   "name": "Madrid",
+   "name": "Barcelona",
    "country": "Spain",
    "votes": 0
   },
   {
-   "name": "Florence",
-   "country": "Italy",
+   "name": "Cape Town",
+   "country": "South Africa",
    "votes": 0
   },
   {
-   "name": "Budapest",
-   "country": "Hungary",
-   "votes": 0
-  },
-  {
-   "name": "Seattle",
+   "name": "Chicago",
    "country": "United States",
    "votes": 0
   },
   {
-   "name": "Edinburgh",
+   "name": "Ghent",
+   "country": "Belgium",
+   "votes": 0
+  },
+  {
+   "name": "Hong Kong",
+   "country": "Hong Kong",
+   "votes": 0
+  },
+  {
+   "name": "Kyoto",
+   "country": "Japan",
+   "votes": 0
+  },
+  {
+   "name": "Lisbon",
+   "country": "Portugal",
+   "votes": 0
+  },
+  {
+   "name": "London",
    "country": "United Kingdom",
    "votes": 0
   },
   {
-   "name": "Miami",
+   "name": "Mexico City",
+   "country": "Mexico",
+   "votes": 0
+  },
+  {
+   "name": "New York",
    "country": "United States",
    "votes": 0
   },
   {
-   "name": "Toronto",
-   "country": "Canada",
+   "name": "Paris",
+   "country": "France",
    "votes": 0
   },
   {
-   "name": "Munich",
-   "country": "Germany",
+   "name": "Prague",
+   "country": "Czechia",
    "votes": 0
   },
   {
-   "name": "Buenos Aires",
-   "country": "Argentina",
+   "name": "Rio de Janeiro",
+   "country": "Brazil",
+   "votes": 0
+  },
+  {
+   "name": "Rome",
+   "country": "Italy",
+   "votes": 0
+  },
+  {
+   "name": "Singapore",
+   "country": "Singapore",
+   "votes": 0
+  },
+  {
+   "name": "Sydney",
+   "country": "Australia",
+   "votes": 0
+  },
+  {
+   "name": "Tokyo",
+   "country": "Japan",
+   "votes": 0
+  },
+  {
+   "name": "Venice",
+   "country": "Italy",
    "votes": 0
   }
  ]
