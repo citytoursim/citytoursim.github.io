@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>City Tour Simulator: Explore real cities in 3D</title>
-<meta name="description" content="Fly over real cities on narrated tours, then take the drone and explore them yourself. Photorealistic 3D, co-op with friends, a new city every month. Coming to Steam.">
+<meta name="description" content="Fly over real cities on narrated tours, then take the drone and explore them yourself. Twenty cities in photorealistic 3D, alone or with friends. Watch the tours on YouTube. Coming to Steam.">
 <meta name="theme-color" content="#0a1a21">
 <link rel="icon" type="image/svg+xml" href="/img/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="City Tour Simulator">
 <meta property="og:title" content="City Tour Simulator: Explore real cities in 3D">
-<meta property="og:description" content="Fly over real cities on narrated tours, then fly low over their streets. Photorealistic 3D, with friends, and a new city every month. Coming to Steam.">
+<meta property="og:description" content="Fly over real cities on narrated tours, then fly low over their streets. Twenty cities in photorealistic 3D, alone or with friends. Coming to Steam.">
 <meta property="og:url" content="https://citytoursim.com/">
 <meta property="og:image" content="https://citytoursim.com/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
@@ -101,20 +101,16 @@ p{margin:0}
 .cities-wrap{margin-top:clamp(64px,9vw,110px)}
 .cities-wrap h3{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:300;margin-bottom:6px}
 .cities-wrap > .wrap > p{color:var(--ink-soft);max-width:52ch}
-.strip{--edge:max(var(--gutter),(100% - 1160px)/2);list-style:none;margin:28px 0 0;padding:0 var(--edge) 18px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--edge);overscroll-behavior-x:contain}
-.strip li{flex:0 0 clamp(250px,30vw,370px);scroll-snap-align:start}
-.city{position:relative;display:block;aspect-ratio:4/3.3;border-radius:10px;overflow:hidden;background:var(--night-2);color:#fff}
+.grid{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));gap:14px}
+.city{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--night-2);color:#fff}
 .city img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.city::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,33,0) 38%,rgba(10,26,33,.82) 100%)}
-.city b{position:absolute;left:18px;right:18px;bottom:14px;z-index:1;font-weight:300;font-size:clamp(1.9rem,3.2vw,2.5rem);letter-spacing:-.025em;line-height:1}
-.city small{display:block;font-size:.88rem;font-weight:400;letter-spacing:0;margin-top:6px;color:#dbe8ea}
-.city.next{display:grid;align-content:end;padding:18px;background:transparent;border:1.5px dashed #6d8a91;color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}
-a.city.next:hover{border-color:var(--ink);background:rgba(16,36,43,.05)}
-.city.next::after{display:none}
-.city.next b{position:static}
-.city.next small{color:var(--ink-soft)}
-.strip::-webkit-scrollbar{height:8px}
-.strip::-webkit-scrollbar-thumb{background:#9bb3b9;border-radius:8px}
+.city::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,33,0) 45%,rgba(10,26,33,.8) 100%);pointer-events:none}
+.city b{position:absolute;left:14px;right:14px;bottom:11px;z-index:1;font-weight:400;font-size:1.25rem;letter-spacing:-.01em;line-height:1.1}
+.city b a{text-decoration:none}
+.city b a::before{content:"";position:absolute;inset:-300px -14px -11px}
+.city b small{display:block;margin-top:5px;font-size:.85rem;letter-spacing:0;color:var(--gold)}
+.next{margin-top:22px;font-size:.98rem}
+@media (max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:10px}.city b{font-size:1.05rem;left:11px;right:11px}}
 
 /* what you can do */
 .do-grid{display:grid;gap:clamp(16px,2.4vw,28px)}
@@ -137,19 +133,31 @@ a.city.next:hover{border-color:var(--ink);background:rgba(16,36,43,.05)}
 .clock button:focus-visible{outline-color:var(--amber-ink)}
 
 /* watch */
-.watch{display:grid;gap:32px;align-items:center}
-@media (min-width:900px){.watch{grid-template-columns:1.3fr 1fr;gap:56px}}
-.player{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--night-2);text-decoration:none;border:1px solid var(--night-line)}
-.player img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.62);transition:filter .3s,transform .6s}
-.player::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,26,33,.8))}
-.player i,.player span{z-index:1}
-.player:hover img{filter:saturate(1) brightness(.78);transform:scale(1.03)}
-.player i{position:absolute;left:20px;bottom:16px;width:52px;height:52px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
-.player i::after{content:"";margin-left:4px;border-left:15px solid var(--amber-ink);border-block:10px solid transparent}
-.player span{position:absolute;left:86px;right:20px;bottom:16px;min-height:52px;display:flex;align-items:center;font-size:clamp(1.1rem,2.2vw,1.5rem);font-weight:300;letter-spacing:-.01em;color:#fff}
-.watch .on-night-copy{display:grid;gap:18px}
-.watch p{color:var(--mist);max-width:42ch}
-.link-gold{color:var(--gold);font-weight:600}
+.on-night .head .lede{color:var(--mist)}
+#watch h3{margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.chips button{font:inherit;font-size:.95rem;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--night-line);background:transparent;color:var(--white);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--amber-ink);font-weight:600}
+.films{list-style:none;margin:0 0 40px;padding:0;display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.films.shorts{grid-template-columns:repeat(auto-fill,minmax(min(44%,175px),1fr));gap:16px}
+.film{display:block;text-decoration:none}
+.film span{display:block;position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--night-2)}
+.shorts .film span{aspect-ratio:9/16}
+.film img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.film:hover img{transform:scale(1.04)}
+.film b{display:block;margin-top:10px;font-weight:600;line-height:1.3}
+.film small{color:var(--mist);font-size:.9rem}
+.film:hover b{color:var(--gold)}
+#more{font:inherit;font-weight:600;cursor:pointer;margin-bottom:40px}
+.season{display:grid;gap:clamp(24px,4vw,48px);align-items:center}
+@media (min-width:900px){.season{grid-template-columns:1.35fr 1fr}}
+.season img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.season ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--night-line)}
+.season li{padding:12px 0;border-bottom:1px solid var(--night-line);color:var(--mist);line-height:1.45}
+.season li b{display:block;font-weight:600;color:var(--white)}
+.channels{margin-top:clamp(32px,5vw,56px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.channels .cta{margin:0}
+[hidden]{display:none!important}
 
 /* steam */
 .steam{display:grid;gap:36px}
@@ -193,7 +201,7 @@ a.city.next:hover{border-color:var(--ink);background:rgba(16,36,43,.05)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .hero img.bg{animation:none}
-  .dial img,.player img,.links a,.btn{transition:none}
+  .dial img,.film img,.links a,.btn{transition:none}
 }
 </style>
 </head>
@@ -204,9 +212,9 @@ a.city.next:hover{border-color:var(--ink);background:rgba(16,36,43,.05)}
   <div class="wrap">
     <a class="brand" href="/"><img src="/img/logo-horizontal-light.svg" width="675" height="156" alt="City Tour Simulator, home"></a>
     <nav aria-label="Main">
-      <a href="#tours">Tours</a>
-      <a href="#explore">Explore</a>
-      <a href="#watch">Watch</a>
+      <a class="keep" href="#watch">Watch</a>
+      <a href="#cities">Cities</a>
+      <a href="#explore">The game</a>
       <a href="#steam">Steam</a>
       <a href="/support/">Back a city</a>
       <a class="keep" href="#follow">Follow</a>
@@ -223,10 +231,44 @@ a.city.next:hover{border-color:var(--ink);background:rgba(16,36,43,.05)}
   </picture>
   <div class="wrap">
     <h1 id="title" class="tagline"><span class="sr">City Tour Simulator: </span>Explore real cities</h1>
-    <p class="lede">Fly over a real city on a narrated tour, then take over the drone and explore it, alone or with friends. Photorealistic 3D, and a new city every month.</p>
+    <p class="lede">Fly over a real city on a narrated tour, then take over the drone and explore it, alone or with friends. Twenty cities in photorealistic 3D.</p>
     <div class="cta">
-      <a class="btn btn-solid" href="https://www.youtube.com/@citytoursim" rel="noopener">Watch the tours</a>
+      <a class="btn btn-solid" href="#watch">Watch the tours</a>
       <a class="btn btn-line" href="#steam">Coming to Steam</a>
+    </div>
+  </div>
+</section>
+
+<section class="section on-night" id="watch" aria-labelledby="watch-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="watch-h">Watch a city from above</h2>
+      <p class="lede">Each city gets a short film for every landmark, then the full narrated tours. We go one city at a time, and San Francisco is first.</p>
+    </div>
+    <div id="videos" hidden>
+      <div class="chips" id="chips" role="group" aria-label="Choose a city" hidden></div>
+      <div id="tour-films" hidden><h3>Full tours</h3><ul class="films" id="tour-list"></ul></div>
+      <div id="short-films" hidden><h3>Landmarks in a minute</h3><ul class="films shorts" id="short-list"></ul><button class="btn btn-line" id="more" type="button" hidden>Show more</button></div>
+    </div>
+    <div class="season" id="season">
+      <img src="/img/load-twin-peaks.webp" width="1600" height="900" loading="lazy" decoding="async" alt="San Francisco from Twin Peaks, with Market Street running to the bay">
+      <div>
+        <h3>First up: San Francisco</h3>
+        <ul>
+          <li><b>Landmark shorts</b> The Golden Gate, Alcatraz, Chinatown and more, each in under a minute</li>
+          <li><b>The short tour</b> Fifteen stops in one flight</li>
+          <li><b>The story of the city</b> From a buried cove to the 1906 fire</li>
+          <li><b>The long tour</b> All thirty stops, coast to coast</li>
+        </ul>
+      </div>
+    </div>
+    <div class="channels">
+      <p>The films go up on all of these. Pick the one you use.</p>
+      <div class="cta">
+        <a class="btn btn-solid" href="https://www.youtube.com/@citytoursim" rel="noopener">YouTube</a>
+        <a class="btn btn-line" href="https://www.tiktok.com/@citytoursim" rel="noopener">TikTok</a>
+        <a class="btn btn-line" href="https://www.instagram.com/citytoursim/" rel="noopener">Instagram</a>
+      </div>
     </div>
   </div>
 </section>
@@ -251,18 +293,32 @@ a.city.next:hover{border-color:var(--ink);background:rgba(16,36,43,.05)}
 
   <div class="cities-wrap" id="cities">
     <div class="wrap">
-      <h3>Six cities now, a new one every month</h3>
+      <h3>Twenty cities, each with a short and a long tour</h3>
       <p>Real streets and skylines, streamed while you play.</p>
+      <ul class="grid">
+        <li class="city" data-city="sf"><img src="/img/city-sf.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Golden Gate Bridge and the Marin Headlands from above"><b>San Francisco</b></li>
+        <li class="city" data-city="ghent"><img src="/img/city-ghent.webp" width="480" height="270" loading="lazy" decoding="async" alt="Ghent from above, with the Leie and the church towers"><b>Ghent</b></li>
+        <li class="city" data-city="amsterdam"><img src="/img/city-amsterdam.webp" width="480" height="270" loading="lazy" decoding="async" alt="The ring of canals around the old centre of Amsterdam"><b>Amsterdam</b></li>
+        <li class="city" data-city="paris"><img src="/img/city-paris.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Eiffel Tower and Paris from above"><b>Paris</b></li>
+        <li class="city" data-city="nyc"><img src="/img/city-nyc.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Brooklyn Bridge and Lower Manhattan from above"><b>New York</b></li>
+        <li class="city" data-city="chicago"><img src="/img/city-chicago.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Chicago skyline and the lakefront harbor"><b>Chicago</b></li>
+        <li class="city" data-city="london"><img src="/img/city-london.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Houses of Parliament and the Thames from above"><b>London</b></li>
+        <li class="city" data-city="tokyo"><img src="/img/city-tokyo.webp" width="480" height="270" loading="lazy" decoding="async" alt="Tokyo Tower and the city from above"><b>Tokyo</b></li>
+        <li class="city" data-city="barcelona"><img src="/img/city-barcelona.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Sagrada Família among the street blocks of Barcelona"><b>Barcelona</b></li>
+        <li class="city" data-city="hongkong"><img src="/img/city-hongkong.webp" width="480" height="270" loading="lazy" decoding="async" alt="Victoria Harbour seen over the green hills of Hong Kong Island"><b>Hong Kong</b></li>
+        <li class="city" data-city="mexicocity"><img src="/img/city-mexicocity.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Palacio de Bellas Artes in the centre of Mexico City"><b>Mexico City</b></li>
+        <li class="city" data-city="venice"><img src="/img/city-venice.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Salute church where the Grand Canal opens to the lagoon"><b>Venice</b></li>
+        <li class="city" data-city="singapore"><img src="/img/city-singapore.webp" width="480" height="270" loading="lazy" decoding="async" alt="Marina Bay Sands and the bay in Singapore"><b>Singapore</b></li>
+        <li class="city" data-city="lisbon"><img src="/img/city-lisbon.webp" width="480" height="270" loading="lazy" decoding="async" alt="Belém Tower on the river in Lisbon"><b>Lisbon</b></li>
+        <li class="city" data-city="sydney"><img src="/img/city-sydney.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Sydney Opera House and the city behind it"><b>Sydney</b></li>
+        <li class="city" data-city="rio"><img src="/img/city-rio.webp" width="480" height="270" loading="lazy" decoding="async" alt="Sugarloaf Mountain and the bays of Rio de Janeiro"><b>Rio de Janeiro</b></li>
+        <li class="city" data-city="kyoto"><img src="/img/city-kyoto.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Golden Pavilion by its pond in Kyoto"><b>Kyoto</b></li>
+        <li class="city" data-city="capetown"><img src="/img/city-capetown.webp" width="480" height="270" loading="lazy" decoding="async" alt="Table Mountain above Cape Town"><b>Cape Town</b></li>
+        <li class="city" data-city="prague"><img src="/img/city-prague.webp" width="480" height="270" loading="lazy" decoding="async" alt="The bridges over the Vltava in Prague"><b>Prague</b></li>
+        <li class="city" data-city="rome"><img src="/img/city-rome.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Colosseum in Rome"><b>Rome</b></li>
+      </ul>
+      <p class="next">Missing yours? <a href="/support/">See which cities could come next</a>. Pictures: map data ©Google, streamed with Cesium.</p>
     </div>
-    <ul class="strip" tabindex="0" aria-label="Cities in City Tour Simulator, scroll sideways">
-      <li><span class="city"><img src="/img/city-sf.webp" width="800" height="450" loading="lazy" alt="The Golden Gate Bridge and the Marin Headlands from above"><b>San Francisco<small>Golden Gate to Twin Peaks</small></b></span></li>
-      <li><span class="city"><img src="/img/city-ghent.webp" width="800" height="450" loading="lazy" alt="Ghent from above, with the Leie and the church towers"><b>Ghent<small>Graslei and the three towers</small></b></span></li>
-      <li><span class="city"><img src="/img/city-nyc.webp" width="800" height="450" loading="lazy" alt="The Brooklyn Bridge and Lower Manhattan from above"><b>New York</b></span></li>
-      <li><span class="city"><img src="/img/city-paris.webp" width="800" height="450" loading="lazy" alt="The Eiffel Tower and Paris from above"><b>Paris</b></span></li>
-      <li><span class="city"><img src="/img/city-london.webp" width="800" height="450" loading="lazy" alt="The Houses of Parliament and the Thames from above"><b>London</b></span></li>
-      <li><span class="city"><img src="/img/city-tokyo.webp" width="800" height="450" loading="lazy" alt="Tokyo Tower and the city from above"><b>Tokyo</b></span></li>
-      <li><a class="city next" href="/support/"><b>Your city next?<small>A new city arrives every month. Back the one you want to see, and it moves up the list.</small></b></a></li>
-    </ul>
   </div>
 </section>
 
@@ -322,21 +378,6 @@ a.city.next:hover{border-color:var(--ink);background:rgba(16,36,43,.05)}
   </div>
 </section>
 
-<section class="section on-night" id="watch" aria-labelledby="watch-h">
-  <div class="wrap watch">
-    <a class="player" href="https://www.youtube.com/@citytoursim" rel="noopener" aria-label="Open the City Tour Simulator YouTube channel">
-      <img src="/img/load-twin-peaks.webp" width="1600" height="900" loading="lazy" decoding="async" alt="">
-      <i aria-hidden="true"></i>
-      <span>Season one. Starts 7 December.</span>
-    </a>
-    <div class="on-night-copy">
-      <h2 id="watch-h">Watch the tours first</h2>
-      <p>Every city gets a season on our channel: the full tours, plus a short every day. Season one starts on 7 December.</p>
-      <p><a class="link-gold" href="https://www.youtube.com/@citytoursim" rel="noopener">Subscribe on YouTube</a></p>
-    </div>
-  </div>
-</section>
-
 <section class="section on-night" id="steam" aria-labelledby="steam-h" style="padding-top:0">
   <div class="wrap steam">
     <div class="copy">
@@ -360,11 +401,11 @@ a.city.next:hover{border-color:var(--ink);background:rgba(16,36,43,.05)}
     <div class="head"><h2 id="faq-h">Questions</h2></div>
     <div class="list">
       <details><summary>What is City Tour Simulator?</summary><p>A game where you visit real cities in photorealistic 3D. Fly between landmarks on narrated tours, or take the drone and explore, alone or with friends.</p></details>
-      <details><summary>Which cities can I visit?</summary><p>San Francisco, Ghent, New York, Paris, London and Tokyo, with a new city every month. Want yours? <a href="/support/">Back a city</a> and help it move up the list.</p></details>
+      <details><summary>Which cities can I visit?</summary><p>Twenty: San Francisco, Ghent, Amsterdam, Paris, New York, Chicago, London, Tokyo, Barcelona, Hong Kong, Mexico City, Venice, Singapore, Lisbon, Sydney, Rio de Janeiro, Kyoto, Cape Town, Prague and Rome. Missing yours? <a href="/support/">See which cities could come next</a>.</p></details>
       <details><summary>Do I need an internet connection?</summary><p>Yes. The cities stream in while you play, using Google's 3D map data.</p></details>
       <details><summary>Can I play with friends?</summary><p>Yes. Host a city and invite friends to fly and tour side by side.</p></details>
       <details><summary>Which platforms?</summary><p>Coming to Windows PC on Steam. A Mac version is planned.</p></details>
-      <details><summary>When does it come out?</summary><p>It is heading to Steam. We will share the date and the store page here and on our channels. The tours start on YouTube on 7 December.</p></details>
+      <details><summary>When does it come out?</summary><p>It is heading to Steam. There is no date yet. We will share it here and on our channels, and you can watch the tours in the meantime.</p></details>
     </div>
   </div>
 </section>
@@ -393,7 +434,7 @@ a.city.next:hover{border-color:var(--ink);background:rgba(16,36,43,.05)}
     <div class="mark"><img src="/img/logo-horizontal-light.svg" width="675" height="156" alt="City Tour Simulator"></div>
     <p>Map data ©Google. 3D tiles: Google Maps Platform, streamed with Cesium. Minimap © OpenStreetMap contributors. Narration voice by ElevenLabs.</p>
     <p><a href="/support/">Back a city</a>: help choose the next city and improve the ones in the game.</p>
-    <p>City Tour Simulator is an independent game. Screenshots are taken in the game and show the Google and Cesium credits, as required.</p>
+    <p>City Tour Simulator is an independent game. All pictures are taken in the game.</p>
   </div>
 </footer>
 
@@ -408,6 +449,51 @@ a.city.next:hover{border-color:var(--ink);background:rgba(16,36,43,.05)}
       btns.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});
     });
   });
+})();
+
+(function(){
+  var $=function(i){return document.getElementById(i)}, all=[], names={}, city='', shown=12;
+  document.querySelectorAll('.city').forEach(function(c){names[c.dataset.city]=c.querySelector('b').textContent});
+  function card(v){
+    var li=document.createElement('li'), a=document.createElement('a'), box=document.createElement('span'), img=new Image(), b=document.createElement('b');
+    a.className='film'; a.rel='noopener';
+    a.href=(v.kind==='short'?'https://www.youtube.com/shorts/':'https://www.youtube.com/watch?v=')+v.id;
+    img.src='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg'; img.alt=''; img.loading='lazy'; img.width=480; img.height=360;
+    box.appendChild(img); b.textContent=v.title; a.append(box,b);
+    if(names[v.city]&&v.kind==='short'){var s=document.createElement('small'); s.textContent=names[v.city]; a.appendChild(s)}
+    li.appendChild(a); return li;
+  }
+  function draw(){
+    ['tour','short'].forEach(function(k){
+      var rows=all.filter(function(v){return v.kind===k&&(!city||v.city===city)});
+      $(k+'-films').hidden=!rows.length;
+      $(k+'-list').replaceChildren.apply($(k+'-list'),(k==='short'?rows.slice(0,shown):rows).map(card));
+      if(k==='short') $('more').hidden=rows.length<=shown;
+    });
+    $('chips').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.city===city))});
+  }
+  function pick(c){city=c; shown=12; draw()}
+  $('more').addEventListener('click',function(){shown+=12; draw()});
+  fetch('/data/videos.json').then(function(r){return r.json()}).then(function(d){
+    all=(d.videos||[]).filter(function(v){return /^[\w-]{11}$/.test(v.id)});
+    if(!all.length) return;
+    var count={};
+    all.forEach(function(v){if(names[v.city]) count[v.city]=(count[v.city]||0)+1});
+    var have=Object.keys(names).filter(function(c){return count[c]});
+    have.forEach(function(c){
+      var b=document.querySelector('.city[data-city="'+c+'"] b'), a=document.createElement('a'), s=document.createElement('small');
+      a.href='#watch'; a.textContent=names[c]; a.addEventListener('click',function(){pick(c)});
+      s.textContent=count[c]+(count[c]===1?' film':' films'); b.replaceChildren(a,s);
+    });
+    if(have.length>1){
+      [''].concat(have).forEach(function(c){
+        var b=document.createElement('button'); b.type='button'; b.dataset.city=c; b.textContent=c?names[c]:'All cities';
+        b.addEventListener('click',function(){pick(c)}); $('chips').appendChild(b);
+      });
+      $('chips').hidden=false;
+    }
+    $('videos').hidden=false; $('season').hidden=true; draw();
+  }).catch(function(){});
 })();
 </script>
 </body>

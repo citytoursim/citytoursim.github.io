@@ -69,64 +69,51 @@
       "slug": "rome",
       "name": "Rome",
       "country": "Italy",
-      "status": "upcoming",
+      "status": "live",
       "backers": 0,
       "raised_usd": 0,
-      "updated": null
+      "updated": null,
+      "thumb": "/img/city-rome.webp"
     },
     {
       "slug": "barcelona",
       "name": "Barcelona",
       "country": "Spain",
-      "status": "upcoming",
+      "status": "live",
       "backers": 0,
       "raised_usd": 0,
-      "updated": null
+      "updated": null,
+      "thumb": "/img/city-barcelona.webp"
     },
     {
       "slug": "amsterdam",
       "name": "Amsterdam",
       "country": "Netherlands",
-      "status": "upcoming",
+      "status": "live",
       "backers": 0,
       "raised_usd": 0,
-      "updated": null
-    },
-    {
-      "slug": "dubai",
-      "name": "Dubai",
-      "country": "United Arab Emirates",
-      "status": "upcoming",
-      "backers": 0,
-      "raised_usd": 0,
-      "updated": null
+      "updated": null,
+      "thumb": "/img/city-amsterdam.webp"
     },
     {
       "slug": "chicago",
       "name": "Chicago",
       "country": "United States",
-      "status": "upcoming",
+      "status": "live",
       "backers": 0,
       "raised_usd": 0,
-      "updated": null
-    },
-    {
-      "slug": "las-vegas",
-      "name": "Las Vegas",
-      "country": "United States",
-      "status": "upcoming",
-      "backers": 0,
-      "raised_usd": 0,
-      "updated": null
+      "updated": null,
+      "thumb": "/img/city-chicago.webp"
     },
     {
       "slug": "venice",
       "name": "Venice",
       "country": "Italy",
-      "status": "upcoming",
+      "status": "live",
       "backers": 0,
       "raised_usd": 0,
-      "updated": null
+      "updated": null,
+      "thumb": "/img/city-venice.webp"
     },
     {
       "slug": "los-angeles",
@@ -141,55 +128,51 @@
       "slug": "sydney",
       "name": "Sydney",
       "country": "Australia",
-      "status": "upcoming",
+      "status": "live",
       "backers": 0,
       "raised_usd": 0,
-      "updated": null
-    },
-    {
-      "slug": "istanbul",
-      "name": "Istanbul",
-      "country": "Türkiye",
-      "status": "upcoming",
-      "backers": 0,
-      "raised_usd": 0,
-      "updated": null
+      "updated": null,
+      "thumb": "/img/city-sydney.webp"
     },
     {
       "slug": "lisbon",
       "name": "Lisbon",
       "country": "Portugal",
-      "status": "upcoming",
+      "status": "live",
       "backers": 0,
       "raised_usd": 0,
-      "updated": null
+      "updated": null,
+      "thumb": "/img/city-lisbon.webp"
     },
     {
       "slug": "prague",
       "name": "Prague",
       "country": "Czechia",
-      "status": "upcoming",
+      "status": "live",
       "backers": 0,
       "raised_usd": 0,
-      "updated": null
+      "updated": null,
+      "thumb": "/img/city-prague.webp"
     },
     {
       "slug": "rio-de-janeiro",
       "name": "Rio de Janeiro",
       "country": "Brazil",
-      "status": "upcoming",
+      "status": "live",
       "backers": 0,
       "raised_usd": 0,
-      "updated": null
+      "updated": null,
+      "thumb": "/img/city-rio.webp"
     },
     {
       "slug": "singapore",
       "name": "Singapore",
       "country": "Singapore",
-      "status": "upcoming",
+      "status": "live",
       "backers": 0,
       "raised_usd": 0,
-      "updated": null
+      "updated": null,
+      "thumb": "/img/city-singapore.webp"
     },
     {
       "slug": "berlin",
@@ -204,10 +187,11 @@
       "slug": "kyoto",
       "name": "Kyoto",
       "country": "Japan",
-      "status": "upcoming",
+      "status": "live",
       "backers": 0,
       "raised_usd": 0,
-      "updated": null
+      "updated": null,
+      "thumb": "/img/city-kyoto.webp"
     },
     {
       "slug": "washington-dc",
@@ -231,10 +215,11 @@
       "slug": "hong-kong",
       "name": "Hong Kong",
       "country": "China (SAR)",
-      "status": "upcoming",
+      "status": "live",
       "backers": 0,
       "raised_usd": 0,
-      "updated": null
+      "updated": null,
+      "thumb": "/img/city-hongkong.webp"
     },
     {
       "slug": "madrid",
@@ -249,19 +234,21 @@
       "slug": "mexico-city",
       "name": "Mexico City",
       "country": "Mexico",
-      "status": "upcoming",
+      "status": "live",
       "backers": 0,
       "raised_usd": 0,
-      "updated": null
+      "updated": null,
+      "thumb": "/img/city-mexicocity.webp"
     },
     {
       "slug": "cape-town",
       "name": "Cape Town",
       "country": "South Africa",
-      "status": "upcoming",
+      "status": "live",
       "backers": 0,
       "raised_usd": 0,
-      "updated": null
+      "updated": null,
+      "thumb": "/img/city-capetown.webp"
     },
     {
       "slug": "florence",
