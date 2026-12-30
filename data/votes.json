@@ -1,5 +1,5 @@
 {
- "_readme": "Votes for the next city on /vote/: the nineteen cities that are finished and wait for their turn. Counted by hand from the comments under the films; one vote per person; \"updated\" is shown as written, e.g. 17 January. Sorted by the page. Take a city out once its films start.",
+ "_readme": "Votes for the next city on /vote/: the eighteen finished cities after San Francisco and Ghent. Counted by hand from the comments under the films; one vote per person; \"updated\" is shown as written, e.g. 17 January. Sorted by the page. Take a city out once its films start.",
  "updated": "",
  "cities": [
   {
@@ -20,11 +20,6 @@
   {
    "name": "Chicago",
    "country": "United States",
-   "votes": 0
-  },
-  {
-   "name": "Ghent",
-   "country": "Belgium",
    "votes": 0
   },
   {
