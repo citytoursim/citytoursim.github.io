@@ -115,10 +115,14 @@
       $('say').textContent=e===429?'Many votes came from your connection today. Please try again tomorrow.':'Your vote did not get through. Please try again.';
     }).then(function(){busy=false;c.b.removeAttribute('aria-disabled')});
   }
+  function byComment(){
+    counter='';$('votes').classList.add('still');
+    $('how').textContent='Write its name in the comments under any of our films. We count the votes every week and show the score here.';
+  }
   get('/data/votes.json',{cache:'no-cache'}).then(function(d){
     cities=d.cities;counter=d.counter;voter=read('cts-voter');mine=voter?read('cts-vote'):null;
-    if(!counter){$('votes').classList.add('still');$('how').textContent='Write its name in the comments under any of our films. We count the votes every week and show the score here.';return}
-    return get(counter+'/votes',{cache:'no-store'}).then(function(s){web=s.cities},function(){});
+    if(!counter)return byComment();
+    return get(counter+'/votes',{cache:'no-store'}).then(function(s){web=s.cities},byComment);
   }).then(function(){
     cities.sort(function(a,b){return votes(b)-votes(a)||a.name.localeCompare(b.name)});draw();
   }).catch(function(){$('say').textContent='The cities could not be loaded. Try again in a moment.'});
