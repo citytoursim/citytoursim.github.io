@@ -281,7 +281,7 @@ html{scroll-behavior:smooth}
   }
   function pick(c){city=c; shown=12; draw()}
   $('more').addEventListener('click',function(){shown+=12; draw()});
-  fetch('/data/videos.json').then(function(r){return r.json()}).then(function(d){
+  fetch('/data/videos.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
     all=(d.videos||[]).filter(function(v){return /^[\w-]{11}$/.test(v.id)});
     if(!all.length) return;
     var count={};
