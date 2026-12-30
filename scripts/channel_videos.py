@@ -19,7 +19,8 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 CHANNEL = "UC2Xm47xxnVs-AUERdJzNKBQ"
-FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CHANNEL
+# the channel's own feed (channel_id=) is sometimes empty; the playlist of all its uploads is not
+FEED = "https://www.youtube.com/feeds/videos.xml?playlist_id=UU" + CHANNEL[2:]
 FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "videos.json")
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
 CITIES = {"sf": "San Francisco", "ghent": "Ghent", "amsterdam": "Amsterdam", "paris": "Paris", "nyc": "New York",
@@ -46,7 +47,7 @@ def parse(xml):
             name = re.sub(r"\s+from above$", "", name)
             name = name.removesuffix("· " + CITIES.get(city, "-")).strip()
         out.append({"id": ident, "title": name.strip(), "city": city, "kind": "short" if short else "tour",
-                    "published": e.findtext("a:published", "", NS)[:10]})
+                    "published": e.findtext("a:published", "", NS)[:16]})
     return out
 
 
@@ -83,6 +84,7 @@ def test():
     assert (e["title"], e["city"], e["kind"]) == ("The copy of San Francisco's bridge", "lisbon", "short"), e
     assert (b["city"], b["kind"]) == ("rome", "tour") and b["title"].startswith("Rome from Above"), b
     assert parse('<feed xmlns="http://www.w3.org/2005/Atom"></feed>') == []
+    assert a["published"] == "2027-01-11T10:00", a           # with the time: several films can come on one day
     old = [{"id": "ccccccccccc", "published": "2026-01-01"}, {"id": "ddddddddddd", "published": "2026-01-02"}]
     assert [v["id"] for v in merge(old, [a], lambda i: i == "ccccccccccc")] == ["aaaaaaaaaaa", "ccccccccccc"]
     print("all good")
