@@ -204,6 +204,7 @@ body{position:relative}
 </main>
 <div id="film" role="dialog" aria-modal="true" aria-label="Film" hidden><div id="film-box"></div></div>
 
+<script src="/js/films.js"></script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)}, CITY='sf', stops=[], at=-1, screen='title', body=document.body, bg=$('bg');
@@ -282,8 +283,8 @@ body{position:relative}
   });
   addEventListener('hashchange',function(){route()});addEventListener('popstate',function(){if(!location.hash&&screen!=='title')route()});
 
-  Promise.all([get('/data/cities/'+CITY+'.json'),fetch('/data/videos.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return {videos:[]}})]).then(function(r){
-    var films={};r[1].videos.forEach(function(v){if(v.city===CITY&&v.kind==='short')films[plain(v.title)]=v.id});
+  Promise.all([get('/data/cities/'+CITY+'.json'),allFilms()]).then(function(r){
+    var films={};r[1].forEach(function(v){if(v.city===CITY&&v.kind==='short')films[plain(v.title)]=v.id});
     $('t-coords').textContent=r[0].coords;stops=r[0].stops;
     stops.forEach(function(s,i){
       var id=films[plain(s.title)];if(/^[\w-]{11}$/.test(id||''))s.film=id;

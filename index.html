@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>City Tour Simulator: Explore real cities</title>
-<meta name="description" content="We film one city at a time, from the air. A new film every day.">
+<meta name="description" content="We film one city at a time, from the air.">
 <meta name="theme-color" content="#0e0c12">
 <link rel="icon" type="image/svg+xml" href="/img/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
@@ -109,7 +109,7 @@ html{scroll-behavior:smooth}
   <div class="name">
     <p class="kicker">The latest film</p>
     <h1 id="title">Why the Golden Gate Bridge is orange</h1>
-    <p class="tag">We film one city at a time, from the air. A new film every day.</p>
+    <p class="tag">We film one city at a time, from the air.</p>
   </div>
   <nav class="menu" aria-label="Main">
     <a class="go" id="latest" href="https://www.youtube.com/shorts/JT5GEUH4D9s" rel="noopener">Watch it</a>
@@ -217,7 +217,7 @@ html{scroll-behavior:smooth}
   <div class="wrap">
     <div class="head"><h2 id="faq-h">Questions</h2></div>
     <div class="list">
-      <details><summary>What is City Tour Simulator?</summary><p>Short films about cities, made by flying through a 3D map. One a day.</p></details>
+      <details><summary>What is City Tour Simulator?</summary><p>Short films about cities, made by flying through a 3D map.</p></details>
       <details><summary>Which cities will you cover?</summary><p>San Francisco, Ghent, Amsterdam, Barcelona, Cape Town, Chicago, Hong Kong, Kyoto, Lisbon, London, Mexico City, New York, Paris, Prague, Rio de Janeiro, Rome, Singapore, Sydney, Tokyo and Venice. <a href="/vote/">Vote for the next city</a>.</p></details>
       <details><summary>How are the films made?</summary><p>In Google's 3D map, with our own software. We check the facts first. The voice is AI.</p></details>
       <details><summary>Where can I watch?</summary><p>Here and on the channels below.</p></details>
@@ -252,6 +252,7 @@ html{scroll-behavior:smooth}
   </div>
 </footer>
 
+<script src="/js/films.js"></script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)}, all=[], names={}, city='', shown=12;
@@ -287,10 +288,10 @@ html{scroll-behavior:smooth}
   }
   function pick(c){city=c; shown=12; draw()}
   $('more').addEventListener('click',function(){shown+=12; draw()});
-  fetch('/data/videos.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
-    all=(d.videos||[]).filter(function(v){return /^[\w-]{11}$/.test(v.id)});
+  allFilms().then(function(d){
+    all=d;
     if(!all.length) return;
-    latest(all.filter(function(v){return v.kind==='short'}).sort(function(a,b){return a.published<b.published?1:-1})[0]);
+    latest(all.filter(function(v){return v.kind==='short'})[0]);
     var count={};
     all.forEach(function(v){if(names[v.city]) count[v.city]=(count[v.city]||0)+1});
     var have=Object.keys(names).filter(function(c){return count[c]});
