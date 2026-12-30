@@ -46,6 +46,14 @@
 .fine{margin-top:26px;color:var(--dim);font-size:15px;max-width:72ch}
 .fine a,.after a{color:var(--gold)}
 .credit{margin-top:44px}
+/* after a vote: pass it on */
+.share{position:sticky;bottom:0;z-index:2;margin:26px calc(-1*var(--x)) 0;padding:18px var(--x);background:rgba(20,17,26,.97);border-top:2px solid var(--gold);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.share[hidden]{display:none}
+.share p{font-size:19px;max-width:60ch}
+.share div{display:flex;flex-wrap:wrap;gap:10px}
+.share .btn{min-height:50px;font:inherit;font-size:17px;color:inherit;border:0;border-radius:0;cursor:pointer}
+.share .btn.main{background:var(--gold);color:#17120a;font-weight:700}
+.share .btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -58,6 +66,7 @@
     <p class="kicker">Vote</p>
     <h1 id="h">Which city should come next?</h1>
     <p class="lede" id="how">Your vote decides where we go next. You can change it any time.</p>
+    <div class="cta" id="one" hidden><button class="go" id="one-b" type="button"></button></div>
   </section>
 
   <section class="block" aria-labelledby="vote-h">
@@ -67,14 +76,19 @@
     <noscript><p class="error">Turn on JavaScript to see the score.</p></noscript>
   </section>
 
-  <p class="fine">One vote per person. We store your choice with a random number, not your name.</p>
+  <p class="fine">One vote per person. We store your choice and the link you came through with a random number, not your name.</p>
 </main>
+<div class="share" id="share" role="region" aria-label="Share your city" hidden>
+  <p id="share-t" role="status"></p>
+  <div><button class="btn main" id="send" type="button">Share</button><a class="btn" id="wa" rel="noopener" target="_blank">WhatsApp</a><button class="btn" id="copy" type="button">Copy link</button></div>
+</div>
 <p class="credit">Google Maps · Cesium ion</p>
 </div>
 
 <script>
 (function(){
-  var $=function(id){return document.getElementById(id)}, FIRST=25, cities=[], counter='', web={}, mine=null, voter=null, busy=false;
+  var $=function(id){return document.getElementById(id)}, FIRST=25, cities=[], counter='', web={}, mine=null, voter=null, busy=false, asked=null;
+  var from=new URLSearchParams(location.search).get('for');      // came in through /vote/<city>/
   function el(t,x){var e=document.createElement(t);if(x!=null)e.textContent=x;return e}
   function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function keep(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -89,8 +103,32 @@
   function total(){return cities.reduce(function(n,c){return n+votes(c)},0)}
   function open(){return total()>=FIRST}      // a handful of votes says little: the score appears once there are enough
   function say(){
-    var me=cities.find(function(c){return c.id===mine});
-    $('say').textContent=(me?'You voted for '+me.name+'. ':'')+(open()?total()+' votes so far':counter?'Voting has just opened. The score appears after the first '+FIRST+' votes.':'');
+    $('say').textContent=(open()?total()+' votes so far':counter?'Voting has just opened. The score appears after the first '+FIRST+' votes.':'');
+  }
+  function link(c){return 'https://citytoursim.com/vote/'+c.id+'/'}
+  function words(c){return 'I voted for '+c.name+' as the next city to film from the air. Help me get it there:'}
+  function share(){
+    var c=cities.find(function(c){return c.id===mine}); $('share').hidden=!c||!counter; if(!c||!counter)return;
+    var t='You voted for '+c.name+'. ', up=cities.filter(function(o){return votes(o)>votes(c)}).sort(function(a,b){return votes(a)-votes(b)})[0];
+    if(!open())t+='Know people from there? Send them this.';
+    else if(up)t+='It is '+(votes(up)-votes(c))+' behind '+up.name+'. Know people from there?';
+    else t+='It is in the lead. Keep it there.';
+    $('share-t').textContent=t; $('send').hidden=!navigator.share; $('copy').classList.toggle('main',!navigator.share);
+    $('wa').href='https://wa.me/?text='+encodeURIComponent(words(c)+' '+link(c));
+  }
+  $('send').onclick=function(){var c=cities.find(function(c){return c.id===mine});navigator.share({title:c.name+' next?',text:words(c),url:link(c)}).catch(function(){})};
+  $('copy').onclick=function(){
+    var c=cities.find(function(c){return c.id===mine}), b=this;
+    navigator.clipboard.writeText(link(c)).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy link'},2000)},function(){prompt('Copy this link:',link(c))});
+  };
+  // someone shared a city with you: ask about that one first, the others stay below
+  function ask(){
+    if(!asked||!counter){$('one').hidden=true;return}
+    var yes=mine===asked.id;
+    $('h').textContent=asked.name+' next?';
+    $('how').textContent=yes?'Your vote is in.':'We film one city at a time, from the air. The votes decide which one is next.';
+    $('one').hidden=yes; $('one-b').textContent='Vote for '+asked.name; $('one-b').onclick=function(){choose(asked)};
+    $('vote-h').textContent=yes?'The cities':'Or choose another';
   }
   // the order is set once, when the page opens: a list that jumps under your finger is no fun
   function draw(){
@@ -107,13 +145,13 @@
       c.n.textContent=n?n+(n===1?' vote':' votes'):'';
       c.bar.style.width=n?n/max*100+'%':0;
     });
-    say();
+    say(); ask(); share();
   }
   function choose(c){
     if(busy||c.id===mine)return;
     busy=true;c.b.setAttribute('aria-disabled','true');
     if(!voter){voter=uuid();keep('cts-voter',voter)}
-    get(counter+'/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({voter:voter,city:c.id})}).then(function(d){
+    get(counter+'/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({voter:voter,city:c.id,via:asked?asked.id:undefined})}).then(function(d){
       web=d.cities;mine=c.id;keep('cts-vote',mine);draw();
     }).catch(function(e){
       $('say').textContent=e===429?'Many votes came from your connection today. Please try again tomorrow.':'Your vote did not get through. Please try again.';
@@ -124,7 +162,9 @@
     $('how').textContent='Write its name in the comments under any of our films. We count the votes every week and show the score here.';
   }
   get('/data/votes.json',{cache:'no-cache'}).then(function(d){
-    cities=d.cities;counter=d.counter;voter=read('cts-voter');mine=voter?read('cts-vote'):null;
+    cities=d.cities;counter=d.counter;asked=cities.find(function(c){return c.id===from})||null;
+    if(asked)$('bg').style.backgroundImage='linear-gradient(90deg,rgba(14,12,18,.88),rgba(14,12,18,.6)),url(/img/vote/'+asked.id+'.webp)';
+    voter=read('cts-voter');mine=voter?read('cts-vote'):null;
     if(!counter)return byComment();
     return get(counter+'/votes',{cache:'no-store'}).then(function(s){web=s.cities},byComment);
   }).then(function(){
