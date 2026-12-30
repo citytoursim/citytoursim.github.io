@@ -36,13 +36,15 @@ def parse(xml):
             continue
         links = " ".join(l.get("href", "") for l in e.findall("a:link", NS))
         short = "/shorts/" in links or "#shorts" in title.lower()
-        # the titles end in "· San Francisco City Tour"; otherwise the city's name anywhere in the title
-        city = next((c for c, n in CITIES.items() if f"{n} City Tour" in title), None) or \
+        # the titles end in "· San Francisco" or "· San Francisco City Tour"; otherwise the city's name anywhere in the title
+        city = next((c for c, n in CITIES.items() if title.endswith("· " + n)), None) or \
+            next((c for c, n in CITIES.items() if f"{n} City Tour" in title), None) or \
             next((c for c, n in CITIES.items() if re.search(rf"\b{re.escape(n)}\b", title)), None)
         name = re.sub(r"\s*#\w+", "", title)
         if short:
             name = re.sub(r"\s*·[^·]*City Tour\s*$", "", name)
             name = re.sub(r"\s+from above$", "", name)
+            name = name.removesuffix("· " + CITIES.get(city, "-")).strip()
         out.append({"id": ident, "title": name.strip(), "city": city, "kind": "short" if short else "tour",
                     "published": e.findtext("a:published", "", NS)[:10]})
     return out
@@ -74,9 +76,11 @@ def test():
     xml = ('<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns="http://www.w3.org/2005/Atom">'
            + entry("aaaaaaaaaaa", "Golden Gate Bridge from above · San Francisco City Tour #Shorts", "https://www.youtube.com/shorts/aaaaaaaaaaa")
            + entry("bbbbbbbbbbb", "Rome from Above · 15 Landmarks City Tour (4K)", "https://www.youtube.com/watch?v=bbbbbbbbbbb")
+           + entry("eeeeeeeeeee", "The copy of San Francisco's bridge · Lisbon", "https://www.youtube.com/shorts/eeeeeeeeeee")
            + entry("bad id", "x", "") + "</feed>")
-    a, b = parse(xml)
+    a, b, e = parse(xml)
     assert (a["title"], a["city"], a["kind"]) == ("Golden Gate Bridge", "sf", "short"), a
+    assert (e["title"], e["city"], e["kind"]) == ("The copy of San Francisco's bridge", "lisbon", "short"), e
     assert (b["city"], b["kind"]) == ("rome", "tour") and b["title"].startswith("Rome from Above"), b
     assert parse('<feed xmlns="http://www.w3.org/2005/Atom"></feed>') == []
     old = [{"id": "ccccccccccc", "published": "2026-01-01"}, {"id": "ddddddddddd", "published": "2026-01-02"}]
