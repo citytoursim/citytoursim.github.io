@@ -49,6 +49,7 @@
 .other.on input{border:2px solid var(--gold)}
 .other p{flex-basis:100%;min-height:1.5em}
 #say{min-height:1.5em}
+#check:not(:empty){margin-bottom:14px}
 @media (prefers-reduced-motion:reduce){.votes i{transition:none}}
 .after{margin-top:22px;max-width:60ch;font-size:17px}
 .fine{margin-top:26px;color:var(--dim);font-size:15px;max-width:72ch}
@@ -79,13 +80,14 @@
 
   <section class="block" aria-labelledby="vote-h">
     <div class="block-head"><h2 class="kicker" id="vote-h">The cities</h2><p id="say" role="status"></p></div>
+    <div id="check"></div>
     <ul class="votes" id="votes"></ul>
     <form class="other" id="other" hidden><label for="wish">Not on the list?<input id="wish" name="wish" maxlength="40" autocomplete="off" placeholder="Your city" required></label><button class="btn" type="submit">Vote</button><p id="wish-t" role="status"></p></form>
     <p class="after" id="after" hidden>Yours isn't here? Write its name under any of our films on <a href="https://www.youtube.com/@citytoursim" rel="noopener">YouTube</a>, <a href="https://www.tiktok.com/@citytoursim" rel="noopener">TikTok</a> or <a href="https://www.instagram.com/citytoursim/" rel="noopener">Instagram</a>.</p>
     <noscript><p class="error">Turn on JavaScript to see the score.</p></noscript>
   </section>
 
-  <p class="fine">One vote per person. You can change it. We store your choice, the link you came through and a random number, not your name.</p>
+  <p class="fine">One vote per person. You can change it. We store your choice, the link you came through and a random number, not your name. Cloudflare checks that you are not a bot (<a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">privacy</a>).</p>
 </main>
 <div class="share" id="share" role="region" aria-label="Share your city" hidden>
   <p id="share-t" role="status"></p>
@@ -97,7 +99,7 @@
 <script src="/js/films.js?2"></script>
 <script>
 (function(){
-  var $=function(id){return document.getElementById(id)}, FIRST=25, cities=[], counter='', web={}, mine=null, voter=null, busy=false, asked=null, wish='', done={};
+  var $=function(id){return document.getElementById(id)}, FIRST=25, cities=[], counter='', web={}, mine=null, voter=null, busy=false, asked=null, wish='', done={}, key='', widget=null, waiting=null;
   var from=new URLSearchParams(location.search).get('for');      // came in through /vote/<city>/
   function el(t,x){var e=document.createElement(t);if(x!=null)e.textContent=x;return e}
   function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -159,15 +161,36 @@
     $('other').hidden=!counter; $('other').classList.toggle('on',mine==='other'); if(mine==='other'&&!$('wish').value)$('wish').value=wish;
     say(); ask(); share();
   }
+  // Cloudflare's bot check: loaded at the first vote, shows itself only when it wants a click. One token per vote.
+  function script(){
+    return window.turnstile?Promise.resolve():new Promise(function(ok,no){
+      var s=el('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.onload=ok;s.onerror=function(){s.remove();no('check')};document.head.appendChild(s);
+    });
+  }
+  function token(){
+    if(!key)return Promise.resolve();
+    return script().then(function(){return new Promise(function(ok,no){
+      var t=setTimeout(function(){end(no)('check')},90000);
+      function end(f){return function(v){clearTimeout(t);waiting=null;f(v)}}
+      waiting={ok:end(ok),no:end(no)};
+      if(widget!==null){turnstile.reset(widget);turnstile.execute(widget);return}
+      widget=turnstile.render('#check',{sitekey:key,theme:'dark',appearance:'interaction-only',execution:'execute',retry:'never','refresh-expired':'manual',
+        callback:function(v){if(waiting)waiting.ok(v)},
+        'error-callback':function(){if(waiting)waiting.no('check');return true},
+        'before-interactive-callback':function(){$('say').textContent='One click to show you are not a bot.';$('check').scrollIntoView({block:'center'})},
+        'after-interactive-callback':function(){say()}});
+      turnstile.execute(widget);
+    })});
+  }
   function choose(c){
     if(busy||c.id===mine&&c.id!=='other')return;
     busy=true;if(c.b)c.b.setAttribute('aria-disabled','true');$('wish-t').textContent='';
     if(!voter){voter=uuid();keep('cts-voter',voter)}
-    get(counter+'/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({voter:voter,city:c.id,via:asked?asked.id:undefined,wish:c.wish})}).then(function(d){
+    token().then(function(check){return get(counter+'/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({voter:voter,city:c.id,via:asked?asked.id:undefined,wish:c.wish,check:check})})}).then(function(d){
       web=d.cities;mine=c.id;wish=c.wish||'';keep('cts-vote',mine);keep('cts-wish',wish);if(!wish)$('wish').value='';draw();
       if(wish)$('wish-t').textContent='Thanks. '+wish+' is noted.';
     }).catch(function(e){
-      $(c.wish?'wish-t':'say').textContent=e===400?'Please type just the name of a city.':e===429?'Many votes came from your connection today. Please try again tomorrow.':'Your vote did not get through. Please try again.';
+      $(c.wish?'wish-t':'say').textContent=e===400?'Please type just the name of a city.':e===403||e==='check'?'The check for bots did not work. Please try again, or without an ad blocker.':e===429?'Many votes came from your connection today. Please try again tomorrow.':'Your vote did not get through. Please try again.';
     }).then(function(){busy=false;if(c.b)c.b.removeAttribute('aria-disabled')});
   }
   function plain(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}]/gu,'')}
@@ -191,7 +214,7 @@
       var a=el('a','Watch '+CITIES[from][0]);a.href='/?city='+from+'#watch';
       $('how').textContent='We filmed '+CITIES[from][0]+'. ';$('how').append(a,'. Your vote decides what comes next.');
     }
-    counter=d.counter;asked=cities.find(function(c){return c.id===from})||null;
+    counter=d.counter;key=d.check||'';asked=cities.find(function(c){return c.id===from})||null;
     if(asked)$('bg').style.backgroundImage='linear-gradient(90deg,rgba(14,12,18,.88),rgba(14,12,18,.6)),url(/img/vote/'+asked.id+'.webp)';
     voter=read('cts-voter');mine=voter?read('cts-vote'):null;wish=read('cts-wish')||'';if(mine==='other'&&!wish||done[mine])mine=null;
     if(!counter)return byComment();

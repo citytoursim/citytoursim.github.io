@@ -1,6 +1,7 @@
 {
  "_readme": "Votes for the next city on /vote/: the eighteen finished cities after San Francisco and Ghent. The site's own votes come from the counter; \"votes\" here are the ones written in comments, added by hand, and the page adds them up. Take a city out here and in the counter once its films start.",
  "counter": "https://votes.citytoursim.workers.dev",
+ "check": "0x4AAAAAAHJzWKxsexSH08TB",
  "cities": [
   {
    "id": "amsterdam",
