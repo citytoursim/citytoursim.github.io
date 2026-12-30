@@ -57,7 +57,7 @@
   <section class="intro" aria-labelledby="h">
     <p class="kicker">Vote</p>
     <h1 id="h">Which city should come next?</h1>
-    <p class="lede" id="how">Pick a city. The score counts right away, and you can change your mind.</p>
+    <p class="lede" id="how">Pick a city. Your vote counts right away, and you can change your mind.</p>
   </section>
 
   <section class="block" aria-labelledby="vote-h">
@@ -74,7 +74,7 @@
 
 <script>
 (function(){
-  var $=function(id){return document.getElementById(id)}, cities=[], counter='', web={}, mine=null, voter=null, busy=false;
+  var $=function(id){return document.getElementById(id)}, FIRST=25, cities=[], counter='', web={}, mine=null, voter=null, busy=false;
   function el(t,x){var e=document.createElement(t);if(x!=null)e.textContent=x;return e}
   function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function keep(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -86,9 +86,11 @@
   }
   function get(u,o){return fetch(u,o).then(function(r){if(!r.ok)throw r.status;return r.json()})}
   function votes(c){return (web[c.id]||0)+(c.votes||0)}
+  function total(){return cities.reduce(function(n,c){return n+votes(c)},0)}
+  function open(){return total()>=FIRST}      // a handful of votes says little: the score appears once there are enough
   function say(){
-    var sum=cities.reduce(function(n,c){return n+votes(c)},0), me=cities.find(function(c){return c.id===mine});
-    $('say').textContent=(me?'You voted for '+me.name+'. ':'')+(sum?sum+(sum===1?' vote':' votes')+' so far':counter?'No votes yet: yours could be the first.':'');
+    var me=cities.find(function(c){return c.id===mine});
+    $('say').textContent=(me?'You voted for '+me.name+'. ':'')+(open()?total()+' votes so far':counter?'Voting has just opened. The score appears after the first '+FIRST+' votes.':'');
   }
   // the order is set once, when the page opens: a list that jumps under your finger is no fun
   function draw(){
@@ -101,8 +103,9 @@
         var li=el('li');li.appendChild(c.b);$('votes').appendChild(li);
       }
       if(counter)c.b.setAttribute('aria-pressed',String(c.id===mine));
-      c.n.textContent=votes(c)?votes(c)+(votes(c)===1?' vote':' votes'):'';
-      c.bar.style.width=max?votes(c)/max*100+'%':0;
+      var n=open()?votes(c):0;
+      c.n.textContent=n?n+(n===1?' vote':' votes'):'';
+      c.bar.style.width=n?n/max*100+'%':0;
     });
     say();
   }
@@ -125,7 +128,7 @@
     if(!counter)return byComment();
     return get(counter+'/votes',{cache:'no-store'}).then(function(s){web=s.cities},byComment);
   }).then(function(){
-    cities.sort(function(a,b){return votes(b)-votes(a)||a.name.localeCompare(b.name)});draw();
+    cities.sort(function(a,b){return (open()?votes(b)-votes(a):0)||a.name.localeCompare(b.name)});draw();
   }).catch(function(){$('say').textContent='The cities could not be loaded. Try again in a moment.'});
 })();
 </script>
