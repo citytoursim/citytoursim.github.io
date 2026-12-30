@@ -280,7 +280,7 @@ body{position:relative}
   });
   addEventListener('hashchange',function(){route()});addEventListener('popstate',function(){if(!location.hash&&screen!=='title')route()});
 
-  Promise.all([get('/data/cities/'+CITY+'.json'),get('/data/videos.json').catch(function(){return {videos:[]}})]).then(function(r){
+  Promise.all([get('/data/cities/'+CITY+'.json'),fetch('/data/videos.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return {videos:[]}})]).then(function(r){
     var films={};r[1].videos.forEach(function(v){if(v.city===CITY&&v.kind==='short')films[plain(v.title)]=v.id});
     $('t-coords').textContent=r[0].coords;stops=r[0].stops;
     stops.forEach(function(s,i){
