@@ -1,93 +1,111 @@
 {
- "_readme": "Votes for the next city on /vote/: the eighteen finished cities after San Francisco and Ghent. Counted by hand from the comments under the films; one vote per person; \"updated\" is shown as written, e.g. 17 January. Sorted by the page. Take a city out once its films start.",
- "updated": "",
+ "_readme": "Votes for the next city on /vote/: the eighteen finished cities after San Francisco and Ghent. The site's own votes come from the counter; \"votes\" here are the ones written in comments, added by hand, and the page adds them up. Take a city out here and in the counter once its films start.",
+ "counter": "https://votes.citytoursim.workers.dev",
  "cities": [
   {
+   "id": "amsterdam",
    "name": "Amsterdam",
    "country": "Netherlands",
    "votes": 0
   },
   {
+   "id": "barcelona",
    "name": "Barcelona",
    "country": "Spain",
    "votes": 0
   },
   {
+   "id": "capetown",
    "name": "Cape Town",
    "country": "South Africa",
    "votes": 0
   },
   {
+   "id": "chicago",
    "name": "Chicago",
    "country": "United States",
    "votes": 0
   },
   {
+   "id": "hongkong",
    "name": "Hong Kong",
    "country": "Hong Kong",
    "votes": 0
   },
   {
+   "id": "kyoto",
    "name": "Kyoto",
    "country": "Japan",
    "votes": 0
   },
   {
+   "id": "lisbon",
    "name": "Lisbon",
    "country": "Portugal",
    "votes": 0
   },
   {
+   "id": "london",
    "name": "London",
    "country": "United Kingdom",
    "votes": 0
   },
   {
+   "id": "mexicocity",
    "name": "Mexico City",
    "country": "Mexico",
    "votes": 0
   },
   {
+   "id": "nyc",
    "name": "New York",
    "country": "United States",
    "votes": 0
   },
   {
+   "id": "paris",
    "name": "Paris",
    "country": "France",
    "votes": 0
   },
   {
+   "id": "prague",
    "name": "Prague",
    "country": "Czechia",
    "votes": 0
   },
   {
+   "id": "rio",
    "name": "Rio de Janeiro",
    "country": "Brazil",
    "votes": 0
   },
   {
+   "id": "rome",
    "name": "Rome",
    "country": "Italy",
    "votes": 0
   },
   {
+   "id": "singapore",
    "name": "Singapore",
    "country": "Singapore",
    "votes": 0
   },
   {
+   "id": "sydney",
    "name": "Sydney",
    "country": "Australia",
    "votes": 0
   },
   {
+   "id": "tokyo",
    "name": "Tokyo",
    "country": "Japan",
    "votes": 0
   },
   {
+   "id": "venice",
    "name": "Venice",
    "country": "Italy",
    "votes": 0

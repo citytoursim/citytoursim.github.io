@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vote for the next city: City Tour Simulator</title>
-<meta name="description" content="Which city should come next? Vote in the comments under any of our films, and see the score here.">
+<meta name="description" content="Which city should come next? Vote for the city whose films come next, and see the score.">
 <meta name="theme-color" content="#0e0c12">
 <link rel="icon" type="image/svg+xml" href="/img/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vote for the next city: City Tour Simulator">
-<meta property="og:description" content="Which city should come next? Vote in the comments under any of our films, and see the score here.">
+<meta property="og:description" content="Which city should come next? Vote for the city whose films come next, and see the score.">
 <meta property="og:image" content="https://citytoursim.com/og.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/css/app.css">
@@ -27,17 +27,23 @@
 .btn:hover{background:rgba(255,255,255,.26)}
 .block{margin-top:calc(70*var(--u))}
 .block-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 20px;margin-bottom:14px;color:var(--dim)}
-.votes{display:grid;gap:10px}
-.votes.even{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px 16px}
-.votes li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 20px;min-height:62px;padding:10px 18px 10px 24px;background:rgba(0,0,0,.5);border:1px solid var(--line)}
-.votes.even li::before{content:"";position:absolute;left:0;top:50%;width:3px;height:26px;background:var(--gold);transform:translateY(-50%)}
+.votes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px 16px}
+.votes button{position:relative;width:100%;height:100%;min-height:78px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 16px;padding:12px 18px 14px 24px;text-align:left;font:inherit;color:inherit;background:rgba(0,0,0,.5);border:1px solid var(--line);border-radius:0;cursor:pointer}
+.votes button::before{content:"";position:absolute;left:0;top:50%;width:3px;height:26px;background:var(--gold);transform:translateY(-50%)}
+.votes button:hover{background:rgba(255,255,255,.12)}
+.votes button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.votes button[aria-pressed=true]{border:2px solid var(--gold);padding:11px 17px 13px 23px}
+.votes button[aria-disabled=true]{cursor:progress}
 .votes span{font-size:22px;font-weight:300;line-height:1.25}
 .votes small{display:block;font-size:14.5px;font-weight:400;color:var(--dim)}
-.votes b{color:var(--gold);white-space:nowrap}
-.votes i{position:absolute;left:0;bottom:-1px;height:3px;background:var(--gold)}
+.votes b{color:var(--gold);white-space:nowrap;text-align:right;font-size:17px}
+.votes i{position:absolute;left:0;bottom:-1px;height:3px;background:var(--gold);transition:width .5s}
+.still button{cursor:default}.still button:hover{background:rgba(0,0,0,.5)}
+#say{min-height:1.5em}
+@media (prefers-reduced-motion:reduce){.votes i{transition:none}}
 .after{margin-top:22px;max-width:60ch;font-size:17px}
 .fine{margin-top:26px;color:var(--dim);font-size:15px;max-width:72ch}
-.fine a{color:var(--gold)}
+.fine a,.after a{color:var(--gold)}
 .credit{margin-top:44px}
 </style>
 </head>
@@ -50,34 +56,73 @@
   <section class="intro" aria-labelledby="h">
     <p class="kicker">Vote</p>
     <h1 id="h">Which city should come next?</h1>
-    <p class="lede">Write its name in the comments under any of our films. We count the votes every week and show the score here.</p>
-    <div class="cta"><a class="go" href="https://www.youtube.com/@citytoursim" rel="noopener">Vote on YouTube</a><a class="btn" href="https://www.tiktok.com/@citytoursim" rel="noopener">TikTok</a><a class="btn" href="https://www.instagram.com/citytoursim/" rel="noopener">Instagram</a></div>
+    <p class="lede" id="how">Pick a city. The score counts right away, and you can change your mind.</p>
   </section>
 
   <section class="block" aria-labelledby="vote-h">
-    <div class="block-head"><h2 class="kicker" id="vote-h">The cities</h2><p id="when"></p></div>
-    <ol class="votes" id="votes"></ol>
-    <p class="after">Yours isn't here? Write its name anyway: it tells us which cities to add.</p>
+    <div class="block-head"><h2 class="kicker" id="vote-h">The cities</h2><p id="say" role="status"></p></div>
+    <ul class="votes" id="votes"></ul>
+    <p class="after">Yours isn't here? Write its name under any of our films on <a href="https://www.youtube.com/@citytoursim" rel="noopener">YouTube</a>, <a href="https://www.tiktok.com/@citytoursim" rel="noopener">TikTok</a> or <a href="https://www.instagram.com/citytoursim/" rel="noopener">Instagram</a>. It tells us which cities to add.</p>
     <noscript><p class="error">Turn on JavaScript to see the score.</p></noscript>
   </section>
 
-  <p class="fine">One vote per person. San Francisco and Ghent come first, and your votes help decide what follows; now and then a city has to wait a little longer.</p>
+  <p class="fine">One vote per person. We keep your choice with a random number, not your name. San Francisco and Ghent come first, and your votes help decide what follows; now and then a city has to wait a little longer.</p>
 </main>
 <p class="credit">Google Maps · Cesium ion</p>
 </div>
 
 <script>
-fetch('/data/votes.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-  var list=document.getElementById('votes'), max=Math.max.apply(null,d.cities.map(function(c){return c.votes||0}));
-  function el(t,x){var e=document.createElement(t);if(x)e.textContent=x;return e}
-  document.getElementById('when').textContent=max&&d.updated?'Counted on '+d.updated:'No votes counted yet: yours could be the first.';
-  list.classList.toggle('even',!max);
-  d.cities.map(function(c,i){c.i=i;return c}).sort(function(a,b){return max?(b.votes||0)-(a.votes||0)||a.i-b.i:a.name.localeCompare(b.name)}).forEach(function(c){
-    var li=el('li'), n=el('span',c.name); n.appendChild(el('small',c.country)); li.appendChild(n);
-    if(max){li.appendChild(el('b',(c.votes||0)+(c.votes===1?' vote':' votes')));var bar=el('i');bar.style.width=(c.votes||0)/max*100+'%';bar.setAttribute('aria-hidden','true');li.appendChild(bar)}
-    list.appendChild(li);
-  });
-}).catch(function(){document.getElementById('votes').appendChild(Object.assign(document.createElement('li'),{textContent:'The score could not be loaded. Try again in a moment.'}))});
+(function(){
+  var $=function(id){return document.getElementById(id)}, cities=[], counter='', web={}, mine=null, voter=null, busy=false;
+  function el(t,x){var e=document.createElement(t);if(x!=null)e.textContent=x;return e}
+  function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function keep(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function uuid(){
+    if(crypto.randomUUID)return crypto.randomUUID();
+    var b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;
+    var h=Array.from(b,function(x){return x.toString(16).padStart(2,'0')}).join('');
+    return [h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-');
+  }
+  function get(u,o){return fetch(u,o).then(function(r){if(!r.ok)throw r.status;return r.json()})}
+  function votes(c){return (web[c.id]||0)+(c.votes||0)}
+  function say(){
+    var sum=cities.reduce(function(n,c){return n+votes(c)},0), me=cities.find(function(c){return c.id===mine});
+    $('say').textContent=(me?'You voted for '+me.name+'. ':'')+(sum?sum+(sum===1?' vote':' votes')+' so far':counter?'No votes yet: yours could be the first.':'');
+  }
+  // the order is set once, when the page opens: a list that jumps under your finger is no fun
+  function draw(){
+    var max=Math.max.apply(null,cities.map(votes));
+    cities.forEach(function(c){
+      if(!c.b){
+        c.b=el('button');c.b.type='button';var s=el('span',c.name);s.appendChild(el('small',c.country));c.b.appendChild(s);
+        c.n=c.b.appendChild(el('b'));c.bar=c.b.appendChild(el('i'));c.bar.setAttribute('aria-hidden','true');
+        if(counter)c.b.onclick=function(){choose(c)};else c.b.disabled=true;
+        var li=el('li');li.appendChild(c.b);$('votes').appendChild(li);
+      }
+      if(counter)c.b.setAttribute('aria-pressed',String(c.id===mine));
+      c.n.textContent=votes(c)?votes(c)+(votes(c)===1?' vote':' votes'):'';
+      c.bar.style.width=max?votes(c)/max*100+'%':0;
+    });
+    say();
+  }
+  function choose(c){
+    if(busy||c.id===mine)return;
+    busy=true;c.b.setAttribute('aria-disabled','true');
+    if(!voter){voter=uuid();keep('cts-voter',voter)}
+    get(counter+'/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({voter:voter,city:c.id})}).then(function(d){
+      web=d.cities;mine=c.id;keep('cts-vote',mine);draw();
+    }).catch(function(e){
+      $('say').textContent=e===429?'Many votes came from your connection today. Please try again tomorrow.':'Your vote did not get through. Please try again.';
+    }).then(function(){busy=false;c.b.removeAttribute('aria-disabled')});
+  }
+  get('/data/votes.json',{cache:'no-cache'}).then(function(d){
+    cities=d.cities;counter=d.counter;voter=read('cts-voter');mine=voter?read('cts-vote'):null;
+    if(!counter){$('votes').classList.add('still');$('how').textContent='Write its name in the comments under any of our films. We count the votes every week and show the score here.';return}
+    return get(counter+'/votes',{cache:'no-store'}).then(function(s){web=s.cities},function(){});
+  }).then(function(){
+    cities.sort(function(a,b){return votes(b)-votes(a)||a.name.localeCompare(b.name)});draw();
+  }).catch(function(){$('say').textContent='The cities could not be loaded. Try again in a moment.'});
+})();
 </script>
 </body>
 </html>
