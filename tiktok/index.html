@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vote for the next city: City Tour Sim</title>
+<meta name="description" content="Explore amazing places. Your vote decides the next city.">
+<link rel="canonical" href="https://citytoursim.com/vote/">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vote for the next city: City Tour Sim">
+<meta property="og:description" content="Explore amazing places. Your vote decides the next city.">
+<meta property="og:image" content="https://citytoursim.com/og.jpg?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<style>html{background:#0e0c12;color:#fff}</style>
+<!-- The link in our TikTok profile. It shows the voting page at this address, so the visit counts show where people come from. -->
+<script>fetch('/vote/').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){document.open();document.write(t);document.close()}).catch(function(){location.replace('/vote/')})</script>
+</head>
+<body><noscript><a href="/vote/" style="color:#fff">Vote for the next city</a></noscript></body>
+</html>
