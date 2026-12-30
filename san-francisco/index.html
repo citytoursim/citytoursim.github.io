@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>San Francisco: City Tour Simulator</title>
+<meta name="description" content="Tour San Francisco from above: 33 places, each with its own short film and story.">
+<meta name="theme-color" content="#0e0c12">
+<link rel="icon" type="image/svg+xml" href="/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tour San Francisco from above">
+<meta property="og:description" content="33 places, each with its own short film and story.">
+<meta property="og:image" content="https://citytoursim.com/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/roboto-light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/app.css">
+<style>
+#bg{position:fixed;inset:0;z-index:-2;background:var(--ink)}
+#bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+#bg img.on{opacity:1}
+#shade{position:fixed;inset:0;z-index:-1;transition:background .4s}
+.screen{min-height:100vh;min-height:100svh;padding:calc(66*var(--u)) var(--x) 58px;display:flex;flex-direction:column}
+.credit{position:absolute;left:var(--x);bottom:16px}
+body{position:relative}
+
+/* title */
+[data-screen=title] #shade{background:linear-gradient(90deg,rgba(14,12,18,.86),rgba(14,12,18,0) 60%),linear-gradient(0deg,rgba(14,12,18,.8),rgba(14,12,18,0) 36%)}
+.hero{margin-top:calc(92*var(--u));max-width:440px}
+.hero h1{font-size:clamp(46px,80*var(--u),92px);line-height:1.1;margin:4px 0 4px -4px;white-space:nowrap}
+.hero .tag{font-size:19px;color:rgba(255,255,255,.88)}
+.coords{font-size:13px;font-weight:700;letter-spacing:.03em;color:rgba(255,255,255,.7);white-space:pre-wrap}
+.hero .coords{margin-top:8px}
+.menu{margin-top:calc(52*var(--u));max-width:440px;display:grid;gap:8px}
+.menu .say{font-size:15px;color:var(--dim);margin-bottom:calc(14*var(--u))}
+.menu .minor{margin-top:6px}
+.strip{margin-top:auto;padding-top:34px}
+.strip ul{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin-top:10px}
+@media (max-width:1000px){.strip ul{display:flex;overflow-x:auto;margin-inline:calc(-1*var(--x));padding-inline:var(--x);scrollbar-width:none}.strip li{flex:0 0 168px}}
+
+/* fast travel */
+[data-screen=places] #shade{background:rgba(14,12,18,.8)}
+#places h1{font-size:clamp(34px,54*var(--u),60px);margin:4px 0 26px}
+#places ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px 16px;margin-bottom:28px;grid-auto-rows:1fr}
+#places ol li{display:grid}
+#places ol button{position:relative;width:100%;min-height:80px;padding:13px 16px 13px 24px;background:rgba(0,0,0,.5);border:1px solid var(--line);transition:background .15s}
+#places ol button::before{content:"";position:absolute;left:0;top:50%;width:3px;height:26px;background:var(--gold);transform:translateY(-50%);transition:height .15s}
+#places ol button:hover,#places ol button:focus-visible{background:rgba(0,0,0,.72)}
+#places ol button:hover::before,#places ol button[aria-current=true]::before{height:100%}
+#places ol span{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:22px;font-weight:300;line-height:1.25}
+#places ol i{font-style:normal;font-size:13px;font-weight:700;color:var(--gold)}
+#places ol small{font-size:14.5px;color:var(--dim)}
+#places .foot{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;margin-bottom:22px}
+#places .go{width:min(100%,340px)}
+#places .back{font-size:21px;padding:12px 0}
+#places .back:hover{color:var(--gold)}
+
+/* tour */
+[data-screen=tour] #shade{background:linear-gradient(90deg,rgba(14,12,18,.92),rgba(14,12,18,.78) 30%,rgba(14,12,18,.5) 46%,rgba(14,12,18,0) 64%),linear-gradient(0deg,rgba(14,12,18,.78),rgba(14,12,18,0) 28%)}
+#tour{padding-top:calc(84*var(--u))}
+.words{max-width:min(660px,48vw)}
+.words h1{font-size:clamp(34px,58*var(--u),66px);margin:8px 0 10px -3px;text-shadow:0 1px 6px rgba(0,0,0,.6);text-wrap:balance}
+.words .sub{font-size:clamp(17px,18.4*var(--u),21px);color:rgba(255,255,255,.9)}
+.words .rule{width:200px;height:3px;background:var(--gold);margin:16px 0 22px}
+.words .text p{font-size:clamp(17px,21*var(--u),25px);line-height:1.45;margin-bottom:.75em;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.words .coords{margin-top:22px;text-shadow:0 1px 3px #000}
+#mini{position:absolute;right:42px;top:42px;width:clamp(180px,302*var(--u),340px);border:3px solid rgba(100,100,112,.8);background:#0d1821;z-index:3;line-height:0}
+#mini .box{position:relative;aspect-ratio:1}
+#mini img,#mini svg{position:absolute;inset:0;width:100%;height:100%}
+#mini svg{pointer-events:none}
+#mini path{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.85}
+#mini a{position:absolute;right:-3px;top:calc(100% + 3px);padding:3px 6px;background:rgba(14,12,18,.6);font-size:11px;line-height:1.3;color:rgba(255,255,255,.85);text-decoration:none}
+.dot{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;display:grid;place-items:center}
+.dot::before{content:"";width:5px;height:5px;background:#fff}
+#mini.big .dot::before{width:10px;height:10px;box-shadow:0 0 0 2px rgba(14,12,18,.8)}
+#mini:not(.big) .dot{pointer-events:none}
+.dot[aria-current=true]{z-index:2}
+.dot[aria-current=true]::before,#mini.big .dot[aria-current=true]::before{width:10px;height:10px;background:var(--gold)}
+#mini.big .dot[aria-current=true]::before,#mini.big .dot:hover::before{width:15px;height:15px;background:var(--gold)}
+#grow{position:absolute;inset:0;z-index:4;cursor:zoom-in}
+#mini.big{position:fixed;z-index:20;top:50%;left:50%;right:auto;width:min(94vw,86vh);transform:translate(-50%,-50%);box-shadow:0 0 0 100vmax rgba(14,12,18,.72)}
+#mini.big #grow{display:none}
+#tip{position:absolute;z-index:5;padding:5px 10px;background:rgba(14,12,18,.92);font-size:14px;line-height:1.3;white-space:nowrap;transform:translate(-50%,-34px);pointer-events:none}
+.x{position:absolute;z-index:6;right:0;top:0;width:48px;height:48px;background:var(--ink);display:grid;place-items:center;font-size:24px;line-height:1}
+.x:hover{color:var(--gold)}
+#mini:not(.big) .x{display:none}
+.ctl{margin-top:auto;padding-top:30px}
+.ctl .bar{height:2px;width:min(640px,100%);background:var(--line)}
+.ctl .bar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.ctl .line{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin-top:16px}
+.dots{display:flex;flex-wrap:wrap}
+.dots button{width:18px;height:40px;display:grid;place-items:center}
+.dots button::before{content:"";width:8px;height:8px;background:rgba(255,255,255,.42)}
+.dots button.past::before{background:rgba(255,255,255,.75)}
+.dots button:hover::before{background:#fff}
+.dots button[aria-current=true]::before{width:12px;height:12px;background:var(--gold)}
+.keys{display:flex;flex-wrap:wrap;gap:10px}
+.key{min-height:42px;padding:0 16px;background:rgba(255,255,255,.13);display:flex;align-items:center;gap:14px;font-size:15.5px;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.key b{color:var(--gold);font-size:13.5px}
+.key:hover{background:rgba(255,255,255,.26)}
+.key.film{background:var(--bar);color:var(--bar-ink);text-shadow:none;font-weight:700}
+.key.film b{color:inherit}
+.key.film:hover{background:var(--bar-hot)}
+.key.soon{background:none;border:1px solid var(--line);cursor:default;color:rgba(255,255,255,.85)}
+#film{position:fixed;inset:0;z-index:30;background:rgba(14,12,18,.82);display:grid;place-items:center}
+#film div{position:relative;height:min(92vh,calc(94vw*16/9));aspect-ratio:9/16;background:#000}
+#film iframe{width:100%;height:100%;border:0}
+#film .x{right:-48px}
+.error{padding:40px 0}
+
+@media (max-width:760px){
+  .mark span{display:none}
+  .hero{margin-top:44px}
+  .hero h1{font-size:min(13.4vw,64px)}
+  [data-screen=title] #shade{background:linear-gradient(180deg,rgba(14,12,18,.45),rgba(14,12,18,.72) 60%,rgba(14,12,18,.9))}
+  .menu{margin-top:34px}
+  #tour{padding-top:22px}
+  [data-screen=tour] #bg,[data-screen=tour] #shade{position:absolute;height:100svh;bottom:auto}
+  [data-screen=tour] #bg img{height:62%}
+  [data-screen=tour] #shade{background:linear-gradient(180deg,rgba(14,12,18,.85),rgba(14,12,18,.55) 18%,rgba(14,12,18,0) 32%,rgba(14,12,18,.6) 48%,var(--ink) 61%)}
+  .words{max-width:none;display:contents}
+  .words h1{max-width:calc(100% - 128px);font-size:33px}
+  .words .kicker,.words .sub{max-width:calc(100% - 128px)}
+  .words .rule{width:80px;margin:12px 0 0}
+  .words .text{margin-top:max(24px,calc(46svh - 190px))}
+  .words .coords{margin-top:6px;font-size:12px}
+  #mini:not(.big){width:112px;right:var(--x);top:22px;border-width:2px}
+  #mini:not(.big) a{display:none}
+  .ctl{position:sticky;bottom:0;margin:auto calc(-1*var(--x)) 0;padding:12px var(--x) 14px;background:var(--ink);z-index:2}
+  .ctl .bar,.dots,.key b{display:none}
+  .ctl .line{margin:0}
+  .keys{width:100%;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .key{min-height:48px;justify-content:center;padding:0 6px;white-space:nowrap}
+  #prev{grid-column:span 1;font-size:0}#next{grid-column:span 1;font-size:0}#prev b,#next b{display:block;font-size:20px}#next span{display:none}
+  #play{grid-column:span 4}#go-places,#exit{grid-column:span 3;min-height:40px;font-size:14.5px}
+  #film .x{right:0;top:-48px}
+  #film div{height:min(calc(100svh - 110px),calc(100vw*16/9));margin-top:40px}
+}
+</style>
+</head>
+<body data-screen="title">
+<div id="bg"><img id="bg-title" class="on" src="/img/sf-title.webp" alt=""></div>
+<div id="shade"></div>
+
+<main>
+  <section class="screen" id="title" aria-labelledby="t-h">
+    <a class="mark" href="/"><b>CITY TOUR SIMULATOR</b><span>Explore real cities</span></a>
+    <div class="hero">
+      <p class="kicker">San Francisco &nbsp;·&nbsp; United States</p>
+      <h1 id="t-h">San Francisco</h1>
+      <p class="tag">Take the tour, or pick a place yourself.</p>
+      <p class="coords" id="t-coords"></p>
+    </div>
+    <nav class="menu" aria-label="San Francisco">
+      <button class="go" type="button" id="start">City tour</button>
+      <p class="say">33 stops, with the city's story told along the way</p>
+      <a class="row" href="#places"><b>Fast travel</b><small>Alcatraz, Lombard Street, Twin Peaks, the Golden Gate…</small></a>
+      <p class="minor"><a href="/#watch">Films</a><a href="/vote/">Vote for a city</a><a href="/#follow">Follow</a></p>
+    </nav>
+    <div class="strip">
+      <p class="kicker">Cities</p>
+      <ul>
+        <li><div class="card on"><img src="/img/city-sf.webp" alt=""><span>San Francisco<small>You are here</small></span></div></li>
+        <li><div class="card"><img src="/img/city-paris.webp" alt=""><span>Paris<small>Coming soon</small></span></div></li>
+        <li><div class="card"><img src="/img/city-rome.webp" alt=""><span>Rome<small>Coming soon</small></span></div></li>
+        <li><div class="card"><img src="/img/city-rio.webp" alt=""><span>Rio de Janeiro<small>Coming soon</small></span></div></li>
+        <li><div class="card"><img src="/img/city-nyc.webp" alt=""><span>New York<small>Coming soon</small></span></div></li>
+        <li><div class="card"><img src="/img/city-london.webp" alt=""><span>London<small>Coming soon</small></span></div></li>
+        <li><a class="more" href="/#cities">All 20 cities &nbsp;›<small>See the full list</small></a></li>
+      </ul>
+    </div>
+    <noscript><p class="error">Turn on JavaScript to take the tour.</p></noscript>
+  </section>
+
+  <section class="screen" id="places" aria-labelledby="p-h" hidden>
+    <p class="kicker">San Francisco</p>
+    <h1 id="p-h" tabindex="-1">Fast travel</h1>
+    <ol id="list"></ol>
+    <div class="foot"><button class="go" type="button" id="start2">City tour</button><button class="back" type="button" id="back">Back</button></div>
+  </section>
+
+  <section class="screen" id="tour" aria-label="City tour" hidden>
+    <div class="words">
+      <p class="kicker" id="kicker"></p>
+      <h1 id="name" tabindex="-1"></h1>
+      <p class="sub" id="sub"></p>
+      <div class="rule"></div>
+      <div class="text" id="text"></div>
+      <p class="coords" id="coords"></p>
+    </div>
+    <div id="mini"><div class="box" id="box"><img src="/img/map/sf.webp" alt="Map of San Francisco with the tour's route"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="route"/></svg><button type="button" id="grow" aria-label="Enlarge the map"></button><button type="button" class="x" id="shrink" aria-label="Close the map">×</button><div id="tip" hidden></div></div><a href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap contributors</a></div>
+    <div class="ctl">
+      <div class="bar"><i id="done"></i></div>
+      <div class="line">
+        <div class="dots" id="dots"></div>
+        <div class="keys"><button class="key" type="button" id="prev"><b>←</b>Back</button><button class="key" type="button" id="play"><b>SPACE</b><span></span></button><button class="key" type="button" id="next"><b>→</b><span>Next</span></button><button class="key" type="button" id="go-places"><b>M</b>Fast travel</button><button class="key" type="button" id="exit"><b>ESC</b>Exit tour</button></div>
+      </div>
+    </div>
+  </section>
+  <p class="credit">Google Maps · Cesium ion</p>
+</main>
+<div id="film" role="dialog" aria-modal="true" aria-label="Film" hidden><div id="film-box"></div></div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)}, CITY='sf', stops=[], at=-1, screen='title', body=document.body, bg=$('bg');
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(t==='button')e.type='button';return e}
+  function get(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+  var plain=function(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'')}, src=function(s){return '/img/stops/'+CITY+'/'+s.id+'.webp'};
+  // fade to another picture; without one, back to the title's. A picture that arrives too late is not shown.
+  var want;
+  function picture(u){
+    var im=want=u?new Image():$('bg-title');
+    function on(){
+      [].forEach.call(bg.children,function(o){if(o!==im)o.classList.remove('on')});im.classList.add('on');
+      setTimeout(function(){[].slice.call(bg.children).forEach(function(o){if(o!==want&&o.id!=='bg-title'&&!o.classList.contains('on'))o.remove()})},1000);
+    }
+    if(!u)return on();
+    im.alt='';im.onload=function(){if(want!==im)return;bg.appendChild(im);im.offsetWidth;on()};im.src=u;
+  }
+  function view(s,quiet){
+    screen=s;body.dataset.screen=s;['title','places','tour'].forEach(function(n){$(n).hidden=n!==s});small();stopFilm();scrollTo(0,0);
+    if(!quiet){var h=s==='tour'?$('name'):s==='places'?$('p-h'):$('start');h.focus({preventScroll:true})}
+  }
+  function show(i,quiet){
+    var s=stops[i],n=stops.length;at=i;
+    if(screen!=='tour')view('tour',quiet);else{small();stopFilm();scrollTo(0,0)}
+    $('kicker').textContent='City tour  ·  '+(s.story?'The story':'Stop '+(i+1)+' of '+n);
+    $('name').textContent=s.name;$('sub').textContent=s.subtitle;$('coords').textContent=s.coords;
+    $('text').replaceChildren.apply($('text'),s.text.map(function(t){return el('p',null,t)}));
+    $('done').style.width=(i+1)/n*100+'%';$('prev').setAttribute('aria-label',i?'Back':'Exit tour');$('next').setAttribute('aria-label',i===n-1?'Finish':'Next');$('next').lastChild.textContent=i===n-1?'Finish':'Next';
+    var p=$('play');p.className='key '+(s.film?'film':'soon');p.lastChild.textContent=s.film?'Play the film':'Film coming soon';p.firstChild.hidden=!s.film;p.setAttribute('aria-disabled',String(!s.film));
+    stops.forEach(function(o,j){[o.pin,o.dot,o.row].forEach(function(b){b.setAttribute('aria-current',String(j===i))});o.dot.className=j<i?'past':''});
+    picture(src(s));[i+1,i+2].forEach(function(j){if(stops[j])new Image().src=src(stops[j])});
+  }
+  function route(quiet){
+    var h=location.hash.slice(1),i=stops.findIndex(function(s){return s.id===h});
+    if(i>=0)return show(i,quiet);
+    at=-1;picture();view(h==='places'?'places':'title',quiet);
+  }
+  function to(h){if(location.hash.slice(1)===h)return;if(h)location.hash=h;else{history.pushState(null,'',location.pathname);route()}}
+  function step(d){var j=at+d;if(j<0||j>=stops.length)return to('');history.replaceState(null,'','#'+stops[j].id);show(j,true);$('name').focus({preventScroll:true})}
+  var opener;
+  function playFilm(){
+    var s=stops[at];if(!s||!s.film)return;opener=document.activeElement;
+    var f=el('iframe');f.src='https://www.youtube-nocookie.com/embed/'+s.film+'?autoplay=1&playsinline=1&rel=0';
+    f.title=s.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+    var x=el('button','x','×');x.setAttribute('aria-label','Close the film');x.onclick=stopFilm;$('film-box').replaceChildren(f,x);$('film').hidden=false;x.focus();
+  }
+  function stopFilm(){if($('film').hidden)return;$('film').hidden=true;$('film-box').replaceChildren();if(opener)opener.focus({preventScroll:true})}
+  $('film').onclick=function(e){if(e.target===this)stopFilm()};
+  // the map: small as in the app, and large to choose a place
+  function lay(){
+    var w=$('box').clientWidth;if(!w)return;var min=$('mini').classList.contains('big')?(w<600?17:26):0;
+    stops.forEach(function(s){s.px=s.x*w;s.py=s.y*w});
+    if(min)for(var n=0;n<60;n++)stops.forEach(function(a,i){for(var j=i+1;j<stops.length;j++){
+      var b=stops[j],dx=b.px-a.px,dy=b.py-a.py,d=Math.hypot(dx,dy)||.01;if(d<min){var m=(min-d)/2/d;a.px-=dx*m;a.py-=dy*m;b.px+=dx*m;b.py+=dy*m}}});
+    stops.forEach(function(s){s.pin.style.left=s.px+'px';s.pin.style.top=s.py+'px'});
+    $('route').setAttribute('d','M'+stops.map(function(s){return (s.px/w*100).toFixed(2)+' '+(s.py/w*100).toFixed(2)}).join('L'));
+  }
+  function small(){$('mini').classList.remove('big');$('tip').hidden=true;lay();stops.forEach(function(s){s.pin.tabIndex=-1})}
+  $('grow').onclick=function(){$('mini').classList.add('big');lay();stops.forEach(function(s){s.pin.tabIndex=0});$('shrink').focus()};
+  $('shrink').onclick=function(){small();$('grow').focus()};
+  function tip(s){var t=$('tip'),w=$('box').clientWidth;t.textContent=s.name;t.hidden=false;var h=t.offsetWidth/2+4;t.style.left=Math.min(w-h,Math.max(h,s.px))+'px';t.style.top=(s.py<50?s.py+50:s.py-6)+'px'}
+
+  $('start').onclick=$('start2').onclick=function(){to(stops[0].id)};
+  $('back').onclick=$('exit').onclick=function(){to('')};$('go-places').onclick=function(){to('places')};
+  $('prev').onclick=function(){step(-1)};$('next').onclick=function(){step(1)};$('play').onclick=playFilm;
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey||!stops.length)return;var k=e.key,big=$('mini').classList.contains('big');
+    if(k==='Escape'){if(!$('film').hidden)stopFilm();else if(big)$('shrink').click();else if(screen!=='title')to('');return}
+    if(!$('film').hidden)return;
+    if(k==='m'||k==='M')to(screen==='places'?'':'places');
+    else if((k==='t'||k==='T')&&screen!=='tour')to(stops[0].id);
+    else if(screen==='tour'&&!big){
+      if(k==='ArrowRight')step(1);else if(k==='ArrowLeft')step(-1);
+      else if(k===' '&&stops[at].film&&!/^(BUTTON|A)$/.test(document.activeElement.tagName)){e.preventDefault();playFilm()}
+    }
+  });
+  addEventListener('hashchange',function(){route()});addEventListener('popstate',function(){if(!location.hash&&screen!=='title')route()});
+
+  Promise.all([get('/data/cities/'+CITY+'.json'),get('/data/videos.json').catch(function(){return {videos:[]}})]).then(function(r){
+    var films={};r[1].videos.forEach(function(v){if(v.city===CITY&&v.kind==='short')films[plain(v.title)]=v.id});
+    $('t-coords').textContent=r[0].coords;stops=r[0].stops;
+    stops.forEach(function(s,i){
+      var id=films[plain(s.title)];if(/^[\w-]{11}$/.test(id||''))s.film=id;
+      var open=function(){screen==='tour'?(history.replaceState(null,'','#'+s.id),show(i)):to(s.id)};
+      s.pin=el('button','dot');s.pin.setAttribute('aria-label',s.name);s.pin.onclick=open;s.pin.onmouseenter=s.pin.onfocus=function(){tip(s)};s.pin.onmouseleave=s.pin.onblur=function(){$('tip').hidden=true};$('box').appendChild(s.pin);
+      s.dot=el('button');s.dot.title=s.name;s.dot.setAttribute('aria-label','Stop '+(i+1)+', '+s.name);s.dot.onclick=open;$('dots').appendChild(s.dot);
+      s.row=el('button');var n=el('span',null,s.name);n.appendChild(el('i',null,String(i+1)));s.row.appendChild(n);s.row.appendChild(el('small',null,s.subtitle));s.row.onclick=open;
+      var li=el('li');li.appendChild(s.row);$('list').appendChild(li);
+    });
+    new ResizeObserver(lay).observe($('box'));
+    if(location.hash)route(true);
+  }).catch(function(){document.querySelector('.menu').appendChild(el('p','error','The tour could not be loaded. Try again in a moment.'))});
+})();
+</script>
+</body>
+</html>
