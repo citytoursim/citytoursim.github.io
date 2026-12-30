@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vote for the next city: City Tour Simulator</title>
-<meta name="description" content="We film one city at a time. Your vote decides.">
+<meta name="description" content="Explore amazing places, one city at a time. Your vote decides the next one.">
 <link rel="canonical" href="https://citytoursim.com/vote/">
 <meta name="theme-color" content="#0e0c12">
 <link rel="icon" type="image/svg+xml" href="/img/icon.svg">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vote for the next city: City Tour Simulator">
-<meta property="og:description" content="We film one city at a time. Your vote decides.">
+<meta property="og:description" content="Explore amazing places, one city at a time. Your vote decides the next one.">
 <meta property="og:image" content="https://citytoursim.com/og.jpg?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/css/app.css">
@@ -74,7 +74,7 @@
   <section class="intro" aria-labelledby="h">
     <p class="kicker">Vote</p>
     <h1 id="h">Which city should come next?</h1>
-    <p class="lede" id="how">We film one city at a time. Your vote decides.</p>
+    <p class="lede" id="how">Explore amazing places, one city at a time. Your vote decides the next one.</p>
     <div class="cta" id="one" hidden><button class="go" id="one-b" type="button"></button></div>
   </section>
 
@@ -139,7 +139,7 @@
     if(!asked||!counter){$('one').hidden=true;return}
     var yes=mine===asked.id;
     $('h').textContent=asked.name+' next?';
-    $('how').textContent=yes?'Your vote is in.':'We film one city at a time. Your vote decides.';
+    $('how').textContent=yes?'Your vote is in.':'Explore amazing places, one city at a time. Your vote decides the next one.';
     $('one').hidden=yes; $('one-b').textContent='Vote for '+asked.name; $('one-b').onclick=function(){choose(asked)};
     $('vote-h').textContent=yes?'The cities':'Or choose another';
   }
