@@ -1,0 +1,471 @@
+{
+ "_readme": "Made by Scripts/export_web_city.py in the game project.",
+ "city": "sf",
+ "name": "San Francisco",
+ "coords": "37.7880° N   122.4075° W",
+ "stops": [
+  {
+   "id": "ferry_building",
+   "name": "Ferry Building",
+   "subtitle": "The city's front door on the bay",
+   "title": "The clock tower that survived two great earthquakes",
+   "story": false,
+   "text": [
+    "Before San Francisco had a single bridge, people crossing the bay arrived right here, by boat. The Ferry Building opened in 1898, and Market Street, the city's main boulevard, starts at its front door.",
+    "Its 245-foot clock tower has survived two great earthquakes, in 1906 and in 1989. It's often said to copy the Giralda tower in Seville, but there's little evidence for that.",
+    "After 1989, the broken freeway in front of it was torn down. The restored building reopened in 2003, with a food market inside."
+   ],
+   "coords": "37.7955° N   122.3935° W   ·   1.5 KM NE OF UNION SQUARE",
+   "x": 0.8802,
+   "y": 0.4546
+  },
+  {
+   "id": "oracle_park",
+   "name": "Oracle Park",
+   "subtitle": "Giants baseball by McCovey Cove",
+   "title": "The ballpark where home runs land in the bay",
+   "story": false,
+   "text": [
+    "At this ballpark, a home run can end up in the bay. Oracle Park opened in 2000 as Pacific Bell Park, the home of the San Francisco Giants, right on the edge of the bay.",
+    "It was the first major-league ballpark built with private money since Dodger Stadium, although public money still paid for streets and infrastructure around it.",
+    "From up here, you can see just how close the right-field wall sits to the water, with the bay and the Bay Bridge beyond it."
+   ],
+   "coords": "37.7784° N   122.3893° W   ·   1.9 KM SE OF UNION SQUARE",
+   "x": 0.9048,
+   "y": 0.5815
+  },
+  {
+   "id": "story_gold",
+   "name": "The buried cove",
+   "subtitle": "San Francisco, 1848",
+   "title": "There are ships buried under San Francisco",
+   "story": true,
+   "text": [
+    "The town grew up here, around a small cove. When gold was found in 1848, hundreds of ships poured in, and many were simply left behind. The city filled in the cove and built on top of it. Some of those ships are still down there, under the Financial District."
+   ],
+   "coords": "37.7905° N   122.4000° W   ·   0.7 KM NE OF UNION SQUARE",
+   "x": 0.8421,
+   "y": 0.4918
+  },
+  {
+   "id": "salesforce_tower",
+   "name": "Salesforce Tower",
+   "subtitle": "The city's tallest building",
+   "title": "The skyscraper with a giant screen for a crown",
+   "story": false,
+   "text": [
+    "Ahead is the tallest building in San Francisco, and its crown is a giant screen. Salesforce Tower rises 1,070 feet. It opened in January 2018, designed by Pelli Clarke Pelli Architects.",
+    "Its highest floors hold no offices. Instead they hold Day for Night, an artwork by Jim Campbell. Eleven thousand LED lights play moving images across the crown after dark. At night, look up at the top of the tower."
+   ],
+   "coords": "37.7898° N   122.3969° W   ·   1.0 KM E OF UNION SQUARE",
+   "x": 0.8601,
+   "y": 0.4973
+  },
+  {
+   "id": "union_square",
+   "name": "Union Square",
+   "subtitle": "Cable cars and the Dewey Monument",
+   "title": "Why San Francisco's cable cars are turned by hand",
+   "story": false,
+   "text": [
+    "Cable cars can't go in reverse. So at Powell and Market, at the end of the line, each car rolls onto a turntable, and the crew turns it around by hand.",
+    "From here, the Powell Street lines climb north, up and over Nob Hill. Watch the tracks run uphill from the turntable. The cars are pulled by a steel cable running under the street."
+   ],
+   "coords": "37.7847° N   122.4077° W   ·   0.4 KM S OF UNION SQUARE",
+   "x": 0.797,
+   "y": 0.5348
+  },
+  {
+   "id": "chinatown",
+   "name": "Chinatown",
+   "subtitle": "The Dragon Gate on Grant Avenue",
+   "title": "The gate to North America's oldest Chinatown",
+   "story": false,
+   "text": [
+    "This is the oldest Chinatown in North America. Its front door is the Dragon Gate, on Grant Avenue at Bush Street, dedicated in October 1970. It marks the southern entrance to Chinatown.",
+    "The gate was a gift from the Republic of China, Taiwan. Its design, by architect Clayton Lee and his partners, won a city contest. Dragons and fish ride on the roof, and two guardian lions stand below. Past the gate, Grant Avenue runs north into the heart of Chinatown."
+   ],
+   "coords": "37.7907° N   122.4056° W   ·   0.3 KM NE OF UNION SQUARE",
+   "x": 0.8094,
+   "y": 0.4904
+  },
+  {
+   "id": "nob_hill",
+   "name": "Grace Cathedral & Nob Hill",
+   "subtitle": "Cathedral and cable cars",
+   "title": "The cathedral doors copied from Florence",
+   "story": false,
+   "text": [
+    "The front doors of this cathedral are copies of a Renaissance masterpiece. This is Grace Cathedral, on top of Nob Hill, and its doors were cast in 1956 from molds of Ghiberti's Gates of Paradise in Florence.",
+    "The land was given by the Crocker family, whose mansions here burned in 1906. Building took decades, and the cathedral was finished in 1964. Inside is a labyrinth modeled on the one in Chartres Cathedral in France."
+   ],
+   "coords": "37.7918° N   122.4135° W   ·   0.7 KM NW OF UNION SQUARE",
+   "x": 0.7631,
+   "y": 0.4821
+  },
+  {
+   "id": "transamerica",
+   "name": "Transamerica Pyramid",
+   "subtitle": "The skyline's famous spire",
+   "title": "San Francisco's tallest building for over 40 years",
+   "story": false,
+   "text": [
+    "For more than forty years, this was the tallest building in San Francisco. The Transamerica Pyramid, designed by William Pereira, was completed in 1972 and rises 853 feet.",
+    "Salesforce Tower finally passed it in 2016, while it was still under construction. From above, look for the pyramid among the towers of the Financial District."
+   ],
+   "coords": "37.7952° N   122.4028° W   ·   0.9 KM NE OF UNION SQUARE",
+   "x": 0.8258,
+   "y": 0.4571
+  },
+  {
+   "id": "north_beach",
+   "name": "North Beach",
+   "subtitle": "Beat poets and the Italian quarter",
+   "title": "The poem that got a bookseller arrested",
+   "story": false,
+   "text": [
+    "In 1957, a poem got a San Francisco bookseller arrested. That poem was Howl, by Allen Ginsberg, and it was published by City Lights, the bookstore in this neighborhood, North Beach.",
+    "North Beach is the city's old Italian quarter. Its landmark is Saints Peter and Paul Church, finished in 1924, with twin white spires over Washington Square.",
+    "Joe DiMaggio and Marilyn Monroe posed for photographs on its steps, after their wedding at City Hall that same day."
+   ],
+   "coords": "37.8016° N   122.4102° W   ·   1.5 KM N OF UNION SQUARE",
+   "x": 0.7822,
+   "y": 0.4094
+  },
+  {
+   "id": "coit_tower",
+   "name": "Coit Tower",
+   "subtitle": "Telegraph Hill's 1933 landmark",
+   "title": "No, this tower isn't a fire hose nozzle",
+   "story": false,
+   "text": [
+    "On top of Telegraph Hill stands Coit Tower. People often say it was built to look like a fire hose nozzle, but that's a myth. The tower was paid for by Lillie Hitchcock Coit, who left a third of her fortune to make her city more beautiful.",
+    "It was finished in 1933 and stands 210 feet tall. The hill itself is named for a signal station set up here in 1849, to announce the ships arriving through the Golden Gate."
+   ],
+   "coords": "37.8024° N   122.4058° W   ·   1.6 KM N OF UNION SQUARE",
+   "x": 0.8081,
+   "y": 0.4037
+  },
+  {
+   "id": "fishermans_wharf",
+   "name": "Fisherman's Wharf & Pier 39",
+   "subtitle": "Home of the sea lions",
+   "title": "The sea lions that moved in and took over the pier",
+   "story": false,
+   "text": [
+    "In 1989, wild sea lions moved into a marina here, and made it their home. This is Fisherman's Wharf, and the long pier with wooden buildings is Pier 39.",
+    "Developer Warren Simmons turned a run-down cargo pier into this shopping pier. It opened on October 4, 1978.",
+    "Long before that, Italian immigrants fished from this wharf in small sailboats called feluccas, bringing in herring and Dungeness crab. Crab is still sold along the street."
+   ],
+   "coords": "37.8099° N   122.4103° W   ·   2.5 KM N OF UNION SQUARE",
+   "x": 0.7818,
+   "y": 0.3481
+  },
+  {
+   "id": "alcatraz",
+   "name": "Alcatraz Island",
+   "subtitle": "Lighthouse, prison and protest",
+   "title": "36 men tried to escape Alcatraz. Five were never found",
+   "story": false,
+   "text": [
+    "Thirty-six men tried to escape from this island. Five were never found. Alcatraz was a federal prison from 1934 to 1963, but its story starts earlier, with the West Coast's first lighthouse, lit here in 1854.",
+    "In June 1962, Frank Morris and the brothers John and Clarence Anglin vanished from their cells. They are presumed drowned, but the case was never closed. Today the island is part of a national park, which also tells the story of its prisoners and its protesters."
+   ],
+   "coords": "37.8268° N   122.4230° W   ·   4.5 KM N OF UNION SQUARE",
+   "x": 0.7076,
+   "y": 0.2231
+  },
+  {
+   "id": "lombard",
+   "name": "Lombard Street",
+   "subtitle": "Eight hairpin turns down Russian Hill",
+   "title": "Is this really the crookedest street in the world?",
+   "story": false,
+   "text": [
+    "This is Lombard Street, famous as the crookedest street in the world, although that title is disputed. This one block winds down Russian Hill through eight hairpin turns, built in 1922 because the hill was too steep for cars, at about 27 percent. More than two million visitors come to see it every year.",
+    "By one measurement of curviness, Vermont Street, across town on Potrero Hill, is actually more crooked, with seven turns."
+   ],
+   "coords": "37.8020° N   122.4188° W   ·   1.8 KM NW OF UNION SQUARE",
+   "x": 0.732,
+   "y": 0.4066
+  },
+  {
+   "id": "ghirardelli",
+   "name": "Ghirardelli Square",
+   "subtitle": "Chocolate factory and Aquatic Park",
+   "title": "The chocolate factory that locals saved",
+   "story": false,
+   "text": [
+    "The big lighted sign gives it away: this was the Ghirardelli chocolate factory. Ghirardelli moved here in 1893, into the old Pioneer Woolen Mills, and put up the sign in 1923.",
+    "In the 1960s, a group of San Franciscans bought the complex to save it. It reopened as shops and restaurants on November 29, 1964, an early example of giving old factory buildings a new life."
+   ],
+   "coords": "37.8060° N   122.4225° W   ·   2.4 KM NW OF UNION SQUARE",
+   "x": 0.7104,
+   "y": 0.377
+  },
+  {
+   "id": "crissy_field",
+   "name": "Crissy Field",
+   "subtitle": "From airfield back to marsh",
+   "title": "This beachside lawn was an Army airfield",
+   "story": false,
+   "text": [
+    "This lawn by the water was once an Army airfield. Crissy Field was built in 1919, on marshland filled in for the 1915 world's fair.",
+    "It was named for Major Dana Crissy, an Army pilot killed during a cross-country flying test that year. From 1921 to 1936, it was the center of military aviation on the West Coast. Pilots here flew mock battles, endurance flights, and patrols to spot forest fires. Look for the long, grassy strip by the shore: that was the airfield."
+   ],
+   "coords": "37.8046° N   122.4666° W   ·   5.5 KM W OF UNION SQUARE",
+   "x": 0.452,
+   "y": 0.3873
+  },
+  {
+   "id": "story_fire",
+   "name": "April 1906",
+   "subtitle": "The earthquake and the fire",
+   "title": "The three days that burned San Francisco",
+   "story": true,
+   "text": [
+    "In the Gold Rush years the town burned again and again, and every time it was rebuilt. Then came April 18, 1906. An earthquake broke the water mains, and fires burned for three days. Nearly everything inside this line was lost: some 28,000 buildings, and the homes of more than half the city."
+   ],
+   "coords": "37.7770° N   122.4280° W   ·   2.2 KM SW OF UNION SQUARE",
+   "x": 0.6781,
+   "y": 0.5919
+  },
+  {
+   "id": "palace_fine_arts",
+   "name": "Palace of Fine Arts",
+   "subtitle": "A 1915 world's fair landmark, rebuilt",
+   "title": "This ruin was built to be torn down",
+   "story": false,
+   "text": [
+    "Here in the Marina stands a Roman-looking ruin that was built to be torn down. Bernard Maybeck designed the Palace of Fine Arts for the 1915 world's fair, which celebrated the Panama Canal and the city's recovery from the 1906 earthquake.",
+    "Like the other fair buildings, it was made of wood and plaster. San Franciscans refused to let it go, but it crumbled. So it was torn down and rebuilt in concrete, starting in 1964, and it reopened in 1967, looking as it had in 1915."
+   ],
+   "coords": "37.8029° N   122.4483° W   ·   4.0 KM NW OF UNION SQUARE",
+   "x": 0.5591,
+   "y": 0.4002
+  },
+  {
+   "id": "alamo_square",
+   "name": "Alamo Square",
+   "subtitle": "The Painted Ladies of Steiner Street",
+   "title": "San Francisco's Painted Ladies, seen from above",
+   "story": false,
+   "text": [
+    "Here is one of San Francisco's most famous views. You may know these houses from the opening credits of the sitcom Full House. They are Postcard Row, a line of Victorian houses on Steiner Street, built from 1892 to 1896 by developer Matthew Kavanaugh.",
+    "San Francisco's colorful Victorians are nicknamed Painted Ladies, after a 1978 book of that name, with photographs by Morley Baer. From above, see how their matching gables line up side by side."
+   ],
+   "coords": "37.7762° N   122.4323° W   ·   2.5 KM SW OF UNION SQUARE",
+   "x": 0.653,
+   "y": 0.5978
+  },
+  {
+   "id": "city_hall",
+   "name": "City Hall",
+   "subtitle": "Civic Center's golden dome",
+   "title": "This dome is taller than the U.S. Capitol's",
+   "story": false,
+   "text": [
+    "This is San Francisco City Hall, and its dome is taller than the dome of the U.S. Capitol. It rises 307 feet, 42 feet higher than the Capitol's, according to the city.",
+    "It replaced the city hall wrecked in 1906. Designed by Arthur Brown Junior in the Beaux-Arts style, it was dedicated on December 28, 1915."
+   ],
+   "coords": "37.7793° N   122.4193° W   ·   1.4 KM SW OF UNION SQUARE",
+   "x": 0.7293,
+   "y": 0.5749
+  },
+  {
+   "id": "balmy_alley",
+   "name": "Balmy Alley",
+   "subtitle": "The Mission's mural alley",
+   "title": "The alley painted end to end with murals",
+   "story": false,
+   "text": [
+    "This one short alley holds dozens of murals. Balmy Alley runs between 24th and 25th Streets in the Mission, and its garage doors and fences are painted end to end. It lies a few blocks east of Mission Street.",
+    "One of its first murals went up in 1972, in a children's project led by Mia Galaviz de Gonzalez."
+   ],
+   "coords": "37.7518° N   122.4124° W   ·   4.1 KM S OF UNION SQUARE",
+   "x": 0.7695,
+   "y": 0.7785
+  },
+  {
+   "id": "dolores_park",
+   "name": "Mission Dolores Park",
+   "subtitle": "Lawns, palms and a skyline view",
+   "title": "This sunny park used to be two cemeteries",
+   "story": false,
+   "text": [
+    "Below is Mission Dolores Park, and this sunny lawn was once two cemeteries. Before the city bought the land in 1905, it held two Jewish cemeteries, and the graves were moved south to Colma.",
+    "A year later, after the 1906 earthquake and fire, the park became a camp for families who had lost their homes. The park takes its name from the mission, two blocks north."
+   ],
+   "coords": "37.7599° N   122.4269° W   ·   3.6 KM SW OF UNION SQUARE",
+   "x": 0.6846,
+   "y": 0.7186
+  },
+  {
+   "id": "story_beginnings",
+   "name": "Where it began",
+   "subtitle": "San Francisco, 1776",
+   "title": "How San Francisco began",
+   "story": true,
+   "text": [
+    "The Ramaytush Ohlone lived here for thousands of years. Then, in 1776, Spain set up two outposts: a fort beside the Golden Gate, called the Presidio, and a mission by a creek, Mission Dolores."
+   ],
+   "coords": "37.7810° N   122.4680° W   ·   5.4 KM W OF UNION SQUARE",
+   "x": 0.4439,
+   "y": 0.5623
+  },
+  {
+   "id": "mission_dolores",
+   "name": "Mission Dolores",
+   "subtitle": "San Francisco's oldest intact building",
+   "title": "The oldest intact building in San Francisco",
+   "story": false,
+   "text": [
+    "The small white church below is the oldest intact building in San Francisco. It was finished in 1791, at Mission San Francisco de Asis, founded by the Spanish in 1776. Most people call it Mission Dolores, after a nearby creek named for Our Lady of Sorrows.",
+    "Its adobe walls are about four feet thick. The 1906 earthquake destroyed the brick church next door, but the old chapel survived. Beside it, some 5,000 Ohlone, Miwok and other Native Californians are buried."
+   ],
+   "coords": "37.7642° N   122.4268° W   ·   3.1 KM SW OF UNION SQUARE",
+   "x": 0.6851,
+   "y": 0.6868
+  },
+  {
+   "id": "castro",
+   "name": "The Castro",
+   "subtitle": "Castro Theatre and Harvey Milk Plaza",
+   "title": "The street corner that changed American politics",
+   "story": false,
+   "text": [
+    "This corner changed American politics. In 1977, Harvey Milk, who ran a camera shop in the Castro, was elected to the city's Board of Supervisors, one of the first openly gay elected officials in the country.",
+    "On November 27, 1978, he and Mayor George Moscone were killed at City Hall. The plaza at Castro and Market carries his name."
+   ],
+   "coords": "37.7623° N   122.4356° W   ·   3.8 KM SW OF UNION SQUARE",
+   "x": 0.6336,
+   "y": 0.701
+  },
+  {
+   "id": "twin_peaks",
+   "name": "Twin Peaks",
+   "subtitle": "Christmas Tree Point overlook",
+   "title": "Nearly all of San Francisco from one hilltop",
+   "story": false,
+   "text": [
+    "From up here, nearly the whole city is laid out below you. Only one hill in San Francisco stands higher: Twin Peaks rises about 900 feet above the sea, and only Mount Davidson stands taller.",
+    "This overlook is called Christmas Tree Point, after a giant lighted Christmas tree the San Francisco Examiner put up here in 1927. The tree didn't last; the name did."
+   ],
+   "coords": "37.7529° N   122.4475° W   ·   5.3 KM SW OF UNION SQUARE",
+   "x": 0.5642,
+   "y": 0.7705
+  },
+  {
+   "id": "haight_ashbury",
+   "name": "Haight-Ashbury",
+   "subtitle": "Corner of the Summer of Love",
+   "title": "The neighborhood 100,000 young people poured into in 1967",
+   "story": false,
+   "text": [
+    "In 1967, by some estimates, 100,000 young people poured into this neighborhood. Below is the corner of Haight and Ashbury, the crossroads that gave the neighborhood its name and the center of the Summer of Love.",
+    "That January, the Human Be-In in Golden Gate Park put the hippies on the national news."
+   ],
+   "coords": "37.7700° N   122.4470° W   ·   4.0 KM SW OF UNION SQUARE",
+   "x": 0.5672,
+   "y": 0.6436
+  },
+  {
+   "id": "golden_gate_park",
+   "name": "Golden Gate Park",
+   "subtitle": "Conservatory of Flowers",
+   "title": "This whole park used to be sand dunes",
+   "story": false,
+   "text": [
+    "This whole park used to be sand dunes. Golden Gate Park covers 1,017 acres, laid out from 1870 on windswept dunes in what was then called the Outside Lands. Its first superintendent was the surveyor William Hammond Hall.",
+    "The white glasshouse is the Conservatory of Flowers, opened in 1879, the park's first formal building. Its materials were bought by James Lick, who died before it went up. It is often called the oldest public wooden conservatory in North America."
+   ],
+   "coords": "37.7726° N   122.4602° W   ·   4.9 KM W OF UNION SQUARE",
+   "x": 0.4894,
+   "y": 0.6244
+  },
+  {
+   "id": "ocean_beach",
+   "name": "Ocean Beach & Cliff House",
+   "subtitle": "Where the city meets the Pacific",
+   "title": "The building on this cliff burned down twice",
+   "story": false,
+   "text": [
+    "The building on this cliff has burned down twice. This is the Cliff House, at the north end of Ocean Beach, right where the city meets the Pacific. The first one opened in 1863.",
+    "Adolph Sutro bought it in 1881. After it burned, he built a far grander one, in 1896. That one survived the 1906 earthquake, only to burn down in 1907. Today's concrete building opened in 1909. The Park Service has owned it since 1977, and its restaurant closed at the end of 2020."
+   ],
+   "coords": "37.7786° N   122.5141° W   ·   9.4 KM W OF UNION SQUARE",
+   "x": 0.174,
+   "y": 0.5804
+  },
+  {
+   "id": "sutro_baths",
+   "name": "Sutro Baths",
+   "subtitle": "Ruins at Lands End",
+   "title": "10,000 people could swim here at once",
+   "story": false,
+   "text": [
+    "Ten thousand people could swim here at once. In this cove are the ruins of the Sutro Baths, opened by Adolph Sutro in 1896, under a vast roof of glass.",
+    "Sutro already owned the Cliff House, just up the hill. The baths were his biggest project yet, built just below it, in the cove at Lands End."
+   ],
+   "coords": "37.7803° N   122.5136° W   ·   9.4 KM W OF UNION SQUARE",
+   "x": 0.1766,
+   "y": 0.5678
+  },
+  {
+   "id": "lands_end",
+   "name": "Lands End",
+   "subtitle": "Shipwrecks at the mouth of the bay",
+   "title": "The shipwreck San Francisco couldn't find for a century",
+   "story": false,
+   "text": [
+    "In 1901, a steamship sank in thick fog at the entrance to the bay, and 128 people died. The ship was the City of Rio de Janeiro. Its wreck was only located in 2014, more than a century later.",
+    "After that disaster, a lighthouse was built out here on Mile Rocks, off Lands End, and finished in 1906. In 1966 its tower was taken down and its top was turned into a helicopter pad. Today a trail runs along these cliffs, with views of the Golden Gate."
+   ],
+   "coords": "37.7928° N   122.5103° W   ·   9.1 KM W OF UNION SQUARE",
+   "x": 0.1959,
+   "y": 0.475
+  },
+  {
+   "id": "legion_of_honor",
+   "name": "Legion of Honor",
+   "subtitle": "Art museum in Lincoln Park",
+   "title": "San Francisco's copy of a Paris palace",
+   "story": false,
+   "text": [
+    "This museum is a copy of a palace in Paris. The Legion of Honor is modeled on the Palais de la Legion d'Honneur, and it opened on Armistice Day, November 11, 1924.",
+    "It was a gift from Alma and Adolph Spreckels, dedicated to the Californians who died in France in the First World War. It stands high on a headland in Lincoln Park. From above, see the courtyard opening east, with columns all around."
+   ],
+   "coords": "37.7846° N   122.5010° W   ·   8.2 KM W OF UNION SQUARE",
+   "x": 0.2508,
+   "y": 0.5359
+  },
+  {
+   "id": "baker_beach",
+   "name": "Baker Beach",
+   "subtitle": "The Golden Gate from the south-west",
+   "title": "Burning Man started on this San Francisco beach",
+   "story": false,
+   "text": [
+    "Burning Man started on this beach. In June 1986, Larry Harvey set fire to an eight-foot wooden figure here. In 1990, police stopped the burns, and the event moved to the Nevada desert.",
+    "Baker Beach runs along the western shore of the Presidio, the old Army post, with a classic view of the Golden Gate Bridge."
+   ],
+   "coords": "37.7931° N   122.4838° W   ·   6.7 KM W OF UNION SQUARE",
+   "x": 0.3512,
+   "y": 0.4724
+  },
+  {
+   "id": "golden_gate",
+   "name": "Golden Gate Bridge",
+   "subtitle": "International Orange over the strait",
+   "title": "Why the Golden Gate Bridge is orange",
+   "story": false,
+   "text": [
+    "Its color was inspired by primer paint. When the Golden Gate Bridge was built, its steel arrived coated in red primer, and that gave consulting architect Irving Morrow the idea. He chose International Orange, a color that suits the hills and stands out against sea and sky.",
+    "The bridge opened on May 27, 1937, to as many as 200,000 people on foot. Its towers rise 746 feet above the water, and its 4,200-foot main span was the world's longest until 1964."
+   ],
+   "coords": "37.8199° N   122.4783° W   ·   7.2 KM NW OF UNION SQUARE",
+   "x": 0.3835,
+   "y": 0.2739
+  }
+ ]
+}

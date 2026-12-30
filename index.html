@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>City Tour Simulator: Real cities from above</title>
 <meta name="description" content="Fly over real cities and hear their stories. Short narrated films of landmarks in twenty cities, in photorealistic 3D. New films every day from January 2027.">
-<meta name="theme-color" content="#0a1a21">
+<meta name="theme-color" content="#0e0c12">
 <link rel="icon" type="image/svg+xml" href="/img/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
@@ -24,192 +24,119 @@
 <meta name="twitter:site" content="@citytoursim">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"City Tour Simulator","url":"https://citytoursim.com/","description":"Short narrated films of real cities and their landmarks, in photorealistic 3D.","logo":"https://citytoursim.com/img/favicon-192.png","sameAs":["https://www.youtube.com/@citytoursim","https://www.instagram.com/citytoursim/","https://www.tiktok.com/@citytoursim","https://x.com/citytoursim","https://bsky.app/profile/citytoursim.bsky.social","https://www.threads.com/@citytoursim","https://www.facebook.com/citytoursim","https://www.reddit.com/r/citytoursim/"]}</script>
 <link rel="preload" as="image" href="/img/hero-2400.jpg" media="(min-width:701px)">
+<link rel="preload" href="/fonts/roboto-light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/app.css">
 <style>
-:root{
-  --night:#0a1a21; --night-2:#12303a; --night-line:#27454f;
-  --day:#e4edef; --day-2:#d3e0e3; --ink:#10242b; --ink-soft:#3b5159;
-  --amber:#eba958; --amber-ink:#2a1708;
-  --gold:#f4bd6d; --orange:#e4572e; --white:#f6f8f7; --mist:#a9c0c6;
-  --sans:"Avenir Next","Avenir","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
-  --gutter:clamp(18px,5vw,56px);
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--night);color:var(--white);font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
-:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:2px}
-.on-night :focus-visible,.hero :focus-visible,.site-footer :focus-visible{outline-color:var(--gold)}
+html{scroll-behavior:smooth}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--gold);color:var(--amber-ink);padding:10px 16px;border-radius:6px;font-weight:600}
-.skip:focus{top:12px}
-.wrap{width:min(1160px,100% - 2*var(--gutter));margin-inline:auto}
+.wrap{padding-inline:var(--x)}
+.hero{position:relative;min-height:100vh;min-height:100svh;padding:calc(66*var(--u)) var(--x) 58px;display:flex;flex-direction:column;isolation:isolate;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 50%;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,12,18,.86),rgba(14,12,18,0) 60%),linear-gradient(0deg,rgba(14,12,18,.85),rgba(14,12,18,0) 36%)}
+.name{margin-top:calc(92*var(--u));max-width:720px}
+.name h1{font-size:clamp(44px,80*var(--u),92px);line-height:1.05;margin:6px 0 10px -4px}
+.name .tag{font-size:19px;color:rgba(255,255,255,.88);max-width:400px}
+.menu{margin-top:calc(46*var(--u));max-width:440px;display:grid;gap:8px}
+.menu .say{font-size:15px;color:var(--dim);margin-bottom:calc(14*var(--u))}
+.menu .minor{margin-top:6px}
+.strip{margin-top:auto;padding-top:34px}
+.strip ul{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin-top:10px}
+@media (max-width:1000px){.strip ul{display:flex;overflow-x:auto;margin-inline:calc(-1*var(--x));padding-inline:var(--x);scrollbar-width:none}.strip li{flex:0 0 168px}}
+.hero .credit{position:absolute;left:var(--x);bottom:16px}
 
-/* type */
-h1,h2,h3{margin:0;font-weight:300;letter-spacing:-.02em;line-height:1.05}
-h2{font-size:clamp(2.1rem,5.2vw,3.9rem);max-width:15ch;text-wrap:balance}
-h3{font-size:1.5rem;font-weight:400;letter-spacing:-.01em;line-height:1.2}
-p{margin:0}
-.lede{font-size:clamp(1.125rem,2vw,1.35rem);line-height:1.55;max-width:44ch}
-.sub{color:var(--ink-soft)}
-
-/* header */
-.site-header{position:absolute;inset:0 0 auto 0;z-index:10;padding:16px 0;color:#fff}
-.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:block;line-height:0}
-.brand img{height:clamp(40px,5vw,52px);width:auto;filter:drop-shadow(0 1px 8px rgba(0,0,0,.45))}
-.site-header nav{display:flex;gap:26px;font-size:.95rem}
-.site-header nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
-.site-header nav a:hover{border-color:var(--gold)}
-@media (max-width:700px){.hero img.bg{object-position:50% 50%}}
-@media (max-width:640px){.site-header nav a:not(.keep){display:none}}
-
-/* hero */
-.hero{position:relative;min-height:min(94svh,860px);display:grid;align-items:end;background:var(--night);overflow:hidden;isolation:isolate}
-.hero picture,.hero img.bg{position:absolute;inset:0;width:100%;height:100%}
-.hero img.bg{object-fit:cover;object-position:50% 40%;transform-origin:62% 55%;animation:dolly 22s ease-out both}
-@keyframes dolly{from{transform:scale(1.12)}to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(10,26,33,.55) 0,rgba(10,26,33,0) 28%,rgba(10,26,33,.25) 55%,rgba(10,26,33,.9) 100%)}
-.hero .wrap{position:relative;z-index:1;padding:140px 0 clamp(36px,7vw,72px)}
-.tagline{max-width:9ch;font-size:clamp(3rem,9vw,7rem);font-weight:400;letter-spacing:-.035em;line-height:.95;text-shadow:0 2px 24px rgba(0,0,0,.4)}
-.hero .lede{margin-top:18px;color:#e6eef0;text-shadow:0 1px 14px rgba(0,0,0,.55)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--gold);transition:background .15s,color .15s}
-.btn-solid{background:var(--gold);color:var(--amber-ink)}
-.btn-solid:hover{background:#fff;border-color:#fff}
-.btn-line{color:#fff;background:rgba(10,26,33,.35)}
-.btn-line:hover{background:var(--gold);color:var(--amber-ink)}
-
-/* sections */
-.section{padding:clamp(64px,10vw,128px) 0}
-.on-day{background:var(--day);color:var(--ink)}
-.on-amber{background:linear-gradient(180deg,#efb865 0%,#e9a253 55%,#d27d43 100%);color:var(--amber-ink)}
-.on-night{background:var(--night);color:var(--white)}
-.head{display:grid;gap:22px;margin-bottom:clamp(32px,5vw,56px)}
-@media (min-width:900px){.head{grid-template-columns:1fr 1fr;align-items:end}.head .lede{justify-self:end}}
-
-/* tours */
-.tour{display:grid;gap:28px;align-items:start}
-@media (min-width:900px){.tour{grid-template-columns:1.55fr 1fr;gap:48px}}
-.shot{margin:0;border-radius:10px;overflow:hidden;background:var(--night-2);box-shadow:0 18px 50px -24px rgba(10,36,43,.55)}
-.shot img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.tour-facts{display:grid;gap:22px}
-.tour-facts dt{font-size:1.5rem;font-weight:300;letter-spacing:-.01em;line-height:1.2}
-.tour-facts dd{margin:4px 0 0;color:var(--ink-soft);max-width:38ch}
-
-/* city strip */
-.cities-wrap{margin-top:clamp(64px,9vw,110px)}
-.cities-wrap h3{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:300;margin-bottom:6px}
-.cities-wrap > .wrap > p{color:var(--ink-soft);max-width:52ch}
-.grid{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));gap:14px}
-.city{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--night-2);color:#fff}
-.city img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.city::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,33,0) 45%,rgba(10,26,33,.8) 100%);pointer-events:none}
-.city b{position:absolute;left:14px;right:14px;bottom:11px;z-index:1;font-weight:400;font-size:1.25rem;letter-spacing:-.01em;line-height:1.1}
-.city b a{text-decoration:none}
-.city b a::before{content:"";position:absolute;inset:-300px -14px -11px}
-.city b small{display:block;margin-top:5px;font-size:.85rem;letter-spacing:0;color:var(--gold)}
-.next{margin-top:22px;font-size:.98rem}
-@media (max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:10px}.city b{font-size:1.05rem;left:11px;right:11px}}
-
-/* watch */
-.on-night .head .lede{color:var(--mist)}
-#watch h3{margin-bottom:18px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
-.chips button{font:inherit;font-size:.95rem;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--night-line);background:transparent;color:var(--white);cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--amber-ink);font-weight:600}
-.films{list-style:none;margin:0 0 40px;padding:0;display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
-.films.shorts{grid-template-columns:repeat(auto-fill,minmax(min(44%,175px),1fr));gap:16px}
+.section{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--line)}
+.section h2{font-size:clamp(32px,4.4vw,54px);margin:4px 0 14px -2px;text-wrap:balance}
+.section h3{font-size:25px;margin-bottom:16px}
+.lede{font-size:19px;color:rgba(255,255,255,.88);max-width:56ch;margin-bottom:36px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;font-size:17px;text-decoration:none;background:rgba(255,255,255,.13)}
+.btn:hover{background:rgba(255,255,255,.26)}
+.btn-solid{background:var(--bar);color:var(--bar-ink);font-weight:700}.btn-solid:hover{background:var(--bar-hot)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.chips button{min-height:44px;padding:0 18px;background:rgba(255,255,255,.13)}
+.chips button:hover{background:rgba(255,255,255,.26)}
+.chips button[aria-pressed=true]{background:var(--bar);color:var(--bar-ink);font-weight:700}
+.films{margin-bottom:36px;display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.films.shorts{grid-template-columns:repeat(auto-fill,minmax(min(44%,175px),1fr));gap:18px 16px}
 .film{display:block;text-decoration:none}
-.film span{display:block;position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--night-2)}
+.film span{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--ink-2);border:1px solid var(--line)}
 .shorts .film span{aspect-ratio:9/16}
-.film img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.film:hover img{transform:scale(1.04)}
-.film b{display:block;margin-top:10px;font-weight:600;line-height:1.3}
-.film small{color:var(--mist);font-size:.9rem}
-.film:hover b{color:var(--gold)}
-#more{font:inherit;font-weight:600;cursor:pointer;margin-bottom:40px}
-.season{display:grid;gap:clamp(24px,4vw,48px);align-items:center}
-@media (min-width:900px){.season{grid-template-columns:1.35fr 1fr}}
-.season img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
-.season ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--night-line)}
-.season li{padding:12px 0;border-bottom:1px solid var(--night-line);color:var(--mist);line-height:1.45}
-.season li b{display:block;font-weight:600;color:var(--white)}
-.channels{margin-top:clamp(32px,5vw,56px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
-.channels .cta{margin:0}
-[hidden]{display:none!important}
-
-/* faq */
-.faq .list{max-width:860px;border-top:1px solid #b3c8ce}
-.faq details{border-bottom:1px solid #b3c8ce}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 4px;font-size:clamp(1.2rem,2.4vw,1.55rem);font-weight:300;letter-spacing:-.01em;line-height:1.25}
+.film img{width:100%;height:100%;object-fit:cover}
+.film b{display:block;margin-top:10px;font-weight:400;font-size:17px;line-height:1.3}
+.film small{color:var(--dim);font-size:14px}
+.film:hover span{border-color:var(--gold)}.film:hover b{color:var(--gold)}
+#more{margin-bottom:40px}
+.season{display:grid;gap:clamp(24px,4vw,56px);align-items:center}
+@media (min-width:900px){.season{grid-template-columns:1.4fr 1fr}}
+.season img,.shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line)}
+.season li{padding:11px 0 11px 20px;border-left:3px solid var(--gold);margin-bottom:14px;color:var(--dim)}
+.season li b{display:block;font-weight:300;font-size:22px;color:#fff}
+.channels{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;color:var(--dim)}
+.tour{display:grid;gap:28px clamp(28px,4vw,56px);align-items:center}
+@media (min-width:900px){.tour{grid-template-columns:1.4fr 1fr}}
+.tour-facts{display:grid;gap:24px}
+.tour-facts dt{font-size:24px;font-weight:300}
+.tour-facts dd{color:var(--dim);max-width:42ch}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:12px}}
+.next{margin-top:22px;color:var(--dim)}.next a{color:var(--gold)}
+.faq .list{max-width:860px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:17px 0;font-size:22px;font-weight:300}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;color:var(--ink-soft);font-size:1.7rem;line-height:1}
+.faq summary::after{content:"+";color:var(--gold);font-size:26px;line-height:1}
 .faq details[open] summary::after{content:"\2013"}
-.faq details p{padding:0 4px 24px;color:var(--ink-soft);max-width:62ch}
-.faq details a{color:var(--ink)}
-
-/* follow */
-.follow{border-top:1px solid var(--night-line)}
-.follow .row{display:grid;gap:20px}
-@media (min-width:900px){.follow .row{grid-template-columns:1fr 1fr;gap:64px;align-items:start}}
-.links{list-style:none;margin:0;padding:0}
-.links li{border-bottom:1px solid var(--night-line)}
-.links li:first-child{border-top:1px solid var(--night-line)}
-.links a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 4px;text-decoration:none;font-size:clamp(1.35rem,3vw,1.9rem);font-weight:300;letter-spacing:-.01em;transition:padding .2s,color .2s}
-.links a{flex-wrap:wrap}
-.links a span{overflow-wrap:anywhere;font-size:.92rem;color:var(--mist);letter-spacing:0;font-weight:400}
-.links a:hover{color:var(--gold);padding-left:14px}
-
-/* footer */
-.site-footer{background:#06131a;color:#c4d5d9;padding:40px 0 48px;font-size:.92rem;line-height:1.7}
-.site-footer .wrap{display:grid;gap:14px}
-.site-footer p{max-width:70ch}
-.site-footer a{color:#e8f0f1}
-.site-footer .mark img{height:36px;width:auto}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .hero img.bg{animation:none}
-  .dial img,.film img,.links a,.btn{transition:none}
-}
+.faq summary:hover{color:var(--gold)}
+.faq details p{padding:0 0 22px;color:var(--dim);max-width:64ch}
+.faq details a{color:var(--gold)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px 16px;margin-top:26px}
+.links a{position:relative;display:block;min-height:80px;padding:13px 16px 13px 24px;background:rgba(255,255,255,.05);border:1px solid var(--line);text-decoration:none;font-size:22px;font-weight:300}
+.links a::before{content:"";position:absolute;left:0;top:50%;width:3px;height:26px;background:var(--gold);transform:translateY(-50%);transition:height .15s}
+.links a:hover{background:rgba(255,255,255,.1)}.links a:hover::before{height:100%}
+.links span{display:block;font-size:14.5px;font-weight:400;color:var(--dim);overflow-wrap:anywhere}
+.site-footer{border-top:1px solid var(--line);padding:32px 0 44px;font-size:14px;color:var(--dim)}
+.site-footer .wrap{display:grid;gap:10px}
+@media (max-width:760px){.hero img.bg{object-position:36% 50%}.hero::before{background:linear-gradient(180deg,rgba(14,12,18,.35),rgba(14,12,18,.6) 50%,rgba(14,12,18,.92))}.name h1{font-size:min(12.6vw,60px)}.name{margin-top:60px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/img/logo-horizontal-light.svg" width="675" height="156" alt="City Tour Simulator, home"></a>
-    <nav aria-label="Main">
-      <a class="keep" href="#watch">Watch</a>
-      <a href="#cities">Cities</a>
-      <a href="#tours">The stories</a>
-      <a class="keep" href="#follow">Follow</a>
-    </nav>
-  </div>
-</header>
-
 <main id="main">
-
 <section class="hero" aria-labelledby="title">
-  <picture>
-    <source media="(max-width:700px)" srcset="/img/hero-mobile.jpg">
-    <img class="bg" src="/img/hero-2400.jpg" width="2400" height="775" alt="The Golden Gate Bridge glowing orange at golden hour, seen from above in City Tour Simulator" fetchpriority="high">
-  </picture>
-  <div class="wrap">
-    <h1 id="title" class="tagline"><span class="sr">City Tour Simulator: </span>Explore real cities</h1>
-    <p class="lede">Fly over the landmarks of a real city and hear what happened there. Twenty cities in photorealistic 3D.</p>
-    <div class="cta">
-      <a class="btn btn-solid" href="#watch">Watch the films</a>
-      <a class="btn btn-line" href="#cities">See the cities</a>
-    </div>
+  <img class="bg" src="/img/home.webp" width="2400" height="1305" alt="" fetchpriority="high">
+  <a class="mark" href="/"><b>CITY TOUR SIMULATOR</b></a>
+  <div class="name">
+    <p class="kicker">Twenty cities &nbsp;·&nbsp; Photorealistic 3D</p>
+    <h1 id="title">Explore real cities</h1>
+    <p class="tag">Fly over the landmarks and hear what happened there.</p>
   </div>
+  <nav class="menu" aria-label="Main">
+    <a class="go" href="/san-francisco/">Tour San Francisco</a>
+    <p class="say">33 stops, with the city's story told along the way</p>
+    <a class="row" href="#watch"><b>Films</b><small>Every landmark in about a minute</small></a>
+    <a class="row" href="#cities"><b>Choose a city</b><small>San Francisco first, then nineteen more</small></a>
+    <p class="minor"><a href="/vote/">Vote for a city</a><a href="#tours">The stories</a><a href="#follow">Follow</a></p>
+  </nav>
+  <div class="strip">
+    <p class="kicker">Cities</p>
+    <ul>
+        <li><a class="card on" href="/san-francisco/"><img src="/img/city-sf.webp" alt=""><span>San Francisco<small>Take the tour</small></span></a></li>
+        <li><div class="card"><img src="/img/city-paris.webp" alt=""><span>Paris<small>Coming soon</small></span></div></li>
+        <li><div class="card"><img src="/img/city-rome.webp" alt=""><span>Rome<small>Coming soon</small></span></div></li>
+        <li><div class="card"><img src="/img/city-rio.webp" alt=""><span>Rio de Janeiro<small>Coming soon</small></span></div></li>
+        <li><div class="card"><img src="/img/city-nyc.webp" alt=""><span>New York<small>Coming soon</small></span></div></li>
+        <li><div class="card"><img src="/img/city-london.webp" alt=""><span>London<small>Coming soon</small></span></div></li>
+        <li><a class="more" href="#cities">All 20 cities &nbsp;›<small>See the full list</small></a></li>
+    </ul>
+  </div>
+  <p class="credit">Google Maps · Cesium ion</p>
 </section>
 
-<section class="section on-night" id="watch" aria-labelledby="watch-h">
+<section class="section" id="watch" aria-labelledby="watch-h">
   <div class="wrap">
     <div class="head">
+      <p class="kicker">Films</p>
       <h2 id="watch-h">Watch a city from above</h2>
       <p class="lede">Every landmark gets its own short film, with the story of what happened there. We go one city at a time, and San Francisco is first.</p>
     </div>
@@ -239,11 +166,12 @@ p{margin:0}
   </div>
 </section>
 
-<section class="section on-day" id="tours" aria-labelledby="tours-h">
+<section class="section" id="tours" aria-labelledby="tours-h">
   <div class="wrap">
     <div class="head">
+      <p class="kicker">The stories</p>
       <h2 id="tours-h">Every landmark comes with a story</h2>
-      <p class="lede sub">The camera glides around each place while a narrator tells you what happened there: when the Golden Gate opened, why it is orange, what went on at Alcatraz.</p>
+      <p class="lede">The camera glides around each place while a narrator tells you what happened there: when the Golden Gate opened, why it is orange, what went on at Alcatraz.</p>
     </div>
     <div class="tour">
       <figure class="shot">
@@ -256,53 +184,55 @@ p{margin:0}
       </dl>
     </div>
   </div>
+</section>
 
-  <div class="cities-wrap" id="cities">
-    <div class="wrap">
-      <h3>Twenty cities on the list</h3>
-      <p>San Francisco first, then the others one by one.</p>
-      <ul class="grid">
-        <li class="city" data-city="sf"><img src="/img/city-sf.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Golden Gate Bridge and the Marin Headlands from above"><b>San Francisco</b></li>
-        <li class="city" data-city="ghent"><img src="/img/city-ghent.webp" width="480" height="270" loading="lazy" decoding="async" alt="Ghent from above, with the Leie and the church towers"><b>Ghent</b></li>
-        <li class="city" data-city="amsterdam"><img src="/img/city-amsterdam.webp" width="480" height="270" loading="lazy" decoding="async" alt="The ring of canals around the old centre of Amsterdam"><b>Amsterdam</b></li>
-        <li class="city" data-city="paris"><img src="/img/city-paris.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Eiffel Tower and Paris from above"><b>Paris</b></li>
-        <li class="city" data-city="nyc"><img src="/img/city-nyc.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Brooklyn Bridge and Lower Manhattan from above"><b>New York</b></li>
-        <li class="city" data-city="chicago"><img src="/img/city-chicago.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Chicago skyline and the lakefront harbor"><b>Chicago</b></li>
-        <li class="city" data-city="london"><img src="/img/city-london.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Houses of Parliament and the Thames from above"><b>London</b></li>
-        <li class="city" data-city="tokyo"><img src="/img/city-tokyo.webp" width="480" height="270" loading="lazy" decoding="async" alt="Tokyo Tower and the city from above"><b>Tokyo</b></li>
-        <li class="city" data-city="barcelona"><img src="/img/city-barcelona.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Sagrada Família among the street blocks of Barcelona"><b>Barcelona</b></li>
-        <li class="city" data-city="hongkong"><img src="/img/city-hongkong.webp" width="480" height="270" loading="lazy" decoding="async" alt="Victoria Harbour seen over the green hills of Hong Kong Island"><b>Hong Kong</b></li>
-        <li class="city" data-city="mexicocity"><img src="/img/city-mexicocity.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Palacio de Bellas Artes in the centre of Mexico City"><b>Mexico City</b></li>
-        <li class="city" data-city="venice"><img src="/img/city-venice.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Salute church where the Grand Canal opens to the lagoon"><b>Venice</b></li>
-        <li class="city" data-city="singapore"><img src="/img/city-singapore.webp" width="480" height="270" loading="lazy" decoding="async" alt="Marina Bay Sands and the bay in Singapore"><b>Singapore</b></li>
-        <li class="city" data-city="lisbon"><img src="/img/city-lisbon.webp" width="480" height="270" loading="lazy" decoding="async" alt="Belém Tower on the river in Lisbon"><b>Lisbon</b></li>
-        <li class="city" data-city="sydney"><img src="/img/city-sydney.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Sydney Opera House and the city behind it"><b>Sydney</b></li>
-        <li class="city" data-city="rio"><img src="/img/city-rio.webp" width="480" height="270" loading="lazy" decoding="async" alt="Sugarloaf Mountain and the bays of Rio de Janeiro"><b>Rio de Janeiro</b></li>
-        <li class="city" data-city="kyoto"><img src="/img/city-kyoto.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Golden Pavilion by its pond in Kyoto"><b>Kyoto</b></li>
-        <li class="city" data-city="capetown"><img src="/img/city-capetown.webp" width="480" height="270" loading="lazy" decoding="async" alt="Table Mountain above Cape Town"><b>Cape Town</b></li>
-        <li class="city" data-city="prague"><img src="/img/city-prague.webp" width="480" height="270" loading="lazy" decoding="async" alt="The bridges over the Vltava in Prague"><b>Prague</b></li>
-        <li class="city" data-city="rome"><img src="/img/city-rome.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Colosseum in Rome"><b>Rome</b></li>
-      </ul>
-      <p class="next">Missing yours? <a href="mailto:hello@citytoursim.com">Tell us</a>. Pictures: map data ©Google, streamed with Cesium.</p>
-    </div>
+<section class="section" id="cities" aria-labelledby="cities-h">
+  <div class="wrap">
+    <p class="kicker">City Tour Simulator</p>
+    <h2 id="cities-h">Choose a city</h2>
+    <p class="lede">San Francisco first, then the others one by one.</p>
+    <ul class="grid">
+      <li class="city" data-city="sf" data-name="San Francisco" data-page="/san-francisco/"><a class="card on" href="/san-francisco/"><img src="/img/city-sf.webp" loading="lazy" alt=""><span>San Francisco<small>Take the tour</small></span></a></li>
+      <li class="city" data-city="ghent" data-name="Ghent"><div class="card"><img src="/img/city-ghent.webp" loading="lazy" alt=""><span>Ghent<small>Belgium</small></span></div></li>
+      <li class="city" data-city="amsterdam" data-name="Amsterdam"><div class="card"><img src="/img/city-amsterdam.webp" loading="lazy" alt=""><span>Amsterdam<small>Netherlands</small></span></div></li>
+      <li class="city" data-city="paris" data-name="Paris"><div class="card"><img src="/img/city-paris.webp" loading="lazy" alt=""><span>Paris<small>France</small></span></div></li>
+      <li class="city" data-city="nyc" data-name="New York"><div class="card"><img src="/img/city-nyc.webp" loading="lazy" alt=""><span>New York<small>United States</small></span></div></li>
+      <li class="city" data-city="chicago" data-name="Chicago"><div class="card"><img src="/img/city-chicago.webp" loading="lazy" alt=""><span>Chicago<small>United States</small></span></div></li>
+      <li class="city" data-city="london" data-name="London"><div class="card"><img src="/img/city-london.webp" loading="lazy" alt=""><span>London<small>United Kingdom</small></span></div></li>
+      <li class="city" data-city="tokyo" data-name="Tokyo"><div class="card"><img src="/img/city-tokyo.webp" loading="lazy" alt=""><span>Tokyo<small>Japan</small></span></div></li>
+      <li class="city" data-city="barcelona" data-name="Barcelona"><div class="card"><img src="/img/city-barcelona.webp" loading="lazy" alt=""><span>Barcelona<small>Spain</small></span></div></li>
+      <li class="city" data-city="hongkong" data-name="Hong Kong"><div class="card"><img src="/img/city-hongkong.webp" loading="lazy" alt=""><span>Hong Kong<small>Hong Kong</small></span></div></li>
+      <li class="city" data-city="mexicocity" data-name="Mexico City"><div class="card"><img src="/img/city-mexicocity.webp" loading="lazy" alt=""><span>Mexico City<small>Mexico</small></span></div></li>
+      <li class="city" data-city="venice" data-name="Venice"><div class="card"><img src="/img/city-venice.webp" loading="lazy" alt=""><span>Venice<small>Italy</small></span></div></li>
+      <li class="city" data-city="singapore" data-name="Singapore"><div class="card"><img src="/img/city-singapore.webp" loading="lazy" alt=""><span>Singapore<small>Singapore</small></span></div></li>
+      <li class="city" data-city="lisbon" data-name="Lisbon"><div class="card"><img src="/img/city-lisbon.webp" loading="lazy" alt=""><span>Lisbon<small>Portugal</small></span></div></li>
+      <li class="city" data-city="sydney" data-name="Sydney"><div class="card"><img src="/img/city-sydney.webp" loading="lazy" alt=""><span>Sydney<small>Australia</small></span></div></li>
+      <li class="city" data-city="rio" data-name="Rio de Janeiro"><div class="card"><img src="/img/city-rio.webp" loading="lazy" alt=""><span>Rio de Janeiro<small>Brazil</small></span></div></li>
+      <li class="city" data-city="kyoto" data-name="Kyoto"><div class="card"><img src="/img/city-kyoto.webp" loading="lazy" alt=""><span>Kyoto<small>Japan</small></span></div></li>
+      <li class="city" data-city="capetown" data-name="Cape Town"><div class="card"><img src="/img/city-capetown.webp" loading="lazy" alt=""><span>Cape Town<small>South Africa</small></span></div></li>
+      <li class="city" data-city="prague" data-name="Prague"><div class="card"><img src="/img/city-prague.webp" loading="lazy" alt=""><span>Prague<small>Czechia</small></span></div></li>
+      <li class="city" data-city="rome" data-name="Rome"><div class="card"><img src="/img/city-rome.webp" loading="lazy" alt=""><span>Rome<small>Italy</small></span></div></li>
+    </ul>
+    <p class="next">Missing yours? <a href="/vote/">Vote for the next city</a>. Pictures: map data ©Google, streamed with Cesium.</p>
   </div>
 </section>
 
-<section class="section on-day faq" id="faq" aria-labelledby="faq-h">
+<section class="section faq" id="faq" aria-labelledby="faq-h">
   <div class="wrap">
-    <div class="head"><h2 id="faq-h">Questions</h2></div>
+    <div class="head"><p class="kicker">City Tour Simulator</p>
+      <h2 id="faq-h">Questions</h2></div>
     <div class="list">
       <details><summary>What is City Tour Simulator?</summary><p>Short narrated films that fly over real cities and tell the stories of their landmarks.</p></details>
-      <details><summary>Which cities will you cover?</summary><p>San Francisco, Ghent, Amsterdam, Paris, New York, Chicago, London, Tokyo, Barcelona, Hong Kong, Mexico City, Venice, Singapore, Lisbon, Sydney, Rio de Janeiro, Kyoto, Cape Town, Prague and Rome. San Francisco comes first. Missing yours? <a href="mailto:hello@citytoursim.com">Tell us</a>.</p></details>
+      <details><summary>Which cities will you cover?</summary><p>San Francisco, Ghent, Amsterdam, Paris, New York, Chicago, London, Tokyo, Barcelona, Hong Kong, Mexico City, Venice, Singapore, Lisbon, Sydney, Rio de Janeiro, Kyoto, Cape Town, Prague and Rome. San Francisco comes first. Missing yours? <a href="/vote/">Vote for it</a>.</p></details>
       <details><summary>How are the films made?</summary><p>The cities are Google's photorealistic 3D map, filmed with software we built ourselves. We research and write the stories, and an AI voice reads them.</p></details>
       <details><summary>Where can I watch?</summary><p>On YouTube, TikTok, Instagram and the other channels below. New films appear on this page too.</p></details>
     </div>
   </div>
 </section>
 
-<section class="section on-night follow" id="follow" aria-labelledby="follow-h">
+<section class="section follow" id="follow" aria-labelledby="follow-h">
   <div class="wrap row">
-    <h2 id="follow-h">Follow along</h2>
+    <div><p class="kicker">Channels</p><h2 id="follow-h">Follow along</h2></div>
     <ul class="links">
       <li><a href="https://www.youtube.com/@citytoursim" rel="noopener">YouTube<span>All the films</span></a></li>
       <li><a href="https://www.instagram.com/citytoursim/" rel="noopener">Instagram<span>@citytoursim</span></a></li>
@@ -321,7 +251,7 @@ p{margin:0}
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="mark"><img src="/img/logo-horizontal-light.svg" width="675" height="156" alt="City Tour Simulator"></div>
+    <div class="mark"><b>CITY TOUR SIMULATOR</b></div>
     <p>Map data ©Google. 3D tiles: Google Maps Platform, streamed with Cesium. Minimap © OpenStreetMap contributors. Narration voice by ElevenLabs.</p>
     <p>City Tour Simulator is an independent project. All city pictures are made with our own software.</p>
   </div>
@@ -330,7 +260,7 @@ p{margin:0}
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)}, all=[], names={}, city='', shown=12;
-  document.querySelectorAll('.city').forEach(function(c){names[c.dataset.city]=c.querySelector('b').textContent});
+  document.querySelectorAll('.city').forEach(function(c){names[c.dataset.city]=c.dataset.name});
   function card(v){
     var li=document.createElement('li'), a=document.createElement('a'), box=document.createElement('span'), img=new Image(), b=document.createElement('b');
     a.className='film'; a.rel='noopener';
@@ -358,9 +288,10 @@ p{margin:0}
     all.forEach(function(v){if(names[v.city]) count[v.city]=(count[v.city]||0)+1});
     var have=Object.keys(names).filter(function(c){return count[c]});
     have.forEach(function(c){
-      var b=document.querySelector('.city[data-city="'+c+'"] b'), a=document.createElement('a'), s=document.createElement('small');
-      a.href='#watch'; a.textContent=names[c]; a.addEventListener('click',function(){pick(c)});
-      s.textContent=count[c]+(count[c]===1?' film':' films'); b.replaceChildren(a,s);
+      if(document.querySelector('.city[data-city="'+c+'"]').dataset.page) return; // a city with its own page keeps that link
+      var card=document.querySelector('.city[data-city="'+c+'"] .card'), a=document.createElement('a');
+      a.className='card'; a.href='#watch'; a.append.apply(a,[].slice.call(card.childNodes)); a.addEventListener('click',function(){pick(c)});
+      a.querySelector('small').textContent=count[c]+(count[c]===1?' film':' films'); card.replaceWith(a);
     });
     if(have.length>1){
       [''].concat(have).forEach(function(c){

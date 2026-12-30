@@ -1,0 +1,71 @@
+{
+ "_readme": "City votes on /vote/. Counted by hand from the comments under the films; one vote per person; \"updated\" is shown as written, e.g. 17 January. Sorted by the page.",
+ "updated": "",
+ "cities": [
+  {
+   "name": "Los Angeles",
+   "country": "United States",
+   "votes": 0
+  },
+  {
+   "name": "Berlin",
+   "country": "Germany",
+   "votes": 0
+  },
+  {
+   "name": "Washington, DC",
+   "country": "United States",
+   "votes": 0
+  },
+  {
+   "name": "Vienna",
+   "country": "Austria",
+   "votes": 0
+  },
+  {
+   "name": "Madrid",
+   "country": "Spain",
+   "votes": 0
+  },
+  {
+   "name": "Florence",
+   "country": "Italy",
+   "votes": 0
+  },
+  {
+   "name": "Budapest",
+   "country": "Hungary",
+   "votes": 0
+  },
+  {
+   "name": "Seattle",
+   "country": "United States",
+   "votes": 0
+  },
+  {
+   "name": "Edinburgh",
+   "country": "United Kingdom",
+   "votes": 0
+  },
+  {
+   "name": "Miami",
+   "country": "United States",
+   "votes": 0
+  },
+  {
+   "name": "Toronto",
+   "country": "Canada",
+   "votes": 0
+  },
+  {
+   "name": "Munich",
+   "country": "Germany",
+   "votes": 0
+  },
+  {
+   "name": "Buenos Aires",
+   "country": "Argentina",
+   "votes": 0
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+/* The look of the app (Source/Office/OfficeUI.cpp, OfficeTour.cpp): Roboto, square corners, gold labels, picture behind everything.
+   --u is one of the app's pixels: the screen is 1080 of them high. */
+@font-face{font-family:Roboto;font-weight:300;src:url(/fonts/roboto-light.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Roboto;font-weight:400;src:url(/fonts/roboto-regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Roboto;font-weight:700;src:url(/fonts/roboto-bold.woff2) format("woff2");font-display:swap}
+:root{--ink:#0e0c12;--ink-2:#17141d;--gold:#ffe0a6;--bar:#ecb65f;--bar-hot:#f8cc81;--bar-ink:#2e2519;--line:rgba(255,255,255,.14);--dim:rgba(255,255,255,.72);
+  --u:clamp(.8px,100vh/1080,1.25px);--x:clamp(20px,5.6vw,140px)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--ink)}
+body{margin:0;color:#fff;font:400 1rem/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}
+ol,ul{list-style:none}
+h1,h2,h3{font-weight:300;line-height:1.1}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;border-radius:0}
+[hidden]{display:none!important}
+[tabindex="-1"]:focus{outline:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:40;background:var(--bar);color:var(--bar-ink);padding:10px 16px;font-weight:700}
+.skip:focus{top:12px}
+.kicker{color:var(--gold);font-weight:700;font-size:calc(15px*max(1,var(--k,1)));letter-spacing:.04em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:14px}
+.mark::before{content:"";width:22px;height:2px;background:var(--gold)}
+.mark b{letter-spacing:.03em}
+.mark span{color:var(--dim)}
+.go{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:58px;padding:0 24px;background:var(--bar);color:var(--bar-ink);font-weight:700;font-size:20px;text-decoration:none;transition:background .15s,transform .15s}
+.go::after{content:"›";font-weight:400;font-size:32px;line-height:1;margin-top:-4px;transition:transform .15s}
+.go:hover{background:var(--bar-hot);transform:translateY(-2px)}
+.go:hover::after{transform:translateX(4px)}
+.row{display:block;width:100%;padding:9px 0;text-decoration:none;border-left:0 solid var(--gold);transition:padding .15s,border-width .15s}
+.row b{display:block;font-weight:400;font-size:23px;line-height:1.25}
+.row small{font-size:15px;color:var(--dim)}
+.row:hover{border-left-width:3px;padding-left:16px}
+.minor{display:flex;flex-wrap:wrap;gap:4px 30px;border-top:1px solid var(--line);padding-top:10px}
+.minor a{padding:8px 0;text-decoration:none;font-size:17px;color:rgba(255,255,255,.85);border-bottom:2px solid transparent}
+.minor a:hover{color:#fff;border-color:#fff}
+/* a city as a picture card, as on the title screen and in Choose a city */
+.card{position:relative;display:block;overflow:hidden;background:var(--ink-2);border:1px solid var(--line);text-decoration:none;aspect-ratio:2.35;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,12,18,.1),rgba(14,12,18,.78))}
+.card span{position:absolute;z-index:1;left:14px;right:8px;bottom:9px;font-size:19px;font-weight:300;line-height:1.2}
+.card small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.card.on{border:2px solid var(--gold)}
+.card.on small{color:var(--gold)}
+a.card:hover{border-color:var(--gold)}
+.more{display:grid;align-content:center;padding:0 14px;aspect-ratio:2.35;border:1px solid rgba(255,255,255,.3);background:rgba(40,40,60,.6);text-decoration:none;font-size:17px}
+.more small{font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--dim)}
+.more:hover{border-color:var(--gold)}
+.credit{font-size:12px;color:rgba(255,255,255,.75);text-shadow:0 1px 2px #000}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

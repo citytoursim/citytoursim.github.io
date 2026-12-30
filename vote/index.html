@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vote for the next city: City Tour Simulator</title>
+<meta name="description" content="Which city should we film next? Vote in the comments under any of our films, and see the score here.">
+<meta name="theme-color" content="#0e0c12">
+<link rel="icon" type="image/svg+xml" href="/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vote for the next city: City Tour Simulator">
+<meta property="og:description" content="Which city should we film next? Vote in the comments under any of our films, and see the score here.">
+<meta property="og:image" content="https://citytoursim.com/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/css/app.css">
+<style>
+#bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(14,12,18,.8),rgba(14,12,18,.86)),url(/img/home.webp) center/cover}
+.page{min-height:100vh;padding:calc(66*var(--u)) var(--x) 40px}
+.intro{margin-top:calc(80*var(--u));display:grid;justify-items:start}
+.intro h1{font-size:clamp(38px,64*var(--u),74px);margin:6px 0 14px -3px;text-wrap:balance}
+.lede{font-size:19px;color:rgba(255,255,255,.88);max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;align-items:stretch}
+.cta .go{width:300px;max-width:100%}
+.btn{display:flex;align-items:center;min-height:58px;padding:0 24px;font-size:18px;text-decoration:none;background:rgba(255,255,255,.13)}
+.btn:hover{background:rgba(255,255,255,.26)}
+.block{margin-top:calc(70*var(--u))}
+.block-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 20px;margin-bottom:14px;color:var(--dim)}
+.votes{display:grid;gap:10px}
+.votes.even{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px 16px}
+.votes li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 20px;min-height:62px;padding:10px 18px 10px 24px;background:rgba(0,0,0,.5);border:1px solid var(--line)}
+.votes.even li::before{content:"";position:absolute;left:0;top:50%;width:3px;height:26px;background:var(--gold);transform:translateY(-50%)}
+.votes span{font-size:22px;font-weight:300;line-height:1.25}
+.votes small{display:block;font-size:14.5px;font-weight:400;color:var(--dim)}
+.votes b{color:var(--gold);white-space:nowrap}
+.votes i{position:absolute;left:0;bottom:-1px;height:3px;background:var(--gold)}
+.after{margin-top:22px;max-width:60ch;font-size:17px}
+.fine{margin-top:26px;color:var(--dim);font-size:15px;max-width:72ch}
+.fine a{color:var(--gold)}
+.credit{margin-top:44px}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<a class="mark" href="/"><b>CITY TOUR SIMULATOR</b><span>Explore real cities</span></a>
+<main id="main">
+  <section class="intro" aria-labelledby="h">
+    <p class="kicker">Vote</p>
+    <h1 id="h">Which city should we film next?</h1>
+    <p class="lede">Write its name in the comments under any of our films. We count the votes every week and show the score here.</p>
+    <div class="cta"><a class="go" href="https://www.youtube.com/@citytoursim" rel="noopener">Vote on YouTube</a><a class="btn" href="https://www.tiktok.com/@citytoursim" rel="noopener">TikTok</a><a class="btn" href="https://www.instagram.com/citytoursim/" rel="noopener">Instagram</a></div>
+  </section>
+
+  <section class="block" aria-labelledby="vote-h">
+    <div class="block-head"><h2 class="kicker" id="vote-h">The cities</h2><p id="when"></p></div>
+    <ol class="votes" id="votes"></ol>
+    <p class="after">Yours isn't here? Vote for it anyway and we'll add it. Tell us which places we can't miss, too.</p>
+    <noscript><p class="error">Turn on JavaScript to see the score.</p></noscript>
+  </section>
+
+  <p class="fine">One vote per person. We need a good 3D map of a city to film it, so now and then a winner has to wait. We're already working on <a href="/#cities">these twenty cities</a>.</p>
+</main>
+<p class="credit">Google Maps · Cesium ion</p>
+</div>
+
+<script>
+fetch('/data/votes.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  var list=document.getElementById('votes'), max=Math.max.apply(null,d.cities.map(function(c){return c.votes||0}));
+  function el(t,x){var e=document.createElement(t);if(x)e.textContent=x;return e}
+  document.getElementById('when').textContent=max&&d.updated?'Counted on '+d.updated:'No votes counted yet: yours could be the first.';
+  list.classList.toggle('even',!max);
+  d.cities.map(function(c,i){c.i=i;return c}).sort(function(a,b){return max?(b.votes||0)-(a.votes||0)||a.i-b.i:a.name.localeCompare(b.name)}).forEach(function(c){
+    var li=el('li'), n=el('span',c.name); n.appendChild(el('small',c.country)); li.appendChild(n);
+    if(max){li.appendChild(el('b',(c.votes||0)+(c.votes===1?' vote':' votes')));var bar=el('i');bar.style.width=(c.votes||0)/max*100+'%';bar.setAttribute('aria-hidden','true');li.appendChild(bar)}
+    list.appendChild(li);
+  });
+}).catch(function(){document.getElementById('votes').appendChild(Object.assign(document.createElement('li'),{textContent:'The score could not be loaded. Try again in a moment.'}))});
+</script>
+</body>
+</html>
