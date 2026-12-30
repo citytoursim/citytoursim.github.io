@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>City Tour Simulator: Explore real cities</title>
-<meta name="description" content="Fly over real cities and hear their stories. Short narrated films of landmarks in twenty cities, in photorealistic 3D. A new film every day.">
+<meta name="description" content="We fly over cities and tell you what happened down there. A new film every day.">
 <meta name="theme-color" content="#0e0c12">
 <link rel="icon" type="image/svg+xml" href="/img/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="City Tour Simulator">
 <meta property="og:title" content="City Tour Simulator: Explore real cities">
-<meta property="og:description" content="Fly over real cities and hear their stories. Short narrated films of landmarks in twenty cities, in photorealistic 3D.">
+<meta property="og:description" content="We fly over cities and tell you what happened down there.">
 <meta property="og:url" content="https://citytoursim.com/">
 <meta property="og:image" content="https://citytoursim.com/og.jpg?v=3">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="City Tour Simulator logo over the Golden Gate Bridge at golden hour">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@citytoursim">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"City Tour Simulator","url":"https://citytoursim.com/","description":"Short narrated films of real cities and their landmarks, in photorealistic 3D.","logo":"https://citytoursim.com/img/favicon-192.png","sameAs":["https://www.youtube.com/@citytoursim","https://www.instagram.com/citytoursim/","https://www.tiktok.com/@citytoursim","https://x.com/citytoursim","https://bsky.app/profile/citytoursim.bsky.social","https://www.threads.com/@citytoursim","https://www.facebook.com/citytoursim","https://www.reddit.com/r/citytoursim/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"City Tour Simulator","url":"https://citytoursim.com/","description":"We fly over cities and tell you what happened down there.","logo":"https://citytoursim.com/img/favicon-192.png","sameAs":["https://www.youtube.com/@citytoursim","https://www.instagram.com/citytoursim/","https://www.tiktok.com/@citytoursim","https://x.com/citytoursim","https://bsky.app/profile/citytoursim.bsky.social","https://www.threads.com/@citytoursim","https://www.facebook.com/citytoursim","https://www.reddit.com/r/citytoursim/"]}</script>
 <link rel="preload" as="image" href="/img/hero-2400.jpg" media="(min-width:701px)">
 <link rel="preload" href="/fonts/roboto-light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/app.css">
@@ -32,11 +32,11 @@ html{scroll-behavior:smooth}
 .wrap{padding-inline:var(--x)}
 .hero{position:relative;min-height:100vh;min-height:100svh;padding:calc(66*var(--u)) var(--x) 58px;display:flex;flex-direction:column;isolation:isolate;overflow:hidden}
 .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 50%;z-index:-2}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,12,18,.86),rgba(14,12,18,0) 60%),linear-gradient(0deg,rgba(14,12,18,.85),rgba(14,12,18,0) 36%)}
-.name{margin-top:calc(92*var(--u));max-width:720px}
-.name h1{font-size:clamp(44px,80*var(--u),92px);line-height:1.05;margin:6px 0 10px -4px}
-.name .tag{font-size:19px;color:rgba(255,255,255,.88);max-width:400px}
-.menu{margin-top:calc(46*var(--u));max-width:440px;display:grid;gap:8px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,12,18,.9),rgba(14,12,18,.55) 34%,rgba(14,12,18,0) 72%),linear-gradient(0deg,rgba(14,12,18,.85),rgba(14,12,18,0) 36%)}
+.name{margin-top:calc(64*var(--u));max-width:min(760px,100%)}
+.name h1{font-size:clamp(33px,60*var(--u),72px);line-height:1.1;margin:8px 0 14px -3px;text-wrap:balance}
+.name .tag{font-size:19px;color:rgba(255,255,255,.88);max-width:660px;text-wrap:balance}
+.menu{margin-top:calc(36*var(--u));max-width:440px;display:grid;gap:8px}
 .menu .say{font-size:15px;color:var(--dim);margin-bottom:calc(14*var(--u))}
 .menu .minor{margin-top:6px}
 .strip{margin-top:auto;padding-top:34px}
@@ -96,7 +96,7 @@ html{scroll-behavior:smooth}
 .links span{display:block;font-size:14.5px;font-weight:400;color:var(--dim);overflow-wrap:anywhere}
 .site-footer{border-top:1px solid var(--line);padding:32px 0 44px;font-size:14px;color:var(--dim)}
 .site-footer .wrap{display:grid;gap:10px}
-@media (max-width:760px){.hero img.bg{object-position:36% 50%}.hero::before{background:linear-gradient(180deg,rgba(14,12,18,.35),rgba(14,12,18,.6) 50%,rgba(14,12,18,.92))}.name h1{font-size:min(12.6vw,60px)}.name{margin-top:60px}}
+@media (max-width:760px){.hero img.bg{object-position:36% 50%}.hero::before{background:linear-gradient(180deg,rgba(14,12,18,.55),rgba(14,12,18,.74) 50%,rgba(14,12,18,.92))}.name h1{font-size:min(12.6vw,60px)}.name{margin-top:60px}}
 </style>
 </head>
 <body>
@@ -104,19 +104,19 @@ html{scroll-behavior:smooth}
 
 <main id="main">
 <section class="hero" aria-labelledby="title">
-  <img class="bg" src="/img/home.webp" width="2400" height="1305" alt="" fetchpriority="high">
+  <img class="bg" id="hero-bg" src="/img/home.webp" width="2400" height="1305" alt="" fetchpriority="high">
   <a class="mark" href="/"><b>CITY TOUR SIMULATOR</b></a>
   <div class="name">
-    <p class="kicker">Twenty cities &nbsp;·&nbsp; Photorealistic 3D</p>
-    <h1 id="title">Explore real cities</h1>
-    <p class="tag">Fly over the landmarks and hear what happened there.</p>
+    <p class="kicker">The latest film</p>
+    <h1 id="title">Why the Golden Gate Bridge is orange</h1>
+    <p class="tag">We fly over cities and tell you what happened down there. A new film every day.</p>
   </div>
   <nav class="menu" aria-label="Main">
-    <a class="go" href="/san-francisco/">Tour San Francisco</a>
-    <p class="say">33 stops, with the city's story told along the way</p>
-    <a class="row" href="#watch"><b>Films</b><small>Every landmark in about a minute</small></a>
-    <a class="row" href="#cities"><b>Choose a city</b><small>San Francisco and Ghent first, then you vote</small></a>
-    <p class="minor"><a href="/vote/">Vote for a city</a><a href="#tours">The stories</a><a href="#follow">Follow</a></p>
+    <a class="go" id="latest" href="https://www.youtube.com/shorts/JT5GEUH4D9s" rel="noopener">Watch it</a>
+    <p class="say">About a minute</p>
+    <a class="row" href="/san-francisco/"><b>Tour San Francisco</b><small>33 stops, from the Ferry Building to the Golden Gate</small></a>
+    <a class="row" href="#cities"><b>Choose a city</b><small>Your vote decides where we go next</small></a>
+    <p class="minor"><a href="#watch">All films</a><a href="/vote/">Vote for a city</a><a href="#follow">Follow</a></p>
   </nav>
   <div class="strip">
     <p class="kicker">Cities</p>
@@ -136,27 +136,26 @@ html{scroll-behavior:smooth}
 <section class="section" id="watch" aria-labelledby="watch-h">
   <div class="wrap">
     <div class="head">
-      <p class="kicker">Films</p>
-      <h2 id="watch-h">Watch a city from above</h2>
-      <p class="lede">Every landmark gets its own short film, with the story of what happened there. We go one city at a time, and San Francisco is first.</p>
+      <h2 id="watch-h">Films</h2>
+      <p class="lede">About a minute each. San Francisco is being filmed now.</p>
     </div>
     <div id="videos" hidden>
       <div class="chips" id="chips" role="group" aria-label="Choose a city" hidden></div>
       <div id="tour-films" hidden><h3>City tours</h3><ul class="films" id="tour-list"></ul></div>
-      <div id="short-films" hidden><h3>Landmarks in a minute</h3><ul class="films shorts" id="short-list"></ul><button class="btn btn-line" id="more" type="button" hidden>Show more</button></div>
+      <div id="short-films" hidden><h3>Short films</h3><ul class="films shorts" id="short-list"></ul><button class="btn btn-line" id="more" type="button" hidden>Show more</button></div>
     </div>
     <div class="season" id="season">
       <img src="/img/load-twin-peaks.webp" width="1600" height="900" loading="lazy" decoding="async" alt="San Francisco from Twin Peaks, with Market Street running to the bay">
       <div>
-        <h3>First up: San Francisco</h3>
+        <h3>San Francisco</h3>
         <ul>
-          <li><b>Landmark shorts</b> The Golden Gate, Alcatraz, Chinatown and more, each in under a minute</li>
-          <li><b>The story of the city</b> From a buried cove to the 1906 fire</li>
+          <li><b>30 landmarks</b> The Golden Gate, Alcatraz, Chinatown and more</li>
+          <li><b>3 films on the city itself</b> How it began, the Gold Rush, and the fire of 1906</li>
         </ul>
       </div>
     </div>
     <div class="channels">
-      <p>The films go up on all of these. Pick the one you use.</p>
+      <p>The same films are on all three.</p>
       <div class="cta">
         <a class="btn btn-solid" href="https://www.youtube.com/@citytoursim" rel="noopener">YouTube</a>
         <a class="btn btn-line" href="https://www.tiktok.com/@citytoursim" rel="noopener">TikTok</a>
@@ -169,18 +168,16 @@ html{scroll-behavior:smooth}
 <section class="section" id="tours" aria-labelledby="tours-h">
   <div class="wrap">
     <div class="head">
-      <p class="kicker">The stories</p>
-      <h2 id="tours-h">Every landmark comes with a story</h2>
-      <p class="lede">The camera glides around each place while a narrator tells you what happened there: when the Golden Gate opened, why it is orange, what went on at Alcatraz.</p>
+      <h2 id="tours-h">On the San Francisco tour</h2>
     </div>
     <div class="tour">
       <figure class="shot">
         <img src="/img/tour-stop.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Alcatraz Island from the air, with its story told alongside">
       </figure>
       <dl class="tour-facts">
-        <div><dt>One place, one story</dt><dd>Each film is about a minute long and tells you something you may not know.</dd></div>
-        <div><dt>Then and now</dt><dd>Some films show old photos and footage of what used to be there.</dd></div>
-        <div><dt>The city's own history</dt><dd>A few films per city tell how it began, grew and changed.</dd></div>
+        <div><dt><a href="/san-francisco/#alcatraz">Alcatraz</a></dt><dd>Thirty-six men tried to escape. Five were never found.</dd></div>
+        <div><dt><a href="/san-francisco/#story_gold">Under downtown</a></dt><dd>Gold Rush ships were left in the cove. The city was built on top of them.</dd></div>
+        <div><dt><a href="/san-francisco/#baker_beach">Baker Beach</a></dt><dd>Burning Man started here in 1986, with an eight-foot wooden figure.</dd></div>
       </dl>
     </div>
   </div>
@@ -188,9 +185,8 @@ html{scroll-behavior:smooth}
 
 <section class="section" id="cities" aria-labelledby="cities-h">
   <div class="wrap">
-    <p class="kicker">City Tour Simulator</p>
     <h2 id="cities-h">Choose a city</h2>
-    <p class="lede">San Francisco and Ghent come first. After that, your votes help decide.</p>
+    <p class="lede">Your vote decides where we go next.</p>
     <ul class="grid">
       <li class="city" data-city="sf" data-name="San Francisco" data-page="/san-francisco/"><a class="card on" href="/san-francisco/"><img src="/img/city-sf.webp" loading="lazy" alt=""><img class="badge" src="/img/badges/sf.svg" alt=""><span>San Francisco<small>Take the tour</small></span></a></li>
       <li class="city" data-city="ghent" data-name="Ghent"><div class="card"><img src="/img/city-ghent.webp" loading="lazy" alt=""><img class="badge" src="/img/badges/ghent.svg" alt=""><span>Ghent<small>Belgium</small></span></div></li>
@@ -219,20 +215,19 @@ html{scroll-behavior:smooth}
 
 <section class="section faq" id="faq" aria-labelledby="faq-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">City Tour Simulator</p>
-      <h2 id="faq-h">Questions</h2></div>
+    <div class="head"><h2 id="faq-h">Questions</h2></div>
     <div class="list">
-      <details><summary>What is City Tour Simulator?</summary><p>Short narrated films that fly over real cities and tell the stories of their landmarks.</p></details>
-      <details><summary>Which cities will you cover?</summary><p>San Francisco and Ghent come first. After that: Amsterdam, Barcelona, Cape Town, Chicago, Hong Kong, Kyoto, Lisbon, London, Mexico City, New York, Paris, Prague, Rio de Janeiro, Rome, Singapore, Sydney, Tokyo and Venice, in an order your votes help decide. <a href="/vote/">Vote for the next city</a>.</p></details>
-      <details><summary>How are the films made?</summary><p>The cities are Google's photorealistic 3D map, filmed with software we built ourselves. We research and write the stories, and an AI voice reads them.</p></details>
-      <details><summary>Where can I watch?</summary><p>On YouTube, TikTok, Instagram and the other channels below. New films appear on this page too.</p></details>
+      <details><summary>What is City Tour Simulator?</summary><p>We fly through a 3D map of a city, stop at places with a good story, and film it. One film a day.</p></details>
+      <details><summary>Which cities will you cover?</summary><p>San Francisco, Ghent, Amsterdam, Barcelona, Cape Town, Chicago, Hong Kong, Kyoto, Lisbon, London, Mexico City, New York, Paris, Prague, Rio de Janeiro, Rome, Singapore, Sydney, Tokyo and Venice. <a href="/vote/">Vote for the next city</a>.</p></details>
+      <details><summary>How are the films made?</summary><p>In Google's 3D map of the world, with our own software. The facts are checked against sources before we film. The voice is AI.</p></details>
+      <details><summary>Where can I watch?</summary><p>Here, and on all the channels below.</p></details>
     </div>
   </div>
 </section>
 
 <section class="section follow" id="follow" aria-labelledby="follow-h">
   <div class="wrap row">
-    <div><p class="kicker">Channels</p><h2 id="follow-h">Follow along</h2></div>
+    <div><h2 id="follow-h">Where to find us</h2></div>
     <ul class="links">
       <li><a href="https://www.youtube.com/@citytoursim" rel="noopener">YouTube<span>All the films</span></a></li>
       <li><a href="https://www.instagram.com/citytoursim/" rel="noopener">Instagram<span>@citytoursim</span></a></li>
@@ -279,11 +274,23 @@ html{scroll-behavior:smooth}
     });
     $('chips').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.city===city))});
   }
+  // the title screen shows the newest film; its picture comes from the city's tour, if there is one
+  function latest(v){
+    if(!v) return;
+    $('title').textContent=v.title; $('latest').href='https://www.youtube.com/shorts/'+v.id;
+    if(v.city!=='sf') return;
+    fetch('/data/cities/sf.json').then(function(r){return r.json()}).then(function(d){
+      var s=d.stops.find(function(s){return s.title===v.title});
+      if(!s||s.id==='golden_gate') return;      // the page already opens on the bridge
+      var im=new Image(); im.onload=function(){$('hero-bg').src=im.src}; im.src='/img/stops/sf/'+s.id+'.webp';
+    }).catch(function(){});
+  }
   function pick(c){city=c; shown=12; draw()}
   $('more').addEventListener('click',function(){shown+=12; draw()});
   fetch('/data/videos.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
     all=(d.videos||[]).filter(function(v){return /^[\w-]{11}$/.test(v.id)});
     if(!all.length) return;
+    latest(all.filter(function(v){return v.kind==='short'}).sort(function(a,b){return a.published<b.published?1:-1})[0]);
     var count={};
     all.forEach(function(v){if(names[v.city]) count[v.city]=(count[v.city]||0)+1});
     var have=Object.keys(names).filter(function(c){return count[c]});
