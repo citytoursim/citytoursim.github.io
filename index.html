@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>City Tour Simulator: Explore real cities in 3D</title>
-<meta name="description" content="Fly over real cities on narrated tours, then take over and explore them alone or with friends. Twenty cities in photorealistic 3D. Watch the tours on YouTube. Coming to Steam.">
+<title>City Tour Simulator: Real cities from above</title>
+<meta name="description" content="Fly over real cities and hear their stories. Short narrated films of landmarks in twenty cities, in photorealistic 3D. New films every day from January 2027.">
 <meta name="theme-color" content="#0a1a21">
 <link rel="icon" type="image/svg+xml" href="/img/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
@@ -13,8 +13,8 @@
 <link rel="canonical" href="https://citytoursim.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="City Tour Simulator">
-<meta property="og:title" content="City Tour Simulator: Explore real cities in 3D">
-<meta property="og:description" content="Fly over real cities on narrated tours, then fly low over their streets. Twenty cities in photorealistic 3D, alone or with friends. Coming to Steam.">
+<meta property="og:title" content="City Tour Simulator: Real cities from above">
+<meta property="og:description" content="Fly over real cities and hear their stories. Short narrated films of landmarks in twenty cities, in photorealistic 3D.">
 <meta property="og:url" content="https://citytoursim.com/">
 <meta property="og:image" content="https://citytoursim.com/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="City Tour Simulator logo over the Golden Gate Bridge at golden hour">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@citytoursim">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"City Tour Simulator","url":"https://citytoursim.com/","description":"Narrated tours of real cities in photorealistic 3D. Fly between landmarks, then take over and explore alone or with friends.","image":"https://citytoursim.com/og.jpg","sameAs":["https://www.youtube.com/@citytoursim","https://www.instagram.com/citytoursim/","https://www.tiktok.com/@citytoursim","https://x.com/citytoursim","https://bsky.app/profile/citytoursim.bsky.social","https://www.threads.com/@citytoursim","https://www.facebook.com/citytoursim","https://www.reddit.com/r/citytoursim/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"City Tour Simulator","url":"https://citytoursim.com/","description":"Short narrated films of real cities and their landmarks, in photorealistic 3D.","logo":"https://citytoursim.com/img/favicon-192.png","sameAs":["https://www.youtube.com/@citytoursim","https://www.instagram.com/citytoursim/","https://www.tiktok.com/@citytoursim","https://x.com/citytoursim","https://bsky.app/profile/citytoursim.bsky.social","https://www.threads.com/@citytoursim","https://www.facebook.com/citytoursim","https://www.reddit.com/r/citytoursim/"]}</script>
 <link rel="preload" as="image" href="/img/hero-2400.jpg" media="(min-width:701px)">
 <style>
 :root{
@@ -112,26 +112,6 @@ p{margin:0}
 .next{margin-top:22px;font-size:.98rem}
 @media (max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:10px}.city b{font-size:1.05rem;left:11px;right:11px}}
 
-/* what you can do */
-.do-grid{display:grid;gap:clamp(16px,2.4vw,28px)}
-@media (min-width:760px){.do-grid{grid-template-columns:1fr 1fr}.do-grid .wide{grid-column:1/-1}}
-.do-item{display:grid;gap:14px;align-content:start}
-.do-item .shot{box-shadow:0 18px 40px -22px rgba(42,23,8,.7)}
-.do-item h3{margin-top:4px}
-.do-item p{max-width:46ch}
-.wide.do-item{gap:20px}
-@media (min-width:900px){.wide.split{grid-template-columns:1.5fr 1fr;align-items:center;gap:40px}.wide.split.flip{grid-template-columns:1fr 1.5fr}.wide.split.flip .dial{order:2}}
-.travel{aspect-ratio:16/9;display:grid;align-content:center;padding:clamp(16px,3vw,32px);background:linear-gradient(135deg,#12303a,#0a1a21)}
-.travel ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.4vw,14px) 20px}
-.travel li{color:#f6f8f7;font-size:clamp(.95rem,1.7vw,1.2rem);font-weight:300;padding:8px 0 8px 12px;border-left:2px solid #f4bd6d;background:rgba(255,255,255,.04)}
-.dial{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 18px 40px -22px rgba(42,23,8,.7)}
-.dial img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
-.dial img.on{opacity:1}
-.clock{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(42,23,8,.12);margin-top:6px}
-.clock button{font:inherit;font-weight:600;font-size:.95rem;padding:9px 18px;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--amber-ink);cursor:pointer}
-.clock button[aria-pressed=true]{background:var(--amber-ink);color:var(--gold)}
-.clock button:focus-visible{outline-color:var(--amber-ink)}
-
 /* watch */
 .on-night .head .lede{color:var(--mist)}
 #watch h3{margin-bottom:18px}
@@ -158,16 +138,6 @@ p{margin:0}
 .channels{margin-top:clamp(32px,5vw,56px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
 .channels .cta{margin:0}
 [hidden]{display:none!important}
-
-/* steam */
-.steam{display:grid;gap:36px}
-@media (min-width:900px){.steam{grid-template-columns:1fr 1fr;gap:64px;align-items:start}}
-.steam ul{margin:0;padding:0;list-style:none;display:grid;gap:0;border-top:1px solid var(--night-line)}
-.steam li{padding:14px 0;border-bottom:1px solid var(--night-line);color:#d9e6e9}
-.steam .big{font-size:clamp(2.1rem,5.2vw,3.9rem);font-weight:300;letter-spacing:-.02em;line-height:1.05;color:var(--gold)}
-.steam .copy{display:grid;gap:18px}
-.steam .copy p{color:var(--mist);max-width:46ch}
-.steam .note{font-size:.95rem}
 
 /* faq */
 .faq .list{max-width:860px;border-top:1px solid #b3c8ce}
@@ -214,9 +184,7 @@ p{margin:0}
     <nav aria-label="Main">
       <a class="keep" href="#watch">Watch</a>
       <a href="#cities">Cities</a>
-      <a href="#explore">The game</a>
-      <a href="#steam">Steam</a>
-      <a href="/support/">Back a city</a>
+      <a href="#tours">The stories</a>
       <a class="keep" href="#follow">Follow</a>
     </nav>
   </div>
@@ -231,10 +199,10 @@ p{margin:0}
   </picture>
   <div class="wrap">
     <h1 id="title" class="tagline"><span class="sr">City Tour Simulator: </span>Explore real cities</h1>
-    <p class="lede">Fly over a real city on a narrated tour, then take over and explore it alone or with friends. Twenty cities in photorealistic 3D.</p>
+    <p class="lede">Fly over the landmarks of a real city and hear what happened there. Twenty cities in photorealistic 3D.</p>
     <div class="cta">
-      <a class="btn btn-solid" href="#watch">Watch the tours</a>
-      <a class="btn btn-line" href="#steam">Coming to Steam</a>
+      <a class="btn btn-solid" href="#watch">Watch the films</a>
+      <a class="btn btn-line" href="#cities">See the cities</a>
     </div>
   </div>
 </section>
@@ -243,7 +211,7 @@ p{margin:0}
   <div class="wrap">
     <div class="head">
       <h2 id="watch-h">Watch a city from above</h2>
-      <p class="lede">Every landmark gets its own film, and then the whole city in one narrated tour. We go one city at a time, and San Francisco is first.</p>
+      <p class="lede">Every landmark gets its own short film, with the story of what happened there. We go one city at a time, and San Francisco is first.</p>
     </div>
     <div id="videos" hidden>
       <div class="chips" id="chips" role="group" aria-label="Choose a city" hidden></div>
@@ -257,7 +225,6 @@ p{margin:0}
         <ul>
           <li><b>Landmark shorts</b> The Golden Gate, Alcatraz, Chinatown and more, each in under a minute</li>
           <li><b>The story of the city</b> From a buried cove to the 1906 fire</li>
-          <li><b>The city tour</b> The landmarks and their stories in one flight, from the bay to the ocean</li>
         </ul>
       </div>
     </div>
@@ -276,24 +243,24 @@ p{margin:0}
   <div class="wrap">
     <div class="head">
       <h2 id="tours-h">Every landmark comes with a story</h2>
-      <p class="lede sub">Pick a city and the camera glides from stop to stop while a narrator tells you what happened there: when the Golden Gate opened, why it is orange, what went on at Alcatraz.</p>
+      <p class="lede sub">The camera glides around each place while a narrator tells you what happened there: when the Golden Gate opened, why it is orange, what went on at Alcatraz.</p>
     </div>
     <div class="tour">
       <figure class="shot">
-        <img src="/img/tour-stop.webp" width="1600" height="900" loading="lazy" decoding="async" alt="A guided tour stop at Alcatraz Island, with the narration panel telling its story, the tour progress and the minimap on screen">
+        <img src="/img/tour-stop.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Alcatraz Island from the air, with its story told alongside">
       </figure>
       <dl class="tour-facts">
-        <div><dt>As long as you like</dt><dd>See the highlights in 15 stops, or take in the whole city in 30.</dd></div>
-        <div><dt>Pause any time</dt><dd>Fly off, look around the neighbourhood, then rejoin the tour where you left it.</dd></div>
-        <div><dt>Always oriented</dt><dd>A minimap shows where you are and where the tour heads next, and subtitles are built in.</dd></div>
+        <div><dt>One place, one story</dt><dd>Each film is about a minute long and tells you something you may not know.</dd></div>
+        <div><dt>Then and now</dt><dd>Some films show old photos and footage of what used to be there.</dd></div>
+        <div><dt>The city's own history</dt><dd>A few films per city tell how it began, grew and changed.</dd></div>
       </dl>
     </div>
   </div>
 
   <div class="cities-wrap" id="cities">
     <div class="wrap">
-      <h3>Twenty cities to explore</h3>
-      <p>Real streets and skylines, streamed while you play.</p>
+      <h3>Twenty cities on the list</h3>
+      <p>San Francisco first, then the others one by one.</p>
       <ul class="grid">
         <li class="city" data-city="sf"><img src="/img/city-sf.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Golden Gate Bridge and the Marin Headlands from above"><b>San Francisco</b></li>
         <li class="city" data-city="ghent"><img src="/img/city-ghent.webp" width="480" height="270" loading="lazy" decoding="async" alt="Ghent from above, with the Leie and the church towers"><b>Ghent</b></li>
@@ -316,82 +283,8 @@ p{margin:0}
         <li class="city" data-city="prague"><img src="/img/city-prague.webp" width="480" height="270" loading="lazy" decoding="async" alt="The bridges over the Vltava in Prague"><b>Prague</b></li>
         <li class="city" data-city="rome"><img src="/img/city-rome.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Colosseum in Rome"><b>Rome</b></li>
       </ul>
-      <p class="next">Missing yours? <a href="/support/">See which cities could come next</a>. Pictures: map data ©Google, streamed with Cesium.</p>
+      <p class="next">Missing yours? <a href="mailto:hello@citytoursim.com">Tell us</a>. Pictures: map data ©Google, streamed with Cesium.</p>
     </div>
-  </div>
-</section>
-
-<section class="section on-amber" id="explore" aria-labelledby="explore-h">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="explore-h">Leave the tour whenever you like</h2>
-      <p class="lede">The city is not a backdrop. Fly anywhere, low over the rooftops, and see it as if you were there.</p>
-    </div>
-    <div class="do-grid">
-      <article class="do-item">
-        <figure class="shot"><img src="/img/fly-low.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Low over the Leie in Ghent, with the old post office tower and the guild houses along the water"></figure>
-        <h3>Fly low</h3>
-        <p>Skim over canals, squares and rooftops. You always stay a safe height above the city.</p>
-      </article>
-      <article class="do-item">
-        <figure class="shot"><img src="/img/perch.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Looking out from the top of a Midtown Manhattan tower at the Empire State Building and the New York skyline"></figure>
-        <h3>Circle a landmark</h3>
-        <p>Stop at a landmark and slowly circle it while you take in the view.</p>
-      </article>
-      <article class="do-item wide split">
-        <figure class="shot"><img src="/img/fly-high.webp" width="1600" height="900" loading="lazy" decoding="async" alt="High above San Francisco Bay, looking across the Golden Gate Bridge to the Marin Headlands"></figure>
-        <div>
-          <h3>Faster the higher you go</h3>
-          <p style="margin-top:10px">Climb high to cross the city in seconds, then drop back down to look around.</p>
-        </div>
-      </article>
-      <article class="do-item">
-        <div class="shot travel" role="img" aria-label="A fast travel list of San Francisco landmarks">
-          <ul aria-hidden="true"><li>Golden Gate Bridge</li><li>Alcatraz Island</li><li>Twin Peaks</li><li>Ferry Building</li><li>Palace of Fine Arts</li><li>Lombard Street</li></ul>
-        </div>
-        <h3>Fast travel</h3>
-        <p>Jump to any sight, then wander from there.</p>
-      </article>
-      <article class="do-item">
-        <figure class="shot"><img src="/img/friends.webp" width="1280" height="720" loading="lazy" decoding="async" alt="The Houses of Parliament and the Thames in London, seen from above the river"></figure>
-        <h3>Explore with friends</h3>
-        <p>Host a city and invite friends. Fly side by side and take the tours together.</p>
-      </article>
-      <article class="do-item wide split flip" id="time">
-        <div class="dial" id="dial">
-          <img class="on" data-t="day" src="/img/day.webp" width="1600" height="900" loading="lazy" alt="San Francisco's Mission District from above in full daylight, downtown behind">
-          <img data-t="golden" src="/img/golden.webp" width="1600" height="900" loading="lazy" alt="The same view at golden hour, with warm light and long shadows">
-          <img data-t="night" src="/img/night.webp" width="1600" height="900" loading="lazy" alt="The same view at night, with lit windows and street lights">
-        </div>
-        <div>
-          <h3>Golden hour, any hour</h3>
-          <p style="margin-top:10px">Follow the clock from morning light to night, when street lamps and shop windows light up.</p>
-          <div class="clock" role="group" aria-label="Time of day">
-            <button type="button" data-t="day" aria-pressed="true">Day</button>
-            <button type="button" data-t="golden" aria-pressed="false">Golden hour</button>
-            <button type="button" data-t="night" aria-pressed="false">Night</button>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section on-night" id="steam" aria-labelledby="steam-h" style="padding-top:0">
-  <div class="wrap steam">
-    <div class="copy">
-      <h2 id="steam-h" class="big" style="max-width:none">Coming to Steam</h2>
-      <p>City Tour Simulator is heading to Steam. The store page will appear here and on our channels as soon as it is live.</p>
-      <p class="note">Needs an internet connection: the cities stream in while you play.</p>
-    </div>
-    <ul>
-      <li>Photorealistic 3D cities, streamed from Google Maps</li>
-      <li>Narrated tours of every city</li>
-      <li>Free flight anywhere in the city, with fast travel to landmarks</li>
-      <li>Day and night, with golden-hour light</li>
-      <li>Online co-op exploration with friends</li>
-      <li>Minimap, subtitles, keyboard, mouse and controller</li>
-    </ul>
   </div>
 </section>
 
@@ -399,21 +292,19 @@ p{margin:0}
   <div class="wrap">
     <div class="head"><h2 id="faq-h">Questions</h2></div>
     <div class="list">
-      <details><summary>What is City Tour Simulator?</summary><p>A game where you visit real cities in photorealistic 3D. Fly between landmarks on narrated tours, then take over and explore alone or with friends.</p></details>
-      <details><summary>Which cities can I visit?</summary><p>Twenty: San Francisco, Ghent, Amsterdam, Paris, New York, Chicago, London, Tokyo, Barcelona, Hong Kong, Mexico City, Venice, Singapore, Lisbon, Sydney, Rio de Janeiro, Kyoto, Cape Town, Prague and Rome. Missing yours? <a href="/support/">See which cities could come next</a>.</p></details>
-      <details><summary>Do I need an internet connection?</summary><p>Yes. The cities stream in while you play, using Google's 3D map data.</p></details>
-      <details><summary>Can I play with friends?</summary><p>Yes. Host a city and invite friends to fly and tour side by side.</p></details>
-      <details><summary>Which platforms?</summary><p>Coming to Windows PC on Steam. A Mac version is planned.</p></details>
-      <details><summary>When does it come out?</summary><p>It is heading to Steam. There is no date yet. We will share it here and on our channels, and you can watch the tours in the meantime.</p></details>
+      <details><summary>What is City Tour Simulator?</summary><p>Short narrated films that fly over real cities and tell the stories of their landmarks.</p></details>
+      <details><summary>Which cities will you cover?</summary><p>San Francisco, Ghent, Amsterdam, Paris, New York, Chicago, London, Tokyo, Barcelona, Hong Kong, Mexico City, Venice, Singapore, Lisbon, Sydney, Rio de Janeiro, Kyoto, Cape Town, Prague and Rome. San Francisco comes first. Missing yours? <a href="mailto:hello@citytoursim.com">Tell us</a>.</p></details>
+      <details><summary>How are the films made?</summary><p>The cities are Google's photorealistic 3D map, filmed with software we built ourselves. We research and write the stories, and an AI voice reads them.</p></details>
+      <details><summary>Where can I watch?</summary><p>On YouTube, TikTok, Instagram and the other channels below. New films appear on this page too.</p></details>
     </div>
   </div>
 </section>
 
 <section class="section on-night follow" id="follow" aria-labelledby="follow-h">
   <div class="wrap row">
-    <h2 id="follow-h">Follow the journey</h2>
+    <h2 id="follow-h">Follow along</h2>
     <ul class="links">
-      <li><a href="https://www.youtube.com/@citytoursim" rel="noopener">YouTube<span>Tours and shorts</span></a></li>
+      <li><a href="https://www.youtube.com/@citytoursim" rel="noopener">YouTube<span>All the films</span></a></li>
       <li><a href="https://www.instagram.com/citytoursim/" rel="noopener">Instagram<span>@citytoursim</span></a></li>
       <li><a href="https://www.tiktok.com/@citytoursim" rel="noopener">TikTok<span>@citytoursim</span></a></li>
       <li><a href="https://x.com/citytoursim" rel="noopener">X<span>@citytoursim</span></a></li>
@@ -432,24 +323,11 @@ p{margin:0}
   <div class="wrap">
     <div class="mark"><img src="/img/logo-horizontal-light.svg" width="675" height="156" alt="City Tour Simulator"></div>
     <p>Map data ©Google. 3D tiles: Google Maps Platform, streamed with Cesium. Minimap © OpenStreetMap contributors. Narration voice by ElevenLabs.</p>
-    <p><a href="/support/">Back a city</a>: help choose the next city and improve the ones in the game.</p>
-    <p>City Tour Simulator is an independent game. All pictures are taken in the game.</p>
+    <p>City Tour Simulator is an independent project. All city pictures are made with our own software.</p>
   </div>
 </footer>
 
 <script>
-(function(){
-  var dial=document.getElementById('dial'); if(!dial) return;
-  var imgs=dial.querySelectorAll('img'), btns=document.querySelectorAll('.clock button');
-  btns.forEach(function(b){
-    b.addEventListener('click',function(){
-      var t=b.getAttribute('data-t');
-      imgs.forEach(function(i){i.classList.toggle('on',i.getAttribute('data-t')===t)});
-      btns.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});
-    });
-  });
-})();
-
 (function(){
   var $=function(i){return document.getElementById(i)}, all=[], names={}, city='', shown=12;
   document.querySelectorAll('.city').forEach(function(c){names[c.dataset.city]=c.querySelector('b').textContent});
