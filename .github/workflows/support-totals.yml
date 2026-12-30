@@ -1,8 +1,7 @@
 name: Support totals
 
+# Off since 30 December 2026: voting took the place of "Back a city". Bring the schedule back with the page.
 on:
-  schedule:
-    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
