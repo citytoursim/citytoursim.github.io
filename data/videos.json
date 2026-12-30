@@ -1,4 +1,12 @@
 {
-  "updated": null,
-  "videos": []
+  "updated": "2026-12-30T13:08Z",
+  "videos": [
+    {
+      "id": "JT5GEUH4D9s",
+      "title": "Why the Golden Gate Bridge is orange",
+      "city": "sf",
+      "kind": "short",
+      "published": "2026-12-30"
+    }
+  ]
 }
