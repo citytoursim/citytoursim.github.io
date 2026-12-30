@@ -21,7 +21,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .skip:focus{top:12px}
 .kicker{color:var(--gold);font-weight:700;font-size:calc(15px*max(1,var(--k,1)));letter-spacing:.04em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .mark{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:14px}
-.mark::before{content:"";width:22px;height:2px;background:var(--gold)}
+.mark::before{content:"";flex:none;width:32px;height:32px;background:url(/img/icon.svg) center/contain no-repeat}
 .mark b{letter-spacing:.03em}
 .mark span{color:var(--dim)}
 .go{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:58px;padding:0 24px;background:var(--bar);color:var(--bar-ink);font-weight:700;font-size:20px;text-decoration:none;transition:background .15s,transform .15s}
@@ -41,6 +41,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,12,18,.1),rgba(14,12,18,.78))}
 .card span{position:absolute;z-index:1;left:14px;right:8px;bottom:9px;font-size:19px;font-weight:300;line-height:1.2}
 .card small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+/* the city's badge: our sun with that city cut out of it */
+.card img.badge{inset:8px 8px auto auto;width:40px;height:40px;z-index:1;filter:drop-shadow(0 1px 5px rgba(14,12,18,.75))}
+.badge.big{display:block;width:calc(84*var(--u));min-width:64px;aspect-ratio:1;margin-bottom:14px;filter:drop-shadow(0 2px 10px rgba(14,12,18,.6))}
 .card.on{border:2px solid var(--gold)}
 .card.on small{color:var(--gold)}
 a.card:hover{border-color:var(--gold)}
