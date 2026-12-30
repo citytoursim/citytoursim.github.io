@@ -1,3 +1,4 @@
+// Changed something here? Raise the number behind films.js? in the pages, or recent visitors keep the old copy for a while.
 // All public films: data/videos.json has every film found so far, our counter knows the newest within minutes.
 function allFilms(){
   function get(u,o){return fetch(u,o).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(d){return d.videos||[]}).catch(function(){return []})}
