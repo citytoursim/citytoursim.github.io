@@ -103,6 +103,7 @@ body{position:relative}
 .key.film{background:var(--bar);color:var(--bar-ink);text-shadow:none;font-weight:700}
 .key.film b{color:inherit}
 .key.film:hover{background:var(--bar-hot)}
+.key[hidden]{display:none}
 .key.soon{background:none;border:1px solid var(--line);cursor:default;color:rgba(255,255,255,.85)}
 #film{position:fixed;inset:0;z-index:30;background:rgba(14,12,18,.82);display:grid;place-items:center}
 #film div{position:relative;height:min(92vh,calc(94vw*16/9));aspect-ratio:9/16;background:#000}
@@ -162,13 +163,13 @@ body{position:relative}
     </nav>
     <div class="strip">
       <p class="kicker">Cities</p>
-      <ul>
+      <ul id="strip">
         <li><div class="card on"><img src="/img/city-sf.webp" alt=""><span>San Francisco<small>You are here</small></span></div></li>
-        <li><div class="card"><img src="/img/city-ghent.webp" alt=""><span>Ghent<small>Up next</small></span></div></li>
-        <li><div class="card"><img src="/img/city-amsterdam.webp" alt=""><span>Amsterdam<small>Coming soon</small></span></div></li>
-        <li><div class="card"><img src="/img/city-barcelona.webp" alt=""><span>Barcelona<small>Coming soon</small></span></div></li>
-        <li><div class="card"><img src="/img/city-capetown.webp" alt=""><span>Cape Town<small>Coming soon</small></span></div></li>
-        <li><div class="card"><img src="/img/city-chicago.webp" alt=""><span>Chicago<small>Coming soon</small></span></div></li>
+        <li><div class="card"><img src="/img/city-ghent.webp" alt=""><span>Ghent<small>Belgium</small></span></div></li>
+        <li><a class="card" href="/vote/?for=amsterdam"><img src="/img/city-amsterdam.webp" alt=""><span>Amsterdam<small>Vote for it</small></span></a></li>
+        <li><a class="card" href="/vote/?for=barcelona"><img src="/img/city-barcelona.webp" alt=""><span>Barcelona<small>Vote for it</small></span></a></li>
+        <li><a class="card" href="/vote/?for=capetown"><img src="/img/city-capetown.webp" alt=""><span>Cape Town<small>Vote for it</small></span></a></li>
+        <li><a class="card" href="/vote/?for=chicago"><img src="/img/city-chicago.webp" alt=""><span>Chicago<small>Vote for it</small></span></a></li>
         <li><a class="more" href="/#cities">All 20 cities &nbsp;›<small>See the full list</small></a></li>
       </ul>
     </div>
@@ -233,7 +234,7 @@ body{position:relative}
     $('name').textContent=s.name;$('sub').textContent=s.subtitle;$('coords').textContent=s.coords;
     $('text').replaceChildren.apply($('text'),s.text.map(function(t){return el('p',null,t)}));
     $('done').style.width=(i+1)/n*100+'%';$('prev').setAttribute('aria-label',i?'Back':'Exit tour');$('next').setAttribute('aria-label',i===n-1?'Finish':'Next');$('next').lastChild.textContent=i===n-1?'Finish':'Next';
-    var p=$('play');p.className='key '+(s.film?'film':'soon');p.lastChild.textContent=s.film?'Play the film':'Film coming soon';p.firstChild.hidden=!s.film;p.setAttribute('aria-disabled',String(!s.film));
+    var p=$('play');p.className='key film';p.hidden=!s.film;p.lastChild.textContent='Play the film';p.firstChild.hidden=!s.film;p.setAttribute('aria-disabled',String(!s.film));
     stops.forEach(function(o,j){[o.pin,o.dot,o.row].forEach(function(b){b.setAttribute('aria-current',String(j===i))});o.dot.className=j<i?'past':''});
     picture(src(s));[i+1,i+2].forEach(function(j){if(stops[j])new Image().src=src(stops[j])});
   }
@@ -284,7 +285,7 @@ body{position:relative}
   addEventListener('hashchange',function(){route()});addEventListener('popstate',function(){if(!location.hash&&screen!=='title')route()});
 
   Promise.all([get('/data/cities/'+CITY+'.json'),allFilms()]).then(function(r){
-    var films={};r[1].forEach(function(v){if(v.city===CITY&&v.kind==='short')films[plain(v.title)]=v.id});
+    cityStrip($('strip'),filmed(r[1]),'sf');var films={};r[1].forEach(function(v){if(v.city===CITY&&v.kind==='short')films[plain(v.title)]=v.id});
     $('t-coords').textContent=r[0].coords;stops=r[0].stops;
     stops.forEach(function(s,i){
       var id=films[plain(s.title)];if(/^[\w-]{11}$/.test(id||''))s.film=id;
