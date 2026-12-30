@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>City Tour Simulator: Explore real cities in 3D</title>
-<meta name="description" content="Fly over real cities on narrated tours, then take the drone and explore them yourself. Twenty cities in photorealistic 3D, alone or with friends. Watch the tours on YouTube. Coming to Steam.">
+<meta name="description" content="Fly over real cities on narrated tours, then take over and explore them alone or with friends. Twenty cities in photorealistic 3D. Watch the tours on YouTube. Coming to Steam.">
 <meta name="theme-color" content="#0a1a21">
 <link rel="icon" type="image/svg+xml" href="/img/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="City Tour Simulator logo over the Golden Gate Bridge at golden hour">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@citytoursim">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"City Tour Simulator","url":"https://citytoursim.com/","description":"Narrated tours of real cities in photorealistic 3D. Fly between landmarks, take the drone low over the streets, explore with friends.","image":"https://citytoursim.com/og.jpg","sameAs":["https://www.youtube.com/@citytoursim","https://www.instagram.com/citytoursim/","https://www.tiktok.com/@citytoursim","https://x.com/citytoursim","https://bsky.app/profile/citytoursim.bsky.social","https://www.threads.com/@citytoursim","https://www.facebook.com/citytoursim","https://www.reddit.com/r/citytoursim/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"City Tour Simulator","url":"https://citytoursim.com/","description":"Narrated tours of real cities in photorealistic 3D. Fly between landmarks, then take over and explore alone or with friends.","image":"https://citytoursim.com/og.jpg","sameAs":["https://www.youtube.com/@citytoursim","https://www.instagram.com/citytoursim/","https://www.tiktok.com/@citytoursim","https://x.com/citytoursim","https://bsky.app/profile/citytoursim.bsky.social","https://www.threads.com/@citytoursim","https://www.facebook.com/citytoursim","https://www.reddit.com/r/citytoursim/"]}</script>
 <link rel="preload" as="image" href="/img/hero-2400.jpg" media="(min-width:701px)">
 <style>
 :root{
@@ -231,7 +231,7 @@ p{margin:0}
   </picture>
   <div class="wrap">
     <h1 id="title" class="tagline"><span class="sr">City Tour Simulator: </span>Explore real cities</h1>
-    <p class="lede">Fly over a real city on a narrated tour, then take over the drone and explore it, alone or with friends. Twenty cities in photorealistic 3D.</p>
+    <p class="lede">Fly over a real city on a narrated tour, then take over and explore it alone or with friends. Twenty cities in photorealistic 3D.</p>
     <div class="cta">
       <a class="btn btn-solid" href="#watch">Watch the tours</a>
       <a class="btn btn-line" href="#steam">Coming to Steam</a>
@@ -243,11 +243,11 @@ p{margin:0}
   <div class="wrap">
     <div class="head">
       <h2 id="watch-h">Watch a city from above</h2>
-      <p class="lede">Each city gets a short film for every landmark, then the full narrated tours. We go one city at a time, and San Francisco is first.</p>
+      <p class="lede">Every landmark gets its own film, and then the whole city in one narrated tour. We go one city at a time, and San Francisco is first.</p>
     </div>
     <div id="videos" hidden>
       <div class="chips" id="chips" role="group" aria-label="Choose a city" hidden></div>
-      <div id="tour-films" hidden><h3>Full tours</h3><ul class="films" id="tour-list"></ul></div>
+      <div id="tour-films" hidden><h3>City tours</h3><ul class="films" id="tour-list"></ul></div>
       <div id="short-films" hidden><h3>Landmarks in a minute</h3><ul class="films shorts" id="short-list"></ul><button class="btn btn-line" id="more" type="button" hidden>Show more</button></div>
     </div>
     <div class="season" id="season">
@@ -256,9 +256,8 @@ p{margin:0}
         <h3>First up: San Francisco</h3>
         <ul>
           <li><b>Landmark shorts</b> The Golden Gate, Alcatraz, Chinatown and more, each in under a minute</li>
-          <li><b>The short tour</b> Fifteen stops in one flight</li>
           <li><b>The story of the city</b> From a buried cove to the 1906 fire</li>
-          <li><b>The long tour</b> All thirty stops, coast to coast</li>
+          <li><b>The city tour</b> The landmarks and their stories in one flight, from the bay to the ocean</li>
         </ul>
       </div>
     </div>
@@ -284,8 +283,8 @@ p{margin:0}
         <img src="/img/tour-stop.webp" width="1600" height="900" loading="lazy" decoding="async" alt="A guided tour stop at Alcatraz Island, with the narration panel telling its story, the tour progress and the minimap on screen">
       </figure>
       <dl class="tour-facts">
-        <div><dt>Short and long tours</dt><dd>Fifteen stops for an evening, thirty when you want the whole city.</dd></div>
-        <div><dt>Pause any time</dt><dd>Take the drone, look around the neighbourhood, then rejoin the tour where you left it.</dd></div>
+        <div><dt>As long as you like</dt><dd>See the highlights in 15 stops, or take in the whole city in 30.</dd></div>
+        <div><dt>Pause any time</dt><dd>Fly off, look around the neighbourhood, then rejoin the tour where you left it.</dd></div>
         <div><dt>Always oriented</dt><dd>A minimap shows where you are and where the tour heads next, and subtitles are built in.</dd></div>
       </dl>
     </div>
@@ -293,7 +292,7 @@ p{margin:0}
 
   <div class="cities-wrap" id="cities">
     <div class="wrap">
-      <h3>Twenty cities, each with a short and a long tour</h3>
+      <h3>Twenty cities to explore</h3>
       <p>Real streets and skylines, streamed while you play.</p>
       <ul class="grid">
         <li class="city" data-city="sf"><img src="/img/city-sf.webp" width="480" height="270" loading="lazy" decoding="async" alt="The Golden Gate Bridge and the Marin Headlands from above"><b>San Francisco</b></li>
@@ -332,12 +331,12 @@ p{margin:0}
       <article class="do-item">
         <figure class="shot"><img src="/img/fly-low.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Low over the Leie in Ghent, with the old post office tower and the guild houses along the water"></figure>
         <h3>Fly low</h3>
-        <p>Skim over canals, squares and rooftops. The drone always keeps a safe height above the city.</p>
+        <p>Skim over canals, squares and rooftops. You always stay a safe height above the city.</p>
       </article>
       <article class="do-item">
         <figure class="shot"><img src="/img/perch.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Looking out from the top of a Midtown Manhattan tower at the Empire State Building and the New York skyline"></figure>
-        <h3>Perch at landmarks</h3>
-        <p>Stop at a landmark and the drone slowly circles it while you take in the view.</p>
+        <h3>Circle a landmark</h3>
+        <p>Stop at a landmark and slowly circle it while you take in the view.</p>
       </article>
       <article class="do-item wide split">
         <figure class="shot"><img src="/img/fly-high.webp" width="1600" height="900" loading="lazy" decoding="async" alt="High above San Francisco Bay, looking across the Golden Gate Bridge to the Marin Headlands"></figure>
@@ -354,9 +353,9 @@ p{margin:0}
         <p>Jump to any sight, then wander from there.</p>
       </article>
       <article class="do-item">
-        <figure class="shot"><img src="/img/friends.webp" width="1280" height="720" loading="lazy" decoding="async" alt="The Houses of Parliament and the Thames in London, seen from drone height"></figure>
+        <figure class="shot"><img src="/img/friends.webp" width="1280" height="720" loading="lazy" decoding="async" alt="The Houses of Parliament and the Thames in London, seen from above the river"></figure>
         <h3>Explore with friends</h3>
-        <p>Host a city and invite friends. Fly and tour side by side; your friends show up as small drones.</p>
+        <p>Host a city and invite friends. Fly side by side and take the tours together.</p>
       </article>
       <article class="do-item wide split flip" id="time">
         <div class="dial" id="dial">
@@ -387,8 +386,8 @@ p{margin:0}
     </div>
     <ul>
       <li>Photorealistic 3D cities, streamed from Google Maps</li>
-      <li>Narrated tours with 15 or 30 stops per city</li>
-      <li>Free drone flight, landmark perches, fast travel</li>
+      <li>Narrated tours of every city</li>
+      <li>Free flight anywhere in the city, with fast travel to landmarks</li>
       <li>Day and night, with golden-hour light</li>
       <li>Online co-op exploration with friends</li>
       <li>Minimap, subtitles, keyboard, mouse and controller</li>
@@ -400,7 +399,7 @@ p{margin:0}
   <div class="wrap">
     <div class="head"><h2 id="faq-h">Questions</h2></div>
     <div class="list">
-      <details><summary>What is City Tour Simulator?</summary><p>A game where you visit real cities in photorealistic 3D. Fly between landmarks on narrated tours, or take the drone and explore, alone or with friends.</p></details>
+      <details><summary>What is City Tour Simulator?</summary><p>A game where you visit real cities in photorealistic 3D. Fly between landmarks on narrated tours, then take over and explore alone or with friends.</p></details>
       <details><summary>Which cities can I visit?</summary><p>Twenty: San Francisco, Ghent, Amsterdam, Paris, New York, Chicago, London, Tokyo, Barcelona, Hong Kong, Mexico City, Venice, Singapore, Lisbon, Sydney, Rio de Janeiro, Kyoto, Cape Town, Prague and Rome. Missing yours? <a href="/support/">See which cities could come next</a>.</p></details>
       <details><summary>Do I need an internet connection?</summary><p>Yes. The cities stream in while you play, using Google's 3D map data.</p></details>
       <details><summary>Can I play with friends?</summary><p>Yes. Host a city and invite friends to fly and tour side by side.</p></details>
